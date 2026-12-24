@@ -1,0 +1,33 @@
+{
+  "task": "07-format-time",
+  "cases": [
+    {"id": "pub-01", "source": "Tests/Helper/HelperTest.php:25", "args": [{"t": "int", "v": "0"}, {"t": "int", "v": "1"}]},
+    {"id": "pub-02", "source": "Tests/Helper/HelperTest.php:26", "args": [{"t": "float", "v": "0.0004"}, {"t": "int", "v": "1"}]},
+    {"id": "pub-03", "source": "Tests/Helper/HelperTest.php:27", "args": [{"t": "float", "v": "0.95"}, {"t": "int", "v": "1"}]},
+    {"id": "pub-04", "source": "Tests/Helper/HelperTest.php:28", "args": [{"t": "int", "v": "1"}, {"t": "int", "v": "1"}]},
+    {"id": "pub-05", "source": "Tests/Helper/HelperTest.php:29", "args": [{"t": "int", "v": "2"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-06", "source": "Tests/Helper/HelperTest.php:30", "args": [{"t": "int", "v": "59"}, {"t": "int", "v": "1"}]},
+    {"id": "pub-07", "source": "Tests/Helper/HelperTest.php:31", "args": [{"t": "float", "v": "59.21"}, {"t": "int", "v": "1"}]},
+    {"id": "pub-08", "source": "Tests/Helper/HelperTest.php:32", "args": [{"t": "float", "v": "59.21"}, {"t": "int", "v": "5"}]},
+    {"id": "pub-09", "source": "Tests/Helper/HelperTest.php:33", "args": [{"t": "int", "v": "60"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-10", "source": "Tests/Helper/HelperTest.php:34", "args": [{"t": "int", "v": "61"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-11", "source": "Tests/Helper/HelperTest.php:35", "args": [{"t": "int", "v": "119"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-12", "source": "Tests/Helper/HelperTest.php:36", "args": [{"t": "int", "v": "120"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-13", "source": "Tests/Helper/HelperTest.php:37", "args": [{"t": "int", "v": "121"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-14", "source": "Tests/Helper/HelperTest.php:38", "args": [{"t": "int", "v": "3599"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-15", "source": "Tests/Helper/HelperTest.php:39", "args": [{"t": "int", "v": "3600"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-16", "source": "Tests/Helper/HelperTest.php:40", "args": [{"t": "int", "v": "7199"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-17", "source": "Tests/Helper/HelperTest.php:41", "args": [{"t": "int", "v": "7200"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-18", "source": "Tests/Helper/HelperTest.php:42", "args": [{"t": "int", "v": "7201"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-19", "source": "Tests/Helper/HelperTest.php:43", "args": [{"t": "int", "v": "86399"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-20", "source": "Tests/Helper/HelperTest.php:44", "args": [{"t": "int", "v": "86399"}, {"t": "int", "v": "3"}]},
+    {"id": "pub-21", "source": "Tests/Helper/HelperTest.php:45", "args": [{"t": "int", "v": "86400"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-22", "source": "Tests/Helper/HelperTest.php:46", "args": [{"t": "int", "v": "86401"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-23", "source": "Tests/Helper/HelperTest.php:47", "args": [{"t": "int", "v": "172799"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-24", "source": "Tests/Helper/HelperTest.php:48", "args": [{"t": "int", "v": "172799"}, {"t": "int", "v": "4"}]},
+    {"id": "pub-25", "source": "Tests/Helper/HelperTest.php:49", "args": [{"t": "float", "v": "172799.123"}, {"t": "int", "v": "5"}]},
+    {"id": "pub-26", "source": "Tests/Helper/HelperTest.php:50", "args": [{"t": "int", "v": "172800"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-27", "source": "Tests/Helper/HelperTest.php:51", "args": [{"t": "int", "v": "172801"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-28", "source": "Tests/Helper/HelperTest.php:52", "args": [{"t": "int", "v": "172801"}, {"t": "int", "v": "4"}]}
+  ]
+}

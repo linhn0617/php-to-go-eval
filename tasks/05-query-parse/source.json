@@ -1,0 +1,18 @@
+{
+  "repo": "guzzle/psr7",
+  "commit": "4243ec33b3f2f0e967d1f677e22ac92803a6007e",
+  "file": "src/Query.php",
+  "lines": [
+    13,
+    65
+  ],
+  "url": "https://github.com/guzzle/psr7/blob/4243ec33b3f2f0e967d1f677e22ac92803a6007e/src/Query.php#L13-L65",
+  "test_url": "https://github.com/guzzle/psr7/blob/4243ec33b3f2f0e967d1f677e22ac92803a6007e/tests/QueryTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace GuzzleHttp\\Psr7;",
+    "final class Query"
+  ],
+  "excerpt_sha256": "ff0518243107c1b43163b1e1f0404e7727e6e968d2387145d7020efaf3ee47b7",
+  "full_file_sha256": "5469cc4bb6c25303fc7280d9c2cab8df32ff6019d398d8edd9972f60283ade1a"
+}

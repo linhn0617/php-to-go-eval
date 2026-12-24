@@ -1,0 +1,579 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "09-parse-path",
+ "cases_sha256": "b3cb1c5a45f34e140502c3faade8efab8acad1fc387169d6bedf35c837c9bb60",
+ "results": {
+  "pub-01": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1.key2"
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": ".key1"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     }
+    ]
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": "key2."
+     }
+    ]
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1."
+     },
+     {
+      "t": "str",
+      "v": ".key2."
+     },
+     {
+      "t": "str",
+      "v": ".key3"
+     }
+    ]
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1\\"
+     },
+     {
+      "t": "str",
+      "v": ""
+     }
+    ]
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1:key2"
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1\\.key2"
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key3"
+     }
+    ]
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1\\"
+     },
+     {
+      "t": "str",
+      "v": "\\key2\\"
+     },
+     {
+      "t": "str",
+      "v": "\\key3"
+     }
+    ]
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1."
+     }
+    ]
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1."
+     }
+    ]
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1~"
+     }
+    ]
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1~~"
+     }
+    ]
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1\\"
+     }
+    ]
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1~"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     }
+    ]
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1\\"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     }
+    ]
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1~~"
+     },
+     {
+      "t": "str",
+      "v": "ke~y2.ke~y3~."
+     }
+    ]
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "1"
+     },
+     {
+      "t": "str",
+      "v": "2"
+     }
+    ]
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "1"
+     },
+     {
+      "t": "str",
+      "v": "2"
+     }
+    ]
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "1"
+     },
+     {
+      "t": "str",
+      "v": "2"
+     }
+    ]
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     },
+     {
+      "t": "str",
+      "v": ""
+     }
+    ]
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1\\"
+     },
+     {
+      "t": "str",
+      "v": ""
+     }
+    ]
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "key1~"
+     },
+     {
+      "t": "str",
+      "v": ""
+     }
+    ]
+   }
+  },
+  "pub-29": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     }
+    ]
+   }
+  },
+  "pub-30": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": ""
+     },
+     {
+      "t": "str",
+      "v": "key1"
+     },
+     {
+      "t": "str",
+      "v": "key2"
+     }
+    ]
+   }
+  },
+  "pub-31": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": ""
+     }
+    ]
+   }
+  },
+  "pub-32": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": ""
+     }
+    ]
+   }
+  },
+  "pub-33": {
+   "throw": {
+    "class": "InvalidArgumentException",
+    "message": {
+     "t": "str",
+     "v": "Only 1 character is allowed for delimiter."
+    }
+   }
+  },
+  "pub-34": {
+   "throw": {
+    "class": "InvalidArgumentException",
+    "message": {
+     "t": "str",
+     "v": "Only 1 escape character is allowed."
+    }
+   }
+  },
+  "pub-35": {
+   "throw": {
+    "class": "InvalidArgumentException",
+    "message": {
+     "t": "str",
+     "v": "Delimiter and escape character must be different."
+    }
+   }
+  }
+ }
+}

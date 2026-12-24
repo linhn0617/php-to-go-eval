@@ -1,0 +1,1020 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "08-header-split",
+ "cases_sha256": "f81b527a3f4eb55dc6d9c627141c33c36faa7e329fded5d6ddbfdcc63689ea34",
+ "results": {
+  "hid-01": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     },
+     {
+      "t": "str",
+      "v": "abc"
+     }
+    ]
+   }
+  },
+  "hid-02": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-03": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     },
+     {
+      "t": "str",
+      "v": "bar"
+     }
+    ]
+   }
+  },
+  "hid-04": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "attachment"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "filename"
+       },
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "size"
+       },
+       {
+        "t": "str",
+        "v": "0"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-05": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "a"
+         },
+         {
+          "t": "str",
+          "v": ""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "b"
+         }
+        ]
+       },
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "c"
+         },
+         {
+          "t": "str",
+          "v": ""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-06": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "attachment"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "filename"
+       },
+       {
+        "t": "str",
+        "v": "C:tempnew.txt"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-07": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "a\\"
+     },
+     {
+      "t": "str",
+      "v": "b"
+     },
+     {
+      "t": "str",
+      "v": "c"
+     }
+    ]
+   }
+  },
+  "hid-08": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "name"
+       },
+       {
+        "t": "str",
+        "v": "\"foo, bar\", x=1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-09": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "path"
+       },
+       {
+        "t": "str",
+        "v": "\\srvshare"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "ro"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-10": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "attachment"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "filename"
+       },
+       {
+        "t": "str",
+        "v": "a\"b;c=d.txt"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "size"
+       },
+       {
+        "t": "str",
+        "v": "3"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-11": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "dir"
+       },
+       {
+        "t": "str",
+        "v": "C:\\tmp\\"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "ro"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-12": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "form-data"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "name"
+       },
+       {
+        "t": "str",
+        "v": "f"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "filename"
+       },
+       {
+        "t": "str",
+        "v": "C:Usersmea.txt"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-13": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "foo"
+       },
+       {
+        "t": "str",
+        "v": "bar, baz=1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-14": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "W/a,b"
+     },
+     {
+      "t": "str",
+      "v": "W/c"
+     }
+    ]
+   }
+  },
+  "hid-15": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "John J, R Doe"
+     },
+     {
+      "t": "str",
+      "v": "Bob"
+     }
+    ]
+   }
+  },
+  "hid-16": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "sid"
+       },
+       {
+        "t": "str",
+        "v": "a = b"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "path"
+       },
+       {
+        "t": "str",
+        "v": "/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-17": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "filter"
+       },
+       {
+        "t": "str",
+        "v": "name = a b"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "sort"
+       },
+       {
+        "t": "str",
+        "v": "date"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-18": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "k"
+       },
+       {
+        "t": "str",
+        "v": "v=\tw"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "z"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-19": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "q"
+       },
+       {
+        "t": "str",
+        "v": "= =x"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "y"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-20": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "Digest"
+         }
+        ]
+       },
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "realm"
+         },
+         {
+          "t": "str",
+          "v": "a b"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "nonce"
+         },
+         {
+          "t": "str",
+          "v": "xyz"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-21": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "foo"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "bar"
+       },
+       {
+        "t": "str",
+        "v": "baz"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-22": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "foo"
+       },
+       {
+        "t": "str",
+        "v": "bar"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "baz"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-23": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "GET"
+     },
+     {
+      "t": "str",
+      "v": "/index  x"
+     },
+     {
+      "t": "str",
+      "v": "HTTP"
+     }
+    ]
+   }
+  },
+  "hid-24": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "one"
+     },
+     {
+      "t": "str",
+      "v": "two"
+     },
+     {
+      "t": "str",
+      "v": "three"
+     }
+    ]
+   }
+  },
+  "hid-25": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       },
+       {
+        "t": "str",
+        "v": ";"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "foo"
+       },
+       {
+        "t": "str",
+        "v": "bar"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-26": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "a"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       },
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "b"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-27": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": ""
+         },
+         {
+          "t": "str",
+          "v": ""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-28": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "max-age"
+       },
+       {
+        "t": "str",
+        "v": "0"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "0"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-29": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       },
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": ""
+       },
+       {
+        "t": "str",
+        "v": "x"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "y"
+       },
+       {
+        "t": "str",
+        "v": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-30": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo   bar"
+     },
+     {
+      "t": "str",
+      "v": "baz"
+     }
+    ]
+   }
+  },
+  "hid-31": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo\r\n bar"
+     },
+     {
+      "t": "str",
+      "v": "baz"
+     }
+    ]
+   }
+  },
+  "hid-32": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "a   b  c"
+     },
+     {
+      "t": "str",
+      "v": "d"
+     }
+    ]
+   }
+  },
+  "hid-33": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": " foo "
+     },
+     {
+      "t": "str",
+      "v": "bar"
+     }
+    ]
+   }
+  },
+  "hid-34": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "姓名"
+       },
+       {
+        "t": "str",
+        "v": "王　小明"
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "城市"
+       },
+       {
+        "t": "str",
+        "v": "台北, 信義"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-35": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "filename"
+       },
+       {
+        "t": "str",
+        "b64": "pqilpGq+xy50eHQ="
+       }
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "size"
+       },
+       {
+        "t": "str",
+        "v": "1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-36": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "name"
+       },
+       {
+        "t": "str",
+        "b64": "syI7IGlkPTc="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hid-37": {
+   "throw": {
+    "class": "InvalidArgumentException",
+    "message": {
+     "t": "str",
+     "v": "At least one separator must be specified."
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "07-format-time",
+ "cases_sha256": "e34d022aa81a3131cf4be759fff489923da15c7407dcf4615c5ac9864e58f046",
+ "results": {
+  "hid-01": {
+   "return": {
+    "t": "str",
+    "v": "1 s"
+   }
+  },
+  "hid-02": {
+   "return": {
+    "t": "str",
+    "v": "16 s, 79 ms"
+   }
+  },
+  "hid-03": {
+   "return": {
+    "t": "str",
+    "v": "8 s, 29 ms"
+   }
+  },
+  "hid-04": {
+   "return": {
+    "t": "str",
+    "v": "1 min, 4 s, 99 ms"
+   }
+  },
+  "hid-05": {
+   "return": {
+    "t": "str",
+    "v": "59 s"
+   }
+  },
+  "hid-06": {
+   "return": {
+    "t": "str",
+    "v": "59 min, 59 s, 999 ms"
+   }
+  },
+  "hid-07": {
+   "return": {
+    "t": "str",
+    "v": "300 ms"
+   }
+  },
+  "hid-08": {
+   "return": {
+    "t": "str",
+    "v": "< 1 ms"
+   }
+  },
+  "hid-09": {
+   "return": {
+    "t": "str",
+    "v": "1 ms"
+   }
+  },
+  "hid-10": {
+   "return": {
+    "t": "str",
+    "v": "1 ms"
+   }
+  },
+  "hid-11": {
+   "return": {
+    "t": "str",
+    "v": "< 1 ms"
+   }
+  },
+  "hid-12": {
+   "return": {
+    "t": "str",
+    "v": "< 1 ms"
+   }
+  },
+  "hid-13": {
+   "return": {
+    "t": "str",
+    "v": "-1 ms"
+   }
+  },
+  "hid-14": {
+   "return": {
+    "t": "str",
+    "v": "-5 s"
+   }
+  },
+  "hid-15": {
+   "return": {
+    "t": "str",
+    "v": "-1 s, -500 ms"
+   }
+  },
+  "hid-16": {
+   "return": {
+    "t": "str",
+    "v": "-1 min"
+   }
+  },
+  "hid-17": {
+   "return": {
+    "t": "str",
+    "v": "-1 d, -1 h, -1 min, -1 s, -250 ms"
+   }
+  },
+  "hid-18": {
+   "return": {
+    "t": "str",
+    "v": "1 h"
+   }
+  },
+  "hid-19": {
+   "return": {
+    "t": "str",
+    "v": "1 h, 1 s"
+   }
+  },
+  "hid-20": {
+   "return": {
+    "t": "str",
+    "v": "1 d"
+   }
+  },
+  "hid-21": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 1 min"
+   }
+  },
+  "hid-22": {
+   "return": {
+    "t": "str",
+    "v": "1 d"
+   }
+  },
+  "hid-23": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 500 ms"
+   }
+  },
+  "hid-24": {
+   "return": {
+    "t": "str",
+    "v": "1 min"
+   }
+  },
+  "hid-25": {
+   "return": {
+    "t": "str",
+    "v": "1 min, 250 ms"
+   }
+  },
+  "hid-26": {
+   "return": {
+    "t": "str",
+    "v": "1 h, 1 min, 1 s"
+   }
+  },
+  "hid-27": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 1 h, 1 min, 1 s, 500 ms"
+   }
+  },
+  "hid-28": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 1 h, 1 min, 1 s, 500 ms"
+   }
+  },
+  "hid-29": {
+   "return": {
+    "t": "str",
+    "v": "1 h"
+   }
+  },
+  "hid-30": {
+   "return": {
+    "t": "str",
+    "v": "400 d"
+   }
+  },
+  "hid-31": {
+   "return": {
+    "t": "str",
+    "v": "20446 d"
+   }
+  },
+  "hid-32": {
+   "return": {
+    "t": "str",
+    "v": "20446 d, 123 ms"
+   }
+  },
+  "hid-33": {
+   "return": {
+    "t": "str",
+    "v": "30 d, 750 ms"
+   }
+  },
+  "hid-34": {
+   "return": {
+    "t": "str",
+    "v": "1 h, 1 min, 1 s"
+   }
+  },
+  "hid-35": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 500 ms"
+   }
+  }
+ }
+}

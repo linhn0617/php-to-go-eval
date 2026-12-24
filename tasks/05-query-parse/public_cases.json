@@ -1,0 +1,26 @@
+{
+  "task": "05-query-parse",
+  "cases": [
+    {"id": "pub-01", "source": "tests/QueryTest.php:16", "args": [{"t": "str", "v": ""}, {"t": "bool", "v": true}]},
+    {"id": "pub-02", "source": "tests/QueryTest.php:18", "args": [{"t": "str", "v": "q=a&q=b"}, {"t": "bool", "v": true}]},
+    {"id": "pub-03", "source": "tests/QueryTest.php:20", "args": [{"t": "str", "v": "q[0]=a&q[1]=b"}, {"t": "bool", "v": true}]},
+    {"id": "pub-04", "source": "tests/QueryTest.php:22", "args": [{"t": "str", "v": "q[]=a&q[]=b"}, {"t": "bool", "v": true}]},
+    {"id": "pub-05", "source": "tests/QueryTest.php:24", "args": [{"t": "str", "v": "q[]=a"}, {"t": "bool", "v": true}]},
+    {"id": "pub-06", "source": "tests/QueryTest.php:26", "args": [{"t": "str", "v": "q.a=a&q.b=b"}, {"t": "bool", "v": true}]},
+    {"id": "pub-07", "source": "tests/QueryTest.php:28", "args": [{"t": "str", "v": "q%20a=a%20b"}, {"t": "bool", "v": true}]},
+    {"id": "pub-08", "source": "tests/QueryTest.php:30", "args": [{"t": "str", "v": "q&a"}, {"t": "bool", "v": true}]},
+    {"id": "pub-09", "source": "tests/QueryTest.php:32", "args": [{"t": "str", "v": "data=abc="}, {"t": "bool", "v": true}]},
+    {"id": "pub-10", "source": "tests/QueryTest.php:34", "args": [{"t": "str", "v": "foo=a&foo=b&?µ=c"}, {"t": "bool", "v": true}]},
+    {"id": "pub-11", "source": "tests/QueryTest.php:36", "args": [{"t": "str", "v": "foo"}, {"t": "bool", "v": true}]},
+    {"id": "pub-12", "source": "tests/QueryTest.php:38", "args": [{"t": "str", "v": "0"}, {"t": "bool", "v": true}]},
+    {"id": "pub-13", "source": "tests/QueryTest.php:40", "args": [{"t": "str", "v": "0="}, {"t": "bool", "v": true}]},
+    {"id": "pub-14", "source": "tests/QueryTest.php:42", "args": [{"t": "str", "v": "var=0"}, {"t": "bool", "v": true}]},
+    {"id": "pub-15", "source": "tests/QueryTest.php:43", "args": [{"t": "str", "v": "a[b][c]=1&a[b][c]=2"}, {"t": "bool", "v": true}]},
+    {"id": "pub-16", "source": "tests/QueryTest.php:44", "args": [{"t": "str", "v": "a[b]=c&a[d]=e"}, {"t": "bool", "v": true}]},
+    {"id": "pub-17", "source": "tests/QueryTest.php:47", "args": [{"t": "str", "v": "q=a&q=b&q=c"}, {"t": "bool", "v": true}]},
+    {"id": "pub-18", "source": "tests/QueryTest.php:49", "args": [{"t": "str", "v": "q&q=&q=a"}, {"t": "bool", "v": true}]},
+    {"id": "pub-19", "source": "tests/QueryTest.php:66", "args": [{"t": "str", "v": "foo%20=bar"}, {"t": "bool", "v": false}]},
+    {"id": "pub-20", "source": "tests/QueryTest.php:98", "args": [{"t": "str", "v": "var=foo+bar"}, {"t": "int", "v": "2"}]},
+    {"id": "pub-21", "source": "tests/QueryTest.php:100", "args": [{"t": "str", "v": "var=foo+bar"}, {"t": "int", "v": "1"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "repo": "yiisoft/strings",
+  "commit": "c0c1362e16c178fcd4ee0d48cc8b8039dce99f37",
+  "file": "src/StringHelper.php",
+  "lines": [
+    536,
+    616
+  ],
+  "url": "https://github.com/yiisoft/strings/blob/c0c1362e16c178fcd4ee0d48cc8b8039dce99f37/src/StringHelper.php#L536-L616",
+  "test_url": "https://github.com/yiisoft/strings/blob/c0c1362e16c178fcd4ee0d48cc8b8039dce99f37/tests/StringHelperTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace Yiisoft\\Strings;",
+    "use InvalidArgumentException;",
+    "final class StringHelper"
+  ],
+  "excerpt_sha256": "439cb3d039b8d7ee0ffe85ce5900bdd751127b9ffbf5c59317ba022964c471cb",
+  "full_file_sha256": "2cc6190e4158bfaa2cd15751f6f868833688471032ea4b24970eeb61b78d1c4f"
+}

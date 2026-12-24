@@ -1,0 +1,28 @@
+{
+  "repo": "yiisoft/strings",
+  "commit": "c0c1362e16c178fcd4ee0d48cc8b8039dce99f37",
+  "file": "src/NumericHelper.php",
+  "lines": [
+    [
+      30,
+      60
+    ],
+    [
+      140,
+      166
+    ]
+  ],
+  "url": [
+    "https://github.com/yiisoft/strings/blob/c0c1362e16c178fcd4ee0d48cc8b8039dce99f37/src/NumericHelper.php#L30-L60",
+    "https://github.com/yiisoft/strings/blob/c0c1362e16c178fcd4ee0d48cc8b8039dce99f37/src/NumericHelper.php#L140-L166"
+  ],
+  "test_url": "https://github.com/yiisoft/strings/blob/c0c1362e16c178fcd4ee0d48cc8b8039dce99f37/tests/NumericHelperTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace Yiisoft\\Strings;",
+    "use InvalidArgumentException;",
+    "final class NumericHelper"
+  ],
+  "excerpt_sha256": "02563f87737f4f413320efbebe91a2b0337b1665ad365e45afb9f555179de09a",
+  "full_file_sha256": "2473016e240bc91e25a34f62fe6f63328c15da971dde953fbcf75d748853f722"
+}

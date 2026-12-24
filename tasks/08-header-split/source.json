@@ -1,0 +1,31 @@
+{
+  "repo": "symfony/http-foundation",
+  "commit": "7c90173051051338c49bc6bfb900b3862f6c1a6f",
+  "file": "HeaderUtils.php",
+  "lines": [
+    [
+      45,
+      78
+    ],
+    [
+      153,
+      156
+    ],
+    [
+      287,
+      328
+    ]
+  ],
+  "url": [
+    "https://github.com/symfony/http-foundation/blob/7c90173051051338c49bc6bfb900b3862f6c1a6f/HeaderUtils.php#L45-L78",
+    "https://github.com/symfony/http-foundation/blob/7c90173051051338c49bc6bfb900b3862f6c1a6f/HeaderUtils.php#L153-L156",
+    "https://github.com/symfony/http-foundation/blob/7c90173051051338c49bc6bfb900b3862f6c1a6f/HeaderUtils.php#L287-L328"
+  ],
+  "test_url": "https://github.com/symfony/http-foundation/blob/7c90173051051338c49bc6bfb900b3862f6c1a6f/Tests/HeaderUtilsTest.php",
+  "file_context": [
+    "namespace Symfony\\Component\\HttpFoundation;",
+    "class HeaderUtils"
+  ],
+  "excerpt_sha256": "e5c8f08bec1b7e857a66910c63a700b4cdc117b32ebe48379805f6477a3e5aa0",
+  "full_file_sha256": "b33e3913165e2f2a3d0b5ee7e18ca87714240470c33a65d8cbd3fc050cc62cf3"
+}

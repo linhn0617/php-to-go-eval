@@ -1,0 +1,17 @@
+{
+  "repo": "symfony/console",
+  "commit": "ca9e455dab4dfbce4145917a602ac94630fecea8",
+  "file": "Helper/Helper.php",
+  "lines": [
+    139,
+    179
+  ],
+  "url": "https://github.com/symfony/console/blob/ca9e455dab4dfbce4145917a602ac94630fecea8/Helper/Helper.php#L139-L179",
+  "test_url": "https://github.com/symfony/console/blob/ca9e455dab4dfbce4145917a602ac94630fecea8/Tests/Helper/HelperTest.php",
+  "file_context": [
+    "namespace Symfony\\Component\\Console\\Helper;",
+    "abstract class Helper implements HelperInterface"
+  ],
+  "excerpt_sha256": "a0e6597c849536a77eaeb397933c700bec0b1fcd290abcc59d2c74bad35aafc4",
+  "full_file_sha256": "27d9a3747a8a7e25d529af1043d8cc19da6e23caa49d41f9fbeafe86b1b13cb3"
+}

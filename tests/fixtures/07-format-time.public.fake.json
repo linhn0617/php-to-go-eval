@@ -1,0 +1,176 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "07-format-time",
+ "cases_sha256": "1eb67f5b808d0e2a84dd3dcc50305b7dad8a0675efaf13801b9b6031849973a6",
+ "results": {
+  "pub-01": {
+   "return": {
+    "t": "str",
+    "v": "< 1 ms"
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "str",
+    "v": "< 1 ms"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "str",
+    "v": "950 ms"
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "str",
+    "v": "1 s"
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "str",
+    "v": "2 s"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "str",
+    "v": "59 s"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "str",
+    "v": "59 s"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "str",
+    "v": "59 s, 210 ms"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "str",
+    "v": "1 min"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "str",
+    "v": "1 min, 1 s"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "str",
+    "v": "1 min, 59 s"
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "str",
+    "v": "2 min"
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "str",
+    "v": "2 min, 1 s"
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "str",
+    "v": "59 min, 59 s"
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "str",
+    "v": "1 h"
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "str",
+    "v": "1 h, 59 min"
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "str",
+    "v": "2 h"
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "str",
+    "v": "2 h"
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "str",
+    "v": "23 h, 59 min"
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "str",
+    "v": "23 h, 59 min, 59 s"
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "str",
+    "v": "1 d"
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "str",
+    "v": "1 d"
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 23 h"
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 23 h, 59 min, 59 s"
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "str",
+    "v": "1 d, 23 h, 59 min, 59 s, 123 ms"
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "str",
+    "v": "2 d"
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "str",
+    "v": "2 d"
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "str",
+    "v": "2 d, 1 s"
+   }
+  }
+ }
+}

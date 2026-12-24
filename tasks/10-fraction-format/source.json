@@ -1,0 +1,31 @@
+{
+  "repo": "PHPOffice/PhpSpreadsheet",
+  "commit": "def352a2654012f85e79c0a77fef1a76d5988a16",
+  "file": "src/PhpSpreadsheet/Style/NumberFormat/FractionFormatter.php",
+  "lines": [
+    7,
+    104
+  ],
+  "url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Style/NumberFormat/FractionFormatter.php#L7-L104",
+  "test_url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/tests/data/Style/NumberFormatFractions.php",
+  "file_context": [
+    "namespace PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat;",
+    "class FractionFormatter extends BaseFormatter"
+  ],
+  "excerpt_sha256": "09f415ee7678b347123198b6b58a206546e86162bb8d2707634ab682daa3dd77",
+  "full_file_sha256": "1649d6f4353ef83b0842a3e82a543f6740a27ad3eb575194be69f27d3ce32845",
+  "dependency": {
+    "file": "src/PhpSpreadsheet/Style/NumberFormat/BaseFormatter.php",
+    "lines": [
+      9,
+      13
+    ],
+    "url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Style/NumberFormat/BaseFormatter.php#L9-L13",
+    "file_context": [
+      "namespace PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat;",
+      "abstract class BaseFormatter"
+    ],
+    "excerpt_sha256": "8685ff451c7b3fad1975cf96ab015848025e857ac2c55b35670f4d120224e737",
+    "full_file_sha256": "94693bda349d6244474206a0d6fefdda8eb3bfc65e173a3a3197b79b89642755"
+  }
+}

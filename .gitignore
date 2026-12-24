@@ -1,0 +1,5 @@
+private/
+.work-tmp/
+.verify-tmp/
+__pycache__/
+.DS_Store
