@@ -761,6 +761,16 @@ def names(items):
     return [str(i.get("name") if isinstance(i, dict) else i) for i in items or []]
 
 
+def is_builtin(plugin):
+    """CLI 內建的 plugin：路徑與來源都標明 builtin 才算，只有名稱像的不算。--safe-mode 拿不掉它們。"""
+    return (isinstance(plugin, dict) and plugin.get("path") == "builtin"
+            and str(plugin.get("source")).endswith("@builtin"))
+
+
+def builtin_plugins(init):
+    return sorted(names(filter(is_builtin, init.get("plugins") or [])))
+
+
 def environment_problems(events, version):
     """啟動時回報的環境和要求的有什麼不同。拿不到回報就無法確認隔離，也算不符。"""
     inits = [e for e in events if e.get("subtype") == "init"]
@@ -769,7 +779,10 @@ def environment_problems(events, version):
         for label, key, allowed in (("工具", "tools", {*TOOLS, *EXTRA_TOOLS}), ("MCP", "mcp_servers", set()),
                                     ("skill", "skills", set()), ("plugin", "plugins", set()),
                                     ("agent", "agents", BUILTIN_AGENTS)):
-            found += [f"多了 {label} {n}" for n in sorted(set(names(init.get(key))) - allowed)]
+            items = init.get(key) or []
+            if key == "plugins":
+                items = [p for p in items if not is_builtin(p)]
+            found += [f"多了 {label} {n}" for n in sorted(set(names(items)) - allowed)]
         if init.get("permissionMode") != "dontAsk":
             found.append(f"權限模式是 {init.get('permissionMode')}")
         if init.get("claude_code_version") != version:
@@ -920,7 +933,7 @@ def observed(task, model, events, stderr, code, root, original, max_run_usd, ver
             "tools": init.get("tools"), "mcp_servers": names(init.get("mcp_servers")),
             "permission_mode": init.get("permissionMode"), "agents": init.get("agents"),
             "skills": init.get("skills"), "plugins": names(init.get("plugins")),
-            "cli_version": init.get("claude_code_version"),
+            "builtin_plugins": builtin_plugins(init), "cli_version": init.get("claude_code_version"),
             "hooks": sorted({str(e.get("hook_name")) for e in events if e.get("subtype") == "hook_response"}),
         },
         "final_message": result.get("result"),

@@ -254,6 +254,37 @@ class Invalid(Case):
                 record = self.invalid("isolation_broken", init=change, solution=reference(TASK, "correct"))
                 self.assertIn(reason, record["invalid"][0]["detail"])
 
+    # 取自真實啟動（CLI 2.1.358，haiku）的 init，只留判定會看的欄位
+    REAL_INIT = {
+        "tools": ["Bash", "Edit", "Glob", "Grep", "Read", "Write"], "mcp_servers": [], "permissionMode": "dontAsk",
+        "agents": ["claude", "Explore", "general-purpose", "Plan"], "skills": [], "slash_commands": [],
+        "plugins": [{"name": f"cc-plugin-{n}", "path": "builtin", "source": f"cc-plugin-{n}@builtin"}
+                    for n in ("sec-default", "agents-md", "privacy", "plugin-authoring", "flag-gate", "flag", "verbs")]}
+
+    def test_plugins_built_into_the_cli_are_allowed_and_recorded(self):
+        self.scenario(init=self.REAL_INIT, solution=reference(TASK, "correct"))
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute(), 0, self.output)
+        record = self.record()
+        self.assertEqual((record["status"], record["invalid"]), ("solved", []))
+        self.assertEqual(len(record["session"]["builtin_plugins"]), 7)
+        self.assertIn("cc-plugin-sec-default", record["session"]["builtin_plugins"])
+
+    def test_plugins_that_only_look_built_in_are_refused(self):
+        name = "cc-plugin-easel"
+        for plugin in ({"name": name, "path": "/x/plugins/y", "source": f"{name}@builtin"},
+                       {"name": name, "path": "builtin", "source": f"{name}@market"},
+                       {"name": name, "path": "builtin"}, {"name": name, "source": f"{name}@builtin"},
+                       {"name": name, "path": "builtin", "source": "x@builtin.example"}, name,
+                       {"name": "cc-plugin-flag", "path": "/x", "source": "cc-plugin-flag@market"}):  # 和內建的同名
+            with self.subTest(plugin):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                init = {**self.REAL_INIT, "plugins": [*self.REAL_INIT["plugins"], plugin]}
+                record = self.invalid("isolation_broken", init=init, solution=reference(TASK, "correct"))
+                shown = plugin["name"] if isinstance(plugin, dict) else plugin
+                self.assertEqual(record["invalid"][0]["detail"], f"多了 plugin {shown}")
+                self.assertEqual(len(record["session"]["builtin_plugins"]), 7)
+
     def test_missing_tool_is_its_own_reason(self):
         """少一個工具就是不同的作答條件，答對也不算。"""
         for tool in run.TOOLS:

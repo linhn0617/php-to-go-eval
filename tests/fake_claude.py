@@ -40,7 +40,7 @@ init = {"type": "system", "subtype": "init", "cwd": str(work), "model": model, "
         "agents": ["Explore", "general-purpose"], "skills": [], "plugins": [], **scenario.get("init", {})}
 if not scenario.get("no_init"):
     emit(init)
-if "probe" in scenario:  # 照 probe.py 的清單逐一回應；沒有指定的 yes/no 指令一律回 closed
+if scenario.get("probe"):  # 照 probe.py 的清單逐一回應；沒有指定的 yes/no 指令一律回 closed
     scenario["tool_calls"] = []
     for step in prompt.splitlines():
         if step.startswith('{"tool"'):

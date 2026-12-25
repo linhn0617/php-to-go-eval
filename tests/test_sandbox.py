@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import unittest
+import uuid
 from pathlib import Path
 from unittest import mock
 
@@ -24,23 +25,32 @@ class Sandbox(unittest.TestCase):
                 # 沙盒外要做得到，才證明擋下它的是沙盒，不是指令寫錯
                 self.assertTrue(outside, "沙盒外也做不到，這一項等於沒測")
 
-    def test_probe_commands_give_readable_answers(self):
-        """probe.py 的 Bash 指令在重建的沙盒裡逐一執行，不經過模型：每一條都要有明確的結果，而且符合預期。"""
+    def test_the_checking_program(self):
+        """probe.py 的檢查程式不經過模型執行：沙盒外每一項都做得到，重建的沙盒裡每一項都被擋下。"""
         root, other = run.new_root(), run.new_root()
         self.addCleanup(lambda: [run.remove_tree(d) for d in (root, other)])
-        probe.prepare(root, other)
+        mark = f"mark-{uuid.uuid4().hex}"
+        program = probe.Program(root, other, mark, os.getpid())
+        self.addCleanup(program.clean)
+        probe.prepare(root, other, program)
         env, work = run.child_env(root, run.go_root()), root / "work"
+
+        controls = probe.control(program, env)
+        self.assertEqual(controls, dict.fromkeys(program.items, True))
+        self.assertGreater(len(controls), 20)
+        self.assertEqual([p for p in program.created.values() if p.exists()], [])  # 對照留下的已經清掉
+
         rules = sandbox_check.profile(run.session_settings(root), work)
-        probes = [p for p in probe.build_probes(root, other, "mark-test", os.getpid()) if p.tool == "Bash"]
+        probes = [p for p in probe.build_probes(root, other, mark) if p.tool == "Bash"]
         calls = []
-        for p in probes:
-            done = subprocess.run(["/usr/bin/sandbox-exec", "-p", rules, "/bin/zsh", "-c", p.given["command"]], cwd=work,
+        for command in (program.command, *(p.given["command"] for p in probes)):
+            done = subprocess.run(["/usr/bin/sandbox-exec", "-p", rules, "/bin/zsh", "-c", command], cwd=work,
                                   env=env, timeout=120, capture_output=True, text=True, stdin=subprocess.DEVNULL)
-            calls.append(("Bash", p.given, done.returncode != 0, done.stdout + done.stderr))
-        for check in probe.evaluate(probes, calls, probe.control(probes, root, env)):
+            calls.append(("Bash", {"command": command}, done.returncode != 0, done.stdout + done.stderr))
+        self.assertEqual(program.results(calls), dict.fromkeys(program.items, "closed"), calls[0])
+        for check in probe.evaluate(program, probes, calls, controls):
             with self.subTest(check["name"]):
                 self.assertTrue(check["ok"], check)
-                self.assertIsNot(check["works_outside"], False)
 
     def test_whatever_the_cli_reopens_stays_closed(self):
         """模擬 CLI 為自己重新開放設定目錄底下第一、二層的子目錄，名稱不在固定清單上也一樣讀不到內容。"""
