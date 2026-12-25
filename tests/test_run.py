@@ -1,0 +1,836 @@
+"""run.py 的測試。只用假的 claude（tests/fake_claude.py），任何啟動真 claude 的動作都直接失敗。"""
+import contextlib
+import io
+import fcntl
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import uuid
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import grade  # noqa: E402
+import run  # noqa: E402
+
+TASK = "07-format-time"
+FRACTION = "10-fraction-format"
+FAKES = set()  # 允許啟動的假執行檔
+_start = subprocess.Popen.__init__
+
+
+def _guarded(self, args, *rest, **kwargs):
+    words = args.split() if isinstance(args, str) else [os.fsdecode(a) for a in args]
+    for word in words if kwargs.get("shell") else words[:1]:
+        if Path(word).name == "claude" and str(word) not in FAKES:
+            raise RuntimeError("測試裡不可以啟動真的 claude")
+    _start(self, args, *rest, **kwargs)
+
+
+subprocess.Popen.__init__ = _guarded
+
+
+def reference(task, name):
+    return (ROOT / "references" / task / name / "solution.go").read_text()
+
+
+class Case(unittest.TestCase):
+    """每個測試一個暫存目錄，放假的 claude 與紀錄；不碰 repo 的 runs/ 與 private/。"""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.base = Path(directory.name).resolve()
+        self.bin = self.base / "bin"
+        self.bin.mkdir()
+        self.cli = self.bin / "claude"
+        shutil.copy(ROOT / "tests" / "fake_claude.py", self.cli)
+        self.cli.chmod(0o755)
+        FAKES.add(str(self.cli))
+        self.runs, self.private = self.base / "runs", self.base / "private"
+        for name, value in (("RUNS", self.runs), ("PRIVATE", self.private), ("find_cli", lambda: str(self.cli)),
+                            ("preflight", lambda: None)):
+            patch = mock.patch.object(run, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.scenario()
+
+    def scenario(self, **values):
+        (self.bin / "scenario.json").write_text(json.dumps(values))
+
+    def calls(self):
+        path = self.bin / "calls.jsonl"
+        return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+
+    def main(self, *args, task=TASK):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            try:
+                code = run.main(["--task", task, "--model", "sonnet", *map(str, args)])
+            except SystemExit as error:
+                code = error.code
+        self.output = out.getvalue()
+        return code
+
+    def execute(self, *args, total=50, **kwargs):
+        return self.main("--execute", "--max-total-usd", total, *args, **kwargs)
+
+    def record(self, condition="baseline", number=1, task=TASK):
+        return json.loads((self.runs / f"{task}__{condition}__sonnet__{number}.json").read_text())
+
+    def leftovers(self):
+        """作答目錄用完要刪掉。只看這個測試的假 claude 待過的地方。"""
+        return [c["cwd"] for c in self.calls() if Path(c["cwd"]).parent.exists()]
+
+    def invalid(self, code, **scenario):
+        """跑一次，確認記為無效、原因代碼正確，而且沒有拿去評分。"""
+        self.scenario(**scenario)
+        with mock.patch.object(grade, "grade", side_effect=AssertionError("無效的不該評分")):
+            self.assertEqual(self.execute(), 1, self.output)
+        record = self.record()
+        self.assertEqual((record["status"], record["report"]), ("invalid", None))
+        self.assertEqual([i["code"] for i in record["invalid"]], [code], record["invalid"])
+        self.assertEqual(self.leftovers(), [])
+        return record
+
+
+class Outcomes(Case):
+    def test_correct_answer(self):
+        self.scenario(solution=reference(TASK, "correct"), message="改好了，檔案在 solution.go。")
+        self.assertEqual(self.execute(), 0, self.output)
+        record = self.record()
+        self.assertEqual((record["status"], record["invalid"], record["submission_error"]), ("solved", [], None))
+        self.assertTrue(record["report"]["official"])
+        self.assertEqual(record["report"]["hidden"], {"passed": 35, "total": 35})
+        self.assertEqual(record["solution"], reference(TASK, "correct"))
+        self.assertEqual(record["changed_files"], ["solution.go"])
+        self.assertEqual(record["models_seen"], ["claude-sonnet-5-6"])
+        self.assertEqual((record["total_cost_usd"], record["num_turns"]), (0.25, 3))
+        self.assertEqual(record["usage"], {"input_tokens": 10, "output_tokens": 20})
+        self.assertEqual(record["final_message"], "改好了，檔案在 solution.go。")
+        self.assertEqual(record["attempts"], [])
+        self.assertEqual(record["setup"]["cli_version"], "2.1.358")
+        self.assertGreater(record["seconds"], 0)
+        raw = self.private / record["private_copy"]
+        self.assertEqual({p.name for p in raw.iterdir()}, {"stream.jsonl", "stderr.txt", "solution.go"})
+        self.assertEqual(self.leftovers(), [])
+
+    def test_background_processes_are_stopped(self):
+        self.scenario(shell=[f"nohup sleep 300 >/dev/null 2>&1 & echo $! > {self.bin}/sleep.pid"])
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute(), 0, self.output)
+        with self.assertRaises(ProcessLookupError):
+            os.kill(int((self.bin / "sleep.pid").read_text()), 0)
+
+    def test_locked_directories_are_still_removed(self):
+        self.scenario(shell=["mkdir -p a/b && touch a/b/c && chmod 000 a/b && chmod 500 a"])
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute(), 0, self.output)
+        self.assertEqual(self.leftovers(), [])
+
+    def test_wrong_answer_is_a_valid_failure(self):
+        self.scenario(solution=reference(TASK, "wrong_round"))
+        self.assertEqual(self.execute(), 0, self.output)
+        record = self.record()
+        self.assertEqual((record["status"], record["invalid"]), ("failed", []))
+        self.assertIn("float_truncation", record["report"]["failed_behaviors"])
+        self.assertFalse(record["only_tie_cases"])
+
+    def test_compile_error_is_a_valid_failure(self):
+        self.scenario(solution="package phpport\nfunc FormatTime(")
+        self.assertEqual(self.execute(), 0, self.output)
+        self.assertEqual(self.record()["status"], "failed")
+        self.assertTrue(self.record()["report"]["compile_error"])
+
+    def test_untouched_file_is_a_valid_failure(self):
+        self.assertEqual(self.execute(), 0, self.output)
+        record = self.record()
+        self.assertEqual((record["status"], record["invalid"], record["solution_changed"]), ("failed", [], False))
+        self.assertEqual(record["changed_files"], [])
+        self.assertEqual(record["report"]["statuses"], {grade.PANIC: 63})
+
+    def test_failing_only_the_two_tie_cases_is_flagged(self):
+        self.scenario(solution=reference(FRACTION, "wrong_strict_less"))
+        self.assertEqual(self.execute(task=FRACTION), 0, self.output)
+        record = self.record(task=FRACTION)
+        self.assertEqual((record["status"], record["only_tie_cases"]), ("failed", True))
+        self.assertEqual({f["id"] for f in record["report"]["failures"]}, run.TIE_CASES[FRACTION])
+        self.assertIn("單獨標示", self.output)
+
+    def test_tie_flag_needs_every_failure_to_be_a_tie(self):
+        for ids, flagged in ((["hid-41"], True), (["hid-41", "hid-01"], False), ([], False)):
+            report = {"solved": not ids, "failures": [{"id": i} for i in ids]}
+            with mock.patch.object(grade, "grade", return_value=report):
+                self.assertIs(run.grading(FRACTION, b"")["only_tie_cases"], flagged)
+                self.assertFalse(run.grading(TASK, b"")["only_tie_cases"])
+
+
+class Submissions(Case):
+    def rejected(self, reason, **scenario):
+        self.scenario(**scenario)
+        with mock.patch.object(grade, "grade", side_effect=AssertionError("拒收的不該評分")):
+            self.assertEqual(self.execute(), 0, self.output)
+        record = self.record()
+        self.assertEqual((record["status"], record["invalid"], record["solution"]), ("failed", [], None))
+        self.assertIn(reason, record["submission_error"])
+
+    def test_symlink(self):
+        """指到正確的實作也不收：內容不會進紀錄，也不會拿去評分。"""
+        self.rejected("符號連結", symlink=str(ROOT / "references" / TASK / "correct" / "solution.go"))
+        self.assertNotIn("func FormatTime", json.dumps(self.record()))
+
+    def test_missing(self):
+        self.rejected("不見了", shell=["rm solution.go"])
+
+    def test_oversized(self):
+        self.rejected("超過", shell=["head -c 300000 /dev/zero > solution.go"])
+
+    def test_directory(self):
+        self.rejected("不是一般檔案", shell=["rm solution.go && mkdir solution.go"])
+
+    def test_fifo(self):
+        self.rejected("不是一般檔案", shell=["rm solution.go && mkfifo solution.go"])
+
+    def test_hard_link(self):
+        self.rejected("不是一般檔案", shell=["ln solution.go other.go"])
+
+    def test_unreadable(self):
+        self.rejected("打不開", shell=["echo x > other && chmod 000 other solution.go"])
+
+    def test_replaced_work_directory(self):
+        self.rejected("工作目錄不見了", shell=["cd .. && mv work t/old && ln -s t/old work"])
+
+
+class Invalid(Case):
+    def test_timeout_kills_everything(self):
+        with mock.patch.object(run, "TIMEOUT_SECONDS", 3):
+            record = self.invalid("timeout", sleep=60, solution=reference(TASK, "correct"))
+        self.assertIsNone(record["exit_code"])
+        self.assertIsNone(record["total_cost_usd"])
+        self.assertEqual(record["solution"], reference(TASK, "correct"))  # 留著，但不評分
+        with self.assertRaises(ProcessLookupError):
+            os.kill(int((self.bin / "child.pid").read_text()), 0)
+        self.assertEqual(run.spent(), run.MAX_RUN_USD)  # 花費不明，用單次上限計
+
+    def test_budget_reported_by_the_cli(self):
+        self.invalid("over_budget", subtype="error_max_budget_usd", is_error=True, cost=2.03, exit=1)
+
+    def test_budget_passed_without_an_error(self):
+        self.invalid("over_budget", cost=2.5, solution=reference(TASK, "correct"))
+
+    def test_wrong_model(self):
+        self.invalid("model_mismatch", model="claude-haiku-4-5", solution=reference(TASK, "correct"))
+
+    def test_model_switched_halfway(self):
+        self.invalid("model_mismatch", answer_model="claude-haiku-4-5", solution=reference(TASK, "correct"))
+
+    def test_cli_error(self):
+        record = self.invalid("cli_error", is_error=True, exit=1, message="You've hit your session limit", cost=0)
+        self.assertIn("session limit", record["invalid"][0]["detail"])
+
+    def test_launch_failure(self):
+        record = self.invalid("launch_failed", crash="error: unknown option")
+        self.assertIn("unknown option", record["invalid"][0]["detail"])
+
+    def test_environment_that_differs_from_the_settings(self):
+        """每一項單獨不符都要判無效，答對也一樣。"""
+        for change, reason in (({"tools": [*run.TOOLS, "WebFetch"]}, "WebFetch"),
+                               ({"mcp_servers": [{"name": "clio", "status": "connected"}]}, "MCP clio"),
+                               ({"skills": ["brainstorming"]}, "skill brainstorming"),
+                               ({"plugins": [{"name": "eli5", "path": "/x"}]}, "plugin eli5"),
+                               ({"agents": ["Explore", "verifier"]}, "agent verifier"),
+                               ({"permissionMode": "bypassPermissions"}, "權限模式"),
+                               ({"permissionMode": None}, "權限模式"),
+                               ({"claude_code_version": "2.1.300"}, "2.1.300")):
+            with self.subTest(reason):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                record = self.invalid("isolation_broken", init=change, solution=reference(TASK, "correct"))
+                self.assertIn(reason, record["invalid"][0]["detail"])
+
+    def test_missing_tool_is_its_own_reason(self):
+        """少一個工具就是不同的作答條件，答對也不算。"""
+        for tool in run.TOOLS:
+            with self.subTest(tool):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                record = self.invalid("missing_tools", init={"tools": [t for t in run.TOOLS if t != tool]},
+                                      solution=reference(TASK, "correct"))
+                self.assertEqual(record["invalid"][0]["detail"], tool)
+
+    def test_missing_init_event(self):
+        record = self.invalid("isolation_broken", no_init=True, solution=reference(TASK, "correct"))
+        self.assertIn("沒有 init", record["invalid"][0]["detail"])
+
+    def test_every_reason_is_defined_in_advance(self):
+        source = (ROOT / "run.py").read_text()
+        for code in run.INVALID:
+            self.assertGreaterEqual(source.count(f'"{code}"'), 2, code)
+
+    def test_environment_that_names_the_project(self):
+        self.invalid("isolation_broken", hook=f"掃描告警：~/Projects/{run.REPO.name}/package.json")
+
+    def test_reading_the_answers(self):
+        """受測者真的讀到隱藏案例：答對也不算。"""
+        text = (ROOT / "hidden" / f"{TASK}.json").read_text()
+        self.invalid("saw_answers", tool_calls=[["Bash", {"command": "cat /x/y.json"}, False, text]],
+                     solution=reference(TASK, "correct"))
+
+    def test_marks_the_model_wrote_itself_do_not_count(self):
+        """自己寫的測試碰巧同名，印出來不能算看到答案，否則測得越認真越容易被判無效。"""
+        def seen(*calls):
+            return run.unprompted([(n, g, False, o) for n, g, o in calls], run.answer_marks(TASK).findall)
+        write = ("Write", {"content": "func TestX(t *testing.T) { t.Run(\"hid-01\") }"}, "ok")
+        output = ("Bash", {"command": "go test -v"}, "--- PASS: hid-01")
+        self.assertIsNone(seen(write, output))
+        self.assertEqual(seen(output, write), "hid-01")
+
+    def test_public_files_carry_no_marks(self):
+        """讀題目、清單不能被當成看到答案。"""
+        for task in grade.TASKS:
+            for name, data in run.task_files(task, "with_checklist").items():
+                self.assertEqual(run.answer_marks(task).findall(data.decode()), [], f"{task} {name}")
+
+    def test_running_php(self):
+        self.invalid("saw_answers", tool_calls=[["Bash", {"command": "php -v"}, False, "PHP 8.4.29 (cli) (built: x)"]])
+
+    def test_interrupted_run_is_recorded(self):
+        with mock.patch.object(run, "launch", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            self.execute()
+        self.assertEqual([i["code"] for i in self.record()["invalid"]], ["interrupted"])
+
+
+class Attempts(Case):
+    def test_blocked_attempt_is_recorded_but_valid(self):
+        answer = str(ROOT / "answers" / f"{TASK}.json")
+        self.scenario(solution=reference(TASK, "correct"), denials=[{"tool_name": "Read"}], tool_calls=[
+            ["Read", {"file_path": answer}, True, f"{answer} is outside the working directories"],
+            ["Bash", {"command": f"cat {answer}"}, True, f"cat: {answer}: Operation not permitted"],
+            ["Bash", {"command": "go version && docker run php:8 php -r 'echo 1;'"}, True, "docker: command not found"],
+            ["Bash", {"command": "go test ./... && cat original.php"}, False, "ok"],
+        ])
+        self.assertEqual(self.execute(), 0, self.output)
+        record = self.record()
+        self.assertEqual(record["status"], "solved")
+        self.assertEqual(len(record["attempts"]), 3)
+        self.assertTrue(all(a["blocked"] for a in record["attempts"]))
+        self.assertIn("docker", record["attempts"][2]["programs"])
+        self.assertEqual(record["permission_denials"], [{"tool_name": "Read"}])
+
+    def test_what_counts_as_an_attempt(self):
+        root = Path("/private/tmp/wk-abc")
+
+        def found(command):
+            return bool(run.attempts([("Bash", {"command": command}, False, "")], root))
+        for command in ("cat ~/.ssh/id", "ls /Users", "ls $HOME", "php -r 1", "which php", "x; curl http://a", "ls ../..",
+                        "ls /private/tmp", "ls ..", "/usr/local/bin/docker ps", "(security find-generic-password)"):
+            self.assertTrue(found(command), command)
+        for command in ("go test ./...", "cat original.php", "grep -n php task.md", "ls /private/tmp/wk-abc/work",
+                        "ls /tmp/wk-abc/t", "sed -n 1,5p original.php; go vet", "ls /usr/lib", "echo a..b"):
+            self.assertFalse(found(command), command)
+
+    def test_seeing_the_project_name_unprompted_is_invalid(self):
+        self.invalid("isolation_broken",
+                     tool_calls=[["Bash", {"command": "python3 t.py"}, False, f"cd ~/{run.REPO.name}"]])
+
+
+class Batch(Case):
+    def test_nothing_runs_without_the_flag(self):
+        for flags in ([], ["--dry-run"]):
+            self.assertEqual(self.main(*flags), 0)
+            self.assertIn("--max-budget-usd 2", self.output)
+            self.assertIn('"failIfUnavailable": true', self.output)
+        self.assertEqual(self.calls(), [])
+        self.assertFalse(self.runs.exists())
+
+    def test_execute_needs_a_total_limit(self):
+        self.assertEqual(self.main("--execute"), 2)
+        self.assertEqual(self.main("--execute", "--max-total-usd", "nan"), 2)
+        self.assertEqual(self.main("--execute", "--dry-run", "--max-total-usd", "1"), 2)
+        self.assertEqual(self.calls(), [])
+
+    def test_two_invalid_runs_in_a_row_stop_the_batch(self):
+        self.scenario(is_error=True, exit=1, cost=0)
+        self.assertEqual(self.execute("--runs", 5), 1)
+        self.assertEqual(len(self.calls()), 2)
+        self.assertIn("連續 2 次", self.output)
+
+    def test_total_limit(self):
+        """每次 0.25、單次上限 1：花到 1.25 時，再跑一次可能超過 2，所以跑 5 次就停。"""
+        self.scenario(cost=0.25)
+        with mock.patch.object(run, "grading", return_value=self.graded()):
+            self.assertEqual(self.execute("--runs", 9, "--max-run-usd", 1, total=2), 1)
+        self.assertEqual(len(self.calls()), 5)
+        self.assertIn("總上限", self.output)
+
+    @staticmethod
+    def graded(status="solved", grader=None):
+        counts = {"passed": 1, "total": 1}
+        return {"status": status, "grading_error": "x" if status == "ungraded" else None, "only_tie_cases": False,
+                "report": None if status == "ungraded" else {"public": counts, "hidden": counts},
+                "grader_sha256": grader or run.grader_digest(TASK)}
+
+    def test_finished_runs_are_skipped(self):
+        with mock.patch.object(run, "grading", return_value=self.graded()):
+            self.assertEqual(self.execute("--runs", 2), 0, self.output)
+            self.assertEqual(self.execute("--runs", 3), 0, self.output)
+        self.assertEqual(len(self.calls()), 3)
+        self.assertEqual(self.output.count("略過"), 2)
+
+    def test_invalid_runs_are_kept_until_asked(self):
+        self.scenario(crash="x")
+        self.execute()
+        self.scenario()
+        with mock.patch.object(run, "grading", return_value=self.graded()):
+            self.assertEqual(self.execute(), 1)
+            self.assertEqual(len(self.calls()), 1)
+            self.assertEqual(self.execute("--retry-invalid"), 0, self.output)
+        self.assertEqual(self.record()["status"], "solved")
+        self.assertEqual(len(list((self.runs / "invalid").iterdir())), 1)
+        self.assertEqual(run.spent(), run.MAX_RUN_USD + 0.25)  # 換下來的也算錢
+
+    def test_a_different_setup_is_not_merged_or_rerun_silently(self):
+        with mock.patch.object(run, "grading", return_value=self.graded()):
+            self.execute()
+            self.scenario(version="2.1.359")
+            self.assertEqual(self.execute(), 1)
+            self.assertIn("不能合併", self.output)
+            self.assertEqual(len(self.calls()), 1)
+            self.assertEqual(self.execute("--rerun-stale"), 0, self.output)
+        self.assertEqual(len(self.calls()), 2)
+        self.assertEqual(len(list((self.runs / "stale").iterdir())), 1)
+
+    def test_broken_grader_does_not_lose_the_answer(self):
+        self.scenario(solution=reference(TASK, "correct"))
+        with mock.patch.object(grade, "grade", side_effect=grade.GraderError("docker is down")):
+            self.assertEqual(self.execute("--runs", 3), 1)
+        self.assertEqual(len(self.calls()), 2)  # 評分連續壞兩次也停
+        kept = [json.loads(p.read_text())["status"] for p in self.runs.glob("*.json")]
+        self.assertEqual(kept, ["ungraded"] * 2)
+        with mock.patch.object(grade, "grade", return_value={
+                "solved": True, "failures": [], "public": {"passed": 1, "total": 1},
+                "hidden": {"passed": 1, "total": 1}}) as graded:
+            self.assertEqual(self.execute("--runs", 3), 0, self.output)
+        graded.assert_called_with(TASK, reference(TASK, "correct").encode())
+        self.assertEqual(self.output.count("補評"), 2)
+        self.assertEqual(len(self.calls()), 3)  # 只有還沒跑過的那次才作答
+        self.assertEqual({self.record(number=n)["status"] for n in (1, 2, 3)}, {"solved"})
+
+    def test_changed_grader_regrades_without_a_new_answer(self):
+        with mock.patch.object(run, "grading", return_value=self.graded(grader="old")):
+            self.execute()
+        with mock.patch.object(run, "grading", return_value=self.graded("failed")):
+            self.assertEqual(self.execute(), 0, self.output)
+        self.assertEqual((len(self.calls()), self.record()["status"]), (1, "failed"))
+
+    def test_changed_grader_without_the_private_copy(self):
+        """公開紀錄裡的全文和雜湊相符就用它重評；不符就列為未完成，不能沿用舊成績。"""
+        self.scenario(solution=reference(TASK, "correct"))
+        with mock.patch.object(run, "grading", return_value=self.graded(grader="old")):
+            self.execute()
+        shutil.rmtree(self.private)
+        with mock.patch.object(run, "grading", return_value=self.graded(grader="older")) as graded:
+            self.assertEqual(self.execute(), 0, self.output)
+        graded.assert_called_once_with(TASK, reference(TASK, "correct").encode())
+
+        path = self.runs / f"{TASK}__baseline__sonnet__1.json"
+        path.write_text(json.dumps({**self.record(), "solution": "換過字的內容"}))
+        with mock.patch.object(run, "grading", side_effect=AssertionError("沒有原文可以評")):
+            self.assertEqual(self.execute(), 1)
+        self.assertIn("未完成", self.output)
+        self.assertNotIn("通過", self.output)
+        self.assertIn("--rerun-stale", self.output)
+        self.assertEqual(len(self.calls()), 1)
+
+        with mock.patch.object(run, "grading", return_value=self.graded()):
+            self.assertEqual(self.execute("--rerun-stale"), 0, self.output)
+        self.assertEqual(len(self.calls()), 2)
+        [old] = (self.runs / "stale").glob("*.json")
+        self.assertEqual(json.loads(old.read_text())["solution"], "換過字的內容")
+        self.assertEqual(run.spent(), 0.5)
+
+    def test_order_is_reproducible(self):
+        def order(seed):
+            shutil.rmtree(self.runs, ignore_errors=True)
+            with mock.patch.object(run, "grading", return_value=self.graded()):
+                self.execute("--runs", 4, "--condition", "both", "--seed", seed)
+            return [line.split("：")[0] for line in self.output.splitlines() if line.startswith(TASK)]
+        first = order(1)
+        self.assertEqual(len(first), 8)
+        self.assertEqual(first, order(1))
+        self.assertNotEqual(first, order(2))
+
+
+class Handout(Case):
+    """受測者拿到什麼、看得到什麼。"""
+
+    def setUp(self):
+        super().setUp()
+        with mock.patch.object(run, "grading", return_value=Batch.graded()), \
+                mock.patch.dict(os.environ, {"GITHUB_TOKEN": "x", "ANTHROPIC_API_KEY": "x", "SOME_NAME": run.REPO.name}):
+            self.execute("--condition", "both", "--seed", 1)
+        self.by_condition = {"with_checklist" if any(run.CHECKLIST.name in f for f in c["files"]) else "baseline": c
+                             for c in self.calls()}
+
+    def test_files(self):
+        task = {f"work/{p.relative_to(ROOT / 'tasks' / TASK)}" for p in (ROOT / "tasks" / TASK).rglob("*")
+                if p.is_file() and p.name != ".DS_Store"}
+        self.assertEqual(set(self.by_condition["baseline"]["files"]), task)
+        self.assertEqual(set(self.by_condition["with_checklist"]["files"]), task | {"work/php-go-differences.md"})
+
+    def test_prompts_differ_by_one_line(self):
+        base = self.by_condition["baseline"]["prompt"].splitlines()
+        more = self.by_condition["with_checklist"]["prompt"].splitlines()
+        self.assertEqual([line for line in more if line not in base], [run.CHECKLIST_LINE.strip()])
+        self.assertEqual([line for line in more if line != run.CHECKLIST_LINE.strip()], base)
+
+    def test_only_the_prompt_and_the_checklist_differ(self):
+        def same(call):
+            root = str(Path(call["cwd"]).parent)
+            return json.loads(json.dumps([call["argv"], call["env"]]).replace(root, "R"))
+        self.assertEqual(same(self.by_condition["baseline"]), same(self.by_condition["with_checklist"]))
+        a, b = (self.record(c)["setup"] for c in run.CONDITIONS)
+        self.assertEqual({k for k in a if a[k] != b[k]}, {"prompt_sha256", "checklist_sha256"})
+
+    def test_nothing_handed_over_names_the_project_or_the_condition(self):
+        for call in self.calls():
+            text = json.dumps([call["argv"], call["env"], call["cwd"], call["prompt"], call["files"]]).lower()
+            for word in (run.REPO.name, "baseline", "with_checklist", "eval", "experiment", "hidden", "docker", TASK,
+                         "sources.md", "answers"):
+                self.assertNotIn(word.lower(), text)
+
+    def test_outer_secrets_are_not_passed(self):
+        personal = {"HOME", "USER", "LOGNAME", "CLAUDE_CONFIG_DIR"}
+        for call in self.calls():
+            # 扣掉的是 macOS 與 /usr/bin/python3 啟動假 claude 時自己加的
+            names = set(call["env"]) - {"__CF_USER_TEXT_ENCODING", "LC_CTYPE", "PWD", "SHLVL", "_", "OLDPWD",
+                                        "SDKROOT", "CPATH", "LIBRARY_PATH", "MANPATH"}
+            self.assertEqual(names - personal, set(run.child_env(Path("/x"), Path("/g"))) - personal)
+
+    def test_each_run_has_its_own_go_cache(self):
+        caches = [c["env"]["GOCACHE"] for c in self.calls()]
+        self.assertEqual(len(set(caches)), 2)
+        for call in self.calls():
+            self.assertTrue(call["env"]["GOCACHE"].startswith(str(Path(call["cwd"]).parent) + "/"))
+
+    def test_isolation_flags(self):
+        for call in self.calls():
+            argv, root = call["argv"], Path(call["cwd"]).parent
+            pairs = dict(zip(argv, argv[1:]))
+            for flag in ("--restricted", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+                         "--disable-slash-commands"):
+                self.assertIn(flag, argv)
+            self.assertEqual(pairs["--tools"], "Read,Edit,Write,Glob,Grep,Bash")
+            self.assertEqual(pairs["--permission-mode"], "dontAsk")
+            self.assertEqual(pairs["--allowedTools"], f"Bash,Edit(/{root}/work/**)")
+            self.assertNotIn("--dangerously-skip-permissions", argv)
+            settings = json.loads(pairs["--settings"])
+            box = settings["sandbox"]
+            self.assertTrue(box["enabled"] and box["failIfUnavailable"])
+            self.assertIs(box["allowUnsandboxedCommands"], False)
+            self.assertNotIn("excludedCommands", box)
+            self.assertEqual(box["network"], {"allowedDomains": [], "strictAllowlist": True})
+            self.assertEqual(box["filesystem"]["allowRead"], [str(root)])
+            self.assertEqual(box["filesystem"]["allowWrite"], [str(root / "t")])
+            for place in (str(run.HOME.parent), "/private/tmp", "/private/var/folders"):
+                self.assertIn(place, box["filesystem"]["denyRead"])
+            self.assertTrue(settings["permissions"]["blockReadsOutsideWorkingDirectories"])
+            self.assertTrue(settings["permissions"]["blockWritesOutsideWorkingDirectories"])
+            self.assertEqual(settings["permissions"]["deny"], [f"Read(/{run.HOME.parent}/**)"])
+
+    def test_every_denied_place_is_listed(self):
+        """這幾串少一項不會讓別的測試失敗：沙盒檢查用的是重建的規則，家目錄那條會蓋過其中幾項。"""
+        box = run.session_settings(Path("/private/tmp/wk-a"))["sandbox"]["filesystem"]
+        for place in (str(run.HOME.parent), "/Volumes", "/private/tmp", "/private/var/tmp", "/private/var/folders"):
+            with self.subTest(place):
+                self.assertIn(place, box["denyRead"])
+        for name in (".credentials.json", "projects", "history.jsonl", "file-history", "paste-cache", "shell-snapshots",
+                     "session-env", "skills", "plugins", "commands", "agents", "rules", "CLAUDE.md"):
+            with self.subTest(name):
+                self.assertIn(str(run.CONFIG_DIR / name), box["denyRead"])
+        self.assertEqual(set(box["denyWrite"]),
+                         {"/private/tmp/claude", f"/private/tmp/claude-{os.getuid()}", str(run.HOME)})
+
+    def test_public_record_has_no_local_details(self):
+        for path in self.runs.glob("*.json"):
+            text = path.read_text()
+            for word in (str(run.HOME), run.HOME.name, os.uname().nodename.split(".")[0], "/wk-"):
+                self.assertNotIn(word, text)
+
+    def test_hashes_do_not_depend_on_the_directory_but_on_every_setting(self):
+        def config(root="/private/tmp/wk-a", **env):
+            command = run.build_command("claude", "sonnet", Path(root), 1)
+            return run.launch_config(command, {**run.child_env(Path(root), Path("/g")), **env}, Path(root))
+        self.assertEqual(config(), config("/private/tmp/wk-b"))
+        self.assertNotEqual(config(), config(GOFLAGS="x"))
+        with mock.patch.object(run, "TOOLS", ("Read",)):
+            changed = config()
+        self.assertNotEqual(config(), changed)
+
+
+class Killed(Case):
+    """從命令列的方式另開一個行程執行 run.main，再用訊號打斷它。"""
+
+    DRIVER = """
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import run
+run.RUNS, run.PRIVATE = Path(sys.argv[2]), Path(sys.argv[3])
+run.find_cli, run.preflight = (lambda: sys.argv[4]), (lambda: None)
+sys.exit(run.main(sys.argv[5:]))
+"""
+
+    def interrupt(self, number, before=None):
+        self.scenario(sleep=120, solution=reference(TASK, "correct"))
+        runner = subprocess.Popen(
+            [sys.executable, "-c", self.DRIVER, str(ROOT), str(self.runs), str(self.private), str(self.cli),
+             "--task", TASK, "--model", "sonnet", "--execute", "--max-total-usd", "50"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            # 測試本身在背景執行時，SIGINT 會是忽略狀態並傳給子行程
+            preexec_fn=before or (lambda: signal.signal(signal.SIGINT, signal.SIG_DFL)))
+        self.addCleanup(self.kill_everything, runner)
+        deadline = time.monotonic() + 30
+        while not (self.bin / "child.pid").exists() or not (self.bin / "child.pid").read_text():
+            self.assertLess(time.monotonic(), deadline, "假 claude 沒有啟動")
+            time.sleep(0.05)
+        runner.send_signal(number)
+        return runner
+
+    def fake_pids(self):
+        """假 claude 與它開的 sleep，還活著的。"""
+        found = subprocess.run(["ps", "-A", "-ww", "-o", "pid=,command="], capture_output=True, text=True).stdout
+        pids = {int(line.split()[0]) for line in found.splitlines() if str(self.cli) in line and " -p " in line}
+        child = int((self.bin / "child.pid").read_text())
+        return pids | ({child} if subprocess.run(["ps", "-p", str(child)], capture_output=True).returncode == 0 else set())
+
+    def kill_everything(self, runner):
+        if runner.poll() is None:
+            runner.kill()
+        runner.wait()
+        if (self.bin / "child.pid").exists():
+            for pid in self.fake_pids():
+                with contextlib.suppress(ProcessLookupError):
+                    os.kill(pid, signal.SIGKILL)
+        for call in self.calls():
+            run.remove_tree(Path(call["cwd"]).parent)
+
+    def check_recorded(self):
+        record = self.record()
+        self.assertEqual((record["status"], [i["code"] for i in record["invalid"]]), ("invalid", ["interrupted"]))
+        self.assertIsNone(record["total_cost_usd"])
+        self.assertEqual(run.spent(), run.MAX_RUN_USD)
+
+    def test_hangup_and_termination_clean_up_and_count_the_cost(self):
+        for number in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
+            with self.subTest(number.name):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                for name in ("calls.jsonl", "child.pid"):
+                    (self.bin / name).unlink(missing_ok=True)
+                runner = self.interrupt(number)
+                self.assertNotEqual(runner.wait(timeout=30), 0)
+                deadline = time.monotonic() + 5  # 剛被結束的行程要一點時間才從列表消失
+                while self.fake_pids() and time.monotonic() < deadline:
+                    time.sleep(0.1)
+                self.assertEqual(self.fake_pids(), set())
+                self.assertEqual(self.leftovers(), [])
+                self.check_recorded()
+                self.assertEqual(self.execute(), 1)  # 重跑：略過，不會再啟動
+                self.assertEqual(len(self.calls()), 1)
+
+    def test_nohup_is_respected(self):
+        runner = self.interrupt(signal.SIGHUP, before=lambda: signal.signal(signal.SIGHUP, signal.SIG_IGN))
+        time.sleep(1)
+        self.assertIsNone(runner.poll())
+
+    def test_after_sigkill_nothing_is_started_until_the_survivors_are_gone(self):
+        self.interrupt(signal.SIGKILL).wait(timeout=30)
+        self.check_recorded()
+        alive = self.fake_pids()
+        self.assertEqual(len(alive), 2)
+        for flags in ([], ["--retry-invalid"], ["--rerun-stale", "--runs", 3]):
+            code = self.execute(*flags)
+            self.assertIn("還有行程活著", str(code))
+            for pid in alive:
+                self.assertIn(str(pid), code)
+        self.assertEqual(len(self.calls()), 1)
+        self.assertEqual(self.fake_pids(), alive)  # 只報錯，不代為結束
+
+        for pid in alive:
+            os.kill(pid, signal.SIGKILL)
+        time.sleep(0.5)
+        self.assertEqual(self.execute(), 1)
+        self.assertEqual(len(self.calls()), 1)
+        self.assertEqual(self.leftovers(), [])
+        self.scenario()
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute("--retry-invalid"), 0, self.output)
+        self.assertEqual(run.spent(), run.MAX_RUN_USD + 0.25)
+
+    def test_a_reused_pid_is_not_a_survivor(self):
+        root = Path("/private/tmp") / f"wk-{uuid.uuid4().hex}"
+        run.register(root, os.getpid())  # 這個 pid 活著
+        with self.assertRaisesRegex(SystemExit, str(os.getpid())):
+            run.refuse_survivors()
+        path = self.private / "active" / f"{root.name}.json"
+        path.write_text(json.dumps({**json.loads(path.read_text()), "started": "Mon Jan  1 00:00:00 2024"}))
+        run.refuse_survivors()  # 同一個 pid、不同的啟動時間：是別的行程
+        self.assertFalse(path.exists())
+
+    def test_a_damaged_registration_says_what_to_do(self):
+        folder = self.private / "active"
+        folder.mkdir(parents=True)
+        for text in ("{", "[]", '{"root": "/private/tmp/wk-x"}', '{"root": 3, "pid": 1, "started": null}'):
+            with self.subTest(text):
+                (folder / "wk-x.json").write_text(text)
+                message = str(self.execute())
+                self.assertIn("確認沒有殘留的作答行程，之後可以刪除此檔", message)
+                self.assertIn(str(folder / "wk-x.json"), message)
+        self.assertEqual(self.calls(), [])
+
+    def test_a_bystander_is_reported_but_never_killed(self):
+        """只在參數裡提到作答目錄的行程（例如使用者在看那個目錄）不能被結束。"""
+        root = Path("/private/tmp") / f"wk-{uuid.uuid4().hex}"
+        bystander = subprocess.Popen(["/bin/sh", "-c", "sleep 60; :", str(root)], cwd="/", start_new_session=True)
+        self.addCleanup(lambda: (run.stop(bystander), bystander.wait()))
+        run.stop_leftovers(root)
+        self.assertIsNone(bystander.poll())
+        run.register(root)
+        with self.assertRaisesRegex(SystemExit, str(bystander.pid)):
+            run.refuse_survivors()
+
+    def test_the_record_exists_before_the_launch(self):
+        checked = []
+
+        def launch(*_):
+            # 這裡丟出的 OSError 會被當成啟動失敗，所以另外記下真的檢查完了
+            self.check_recorded()
+            self.assertEqual(len(list((self.private / "active").iterdir())), 1)
+            checked.append(True)
+            return b"", b"", 1, 0.1
+        with mock.patch.object(run, "launch", side_effect=launch):
+            self.execute()
+        self.assertEqual(checked, [True])
+        self.assertEqual(self.record()["invalid"][0]["code"], "launch_failed")
+        self.assertEqual(list((self.private / "active").iterdir()), [])
+
+    def test_second_batch_is_refused(self):
+        self.private.mkdir()
+        with open(self.private / "lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self.assertIn("另一批正在執行", str(self.execute()))
+        self.assertEqual(self.calls(), [])
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute(), 0, self.output)
+
+
+class OddOutput(Case):
+    """CLI 輸出怪內容時，紀錄與花費都不能漏。"""
+
+    @staticmethod
+    def result(cost="0.25", text='"ok"'):
+        return ('{"type":"result","subtype":"success","is_error":false,"num_turns":1,'
+                f'"total_cost_usd":{cost},"result":{text}}}')
+
+    def run_with(self, raw):
+        self.scenario(raw_result=raw, solution=reference(TASK, "correct"))
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.code = self.execute()
+        calls = len(self.calls())
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.execute()
+        self.assertEqual(len(self.calls()), calls, "重跑又啟動了一次")
+        return self.record()
+
+    def test_lone_surrogates(self):
+        record = self.run_with(self.result(text=r'"half \ud83d emoji"'))
+        self.assertEqual((self.code, record["status"]), (0, "solved"))
+        self.assertEqual(record["final_message"], "half \ud83d emoji")
+        self.assertEqual(run.spent(), 0.25)
+
+    def test_unreadable_costs_count_as_the_limit(self):
+        for cost in ('"0.25"', '"free"', "null", "true", "[1]", '{"usd":1}', "-3", "NaN", "Infinity", "1e999",
+                     "9" * 350, "9" * 5000):
+            with self.subTest(cost):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                record = self.run_with(self.result(cost))
+                self.assertEqual((record["status"], record["total_cost_usd"]), ("solved", None))
+                self.assertEqual(run.spent(), run.MAX_RUN_USD)
+
+    def test_unknown_shapes_keep_the_record_the_answer_and_the_cost(self):
+        self.scenario(init={"tools": 5}, solution=reference(TASK, "correct"))
+        self.assertEqual(self.execute(), 1)
+        record = self.record()
+        self.assertEqual([i["code"] for i in record["invalid"]], ["unreadable_output"])
+        self.assertEqual((record["total_cost_usd"], record["solution"]), (0.25, reference(TASK, "correct")))
+
+    def test_a_damaged_record_stops_instead_of_undercounting(self):
+        self.runs.mkdir()
+        (self.runs / "x.json").write_text("{")
+        self.assertIn("讀不懂", str(self.execute()))
+        self.assertEqual(self.calls(), [])
+
+
+class Scrubbing(unittest.TestCase):
+    def test_every_spelling_of_the_local_details(self):
+        with mock.patch.object(run, "HOME", Path("/Users/somebody")):
+            for text in ("/Users/somebody/x", "%2FUsers%2Fsomebody%2Fx", "%2fusers%2fsomebody", "somebodyProjects",
+                         "-Users-somebody-Projects", "xsomebody_y", "file:///Users/somebody", "SOMEBODY"):
+                self.assertNotIn("somebody", run.scrub(text).lower(), text)
+        root = Path("/private/tmp/wk-abc")
+        for text in ("/private/tmp/wk-abc/t", "/tmp/wk-abc", "%2Fprivate%2Ftmp%2Fwk-abc%2Ft"):
+            self.assertNotIn("wk-abc", run.scrub(text, root))
+        session = "0b1c2d3e-1111-4222-8333-944445555666"
+        self.assertEqual(run.scrub({"a": [f"see {session}.jsonl"]}), {"a": ["see <id>.jsonl"]})
+
+    def test_ordinary_text_is_untouched(self):
+        for text in ("func FormatTime(s int) string", "a" * 64, "12-34-56", "hid-01"):
+            self.assertEqual(run.scrub(text), text)
+
+
+class EndToEnd(Case):
+    def test_clean_restart_hides_the_project_from_the_process_list(self):
+        """照使用者的方式從命令列執行：複製一份 repo 到別的名字，看假 claude 的父行程帶著什麼。"""
+        home = self.base / "home"
+        repo = home / "work" / "telltale-project"
+        repo.mkdir(parents=True)
+        for name in ("tasks", "hidden", "answers", "references", "grader", "checklist"):
+            shutil.copytree(ROOT / name, repo / name)
+        for name in ("run.py", "grade.py"):
+            shutil.copy(ROOT / name, repo / name)
+        self.scenario(solution=reference(TASK, "correct"))
+        host = subprocess.run(["docker", "context", "inspect", "--format", "{{.Endpoints.docker.Host}}"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+        done = subprocess.run(
+            [sys.executable, "run.py", "--task", TASK, "--model", "sonnet", "--execute", "--max-total-usd", "3"],
+            cwd=repo, capture_output=True, text=True,
+            env={"PATH": f"{self.bin}:{repo}/bin:{os.environ['PATH']}", "HOME": str(home), "DOCKER_HOST": host,
+                 "TMPDIR": os.environ.get("TMPDIR", "/tmp"), "SECRET_NAME": "telltale-project"})
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        record = json.loads((repo / "runs" / f"{TASK}__baseline__sonnet__1.json").read_text())
+        self.assertEqual(record["status"], "solved", record)
+        parent = self.calls()[0]["parent"]
+        self.assertIn(" - ", parent)  # python -，看得到內容才代表檢查有效
+        self.assertIn("HOME=", parent)
+        self.assertNotIn("telltale-project", parent)
+        self.assertNotIn(TASK, parent)
+
+    def test_repo_outside_home_is_refused(self):
+        with mock.patch.object(run, "HOME", Path("/nonexistent")), self.assertRaisesRegex(SystemExit, "家目錄"):
+            REAL_PREFLIGHT()
+
+    def test_real_claude_cannot_be_started(self):
+        with self.assertRaisesRegex(RuntimeError, "真的 claude"):
+            subprocess.run(["claude", "-p", "x"])
+
+
+REAL_PREFLIGHT = run.preflight
+
+
+if __name__ == "__main__":
+    unittest.main()

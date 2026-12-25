@@ -26,11 +26,12 @@ import subprocess
 import sys
 import tempfile
 import threading
+import traceback
 import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TASKS = sorted(p.name for p in (ROOT / "tasks").iterdir() if p.is_dir())
+TASKS = sorted(p.name for p in (ROOT / "tasks").glob("*") if p.is_dir())
 
 # 案例的判定結果。只有 pass 算通過。
 PASS = "pass"
@@ -54,6 +55,11 @@ EXIT_OVER_MEMORY = 97
 RESULT_MARK = b"\x1ephp-to-go-result "
 # 這些離開碼也可能是 runner 讀不到輸入（98）或 docker 自己失敗（125 到 127），要另外確認是誰的問題。
 AMBIGUOUS_EXITS = {98, 125, 126, 127}
+
+# 受測者看得到的執行限制，每份 task.md 都寫了這些數字；重複次數與堆積上限在 grader/runner.go。
+CASE_TIMEOUT = 10.0
+CONTAINER_MEMORY = "768m"
+CONTAINER_CPUS = "1"
 
 BUILD_TIMEOUT = 180
 STARTUP_GRACE = 20  # 案例的時間上限由容器內的 runner 計時；這是它失效時，從外面強制結束的寬限
@@ -128,19 +134,20 @@ def load_set(name, cases_path, answers_path, allow_fake):
         raw = cases_path.read_bytes()
         cases = json.loads(raw)["cases"]
         answers = json.loads(answers_path.read_bytes())
-    except (OSError, ValueError, KeyError) as error:
-        raise GraderError(f"cannot load {name} cases or answers: {error}") from error
-    if answers.get("fake") is not False and not allow_fake:
-        raise GraderError(f"{answers_path} is not an official PHP answer file")
-    if answers["cases_sha256"] != hashlib.sha256(raw).hexdigest():
-        raise GraderError(f"{answers_path} was generated from a different version of {cases_path}")
-    if [c["id"] for c in cases] != list(answers["results"]) or not cases:
-        raise GraderError(f"{answers_path} does not cover exactly the cases in {cases_path}")
-    return [
-        {"set": name, "id": c["id"], "behavior": c.get("behavior"), "note": c.get("note"),
-         "args": c["args"], "expected": normalize_outcome(answers["results"][c["id"]])}
-        for c in cases
-    ]
+        if answers.get("fake") is not False and not allow_fake:
+            raise GraderError(f"{answers_path} is not an official PHP answer file")
+        if answers["cases_sha256"] != hashlib.sha256(raw).hexdigest():
+            raise GraderError(f"{answers_path} was generated from a different version of {cases_path}")
+        if [c["id"] for c in cases] != list(answers["results"]) or not cases:
+            raise GraderError(f"{answers_path} does not cover exactly the cases in {cases_path}")
+        return [
+            {"set": name, "id": c["id"], "behavior": c.get("behavior"), "note": c.get("note"),
+             "args": c["args"], "expected": normalize_outcome(answers["results"][c["id"]])}
+            for c in cases
+        ]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        # 缺鍵、型別不對、值的格式錯都是檔案壞了，不能讓它變成「受測者答錯」的離開碼。
+        raise GraderError(f"cannot load {name} cases or answers: {type(error).__name__}: {error}") from error
 
 
 def load_cases(task, answers_dir=None):
@@ -282,7 +289,8 @@ class Sandbox:
             "docker", "run", "--rm", "--interactive", "--name", name, "--label", f"{LABEL}={self.run_id}",
             "--pull", "never", "--network", "none", "--ipc", "none", "--read-only", "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges", "--user", "65534:65534", "--log-driver", "none",
-            "--memory", "768m", "--memory-swap", "768m", "--pids-limit", "64", "--cpus", "1",
+            "--memory", CONTAINER_MEMORY, "--memory-swap", CONTAINER_MEMORY, "--pids-limit", "64",
+            "--cpus", CONTAINER_CPUS,
             "--ulimit", "core=0", "--workdir", "/",
             *(part for d in MASKED for part in ("--tmpfs", f"/{d}:ro,size=4k,mode=555")),
             "--mount", f"type=bind,src={binary},dst=/runner,readonly",
@@ -366,15 +374,19 @@ def run_cases(sandbox, task, binary, cases, work, env, timeout):
     # 沒有正常結束的，先確認環境沒壞，才算在受測者頭上。
     if any(code != 0 for *_, code in results):
         check_environment(sandbox, compile_starter(task, work, env), cases)
-        for i, (*_, code) in enumerate(results):
-            if code in AMBIGUOUS_EXITS:  # docker 偶發失敗也是這些離開碼，重跑一次再定案
-                results[i] = execute(sandbox, binary, cases[i], timeout)
-        if any(code in AMBIGUOUS_EXITS for *_, code in results):
+        # docker 偶發失敗也是這些離開碼；None 是容器內的計時器沒有回報、從外面強制結束，
+        # 可能是 docker 卡住。都重跑一次再定案。容器內計時器回報的逾時（96）不重跑。
+        unclear = [i for i, (*_, code) in enumerate(results) if code is None or code in AMBIGUOUS_EXITS]
+        with concurrent.futures.ThreadPoolExecutor(JOBS) as pool:
+            again = pool.map(lambda i: execute(sandbox, binary, cases[i], timeout), unclear)
+            for i, result in zip(unclear, again):
+                results[i] = result
+        if any(code is None or code in AMBIGUOUS_EXITS for *_, code in results):
             check_environment(sandbox, work / "starter", cases)
     return results
 
 
-def grade(task, solution, timeout=10.0, answers_dir=None, only=None):
+def grade(task, solution, timeout=CASE_TIMEOUT, answers_dir=None, only=None):
     """solution 是 solution.go 的內容（bytes）。回傳報告 dict。
 
     answers_dir 與 only（只跑這些案例代號）給測試用，報告的 official 會是 False。
@@ -458,7 +470,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("task", choices=TASKS)
     parser.add_argument("solution", type=Path, help="受測者的 solution.go")
-    parser.add_argument("--timeout", type=float, default=10.0, help="每筆案例的秒數上限")
+    parser.add_argument("--timeout", type=float, default=CASE_TIMEOUT, help="每筆案例的秒數上限")
     parser.add_argument("--json", type=Path, help="把完整報告寫成 JSON")
     options = parser.parse_args()
     # 被要求結束時走正常的例外流程，容器才會清掉。
@@ -467,11 +479,14 @@ def main():
         report = grade(options.task, options.solution.read_bytes(), options.timeout)
         if options.json:
             write_report(options.json, report)
+        print_report(report)
+        return 0 if report["solved"] else 1
     except (GraderError, OSError) as error:
         print(f"評分環境有問題：{error}", file=sys.stderr)
-        return 2
-    print_report(report)
-    return 0 if report["solved"] else 1
+    except Exception as error:  # 沒預料到的錯也不能用離開碼 1，那代表受測者答錯
+        traceback.print_exc()
+        print(f"評分環境有問題：{type(error).__name__}: {error}", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":

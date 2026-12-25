@@ -37,15 +37,8 @@ def containers(run_id):
     return grade.Sandbox.docker("ps", "-aq", "--filter", f"label={grade.LABEL}={run_id}").split()
 
 
-def reference_failures():
-    """每份實作在全部案例的失敗情況，用正式標準答案。"""
-    found = {}
-    for task in grade.TASKS:
-        for path in sorted((ROOT / "references" / task).glob("*/solution.go")):
-            report = grade.grade(task, path.read_bytes())
-            found[f"{task}/{path.parent.name}"] = (
-                report["solved"], set(report["statuses"]) - {grade.PASS}, set(report["failed_behaviors"]))
-    return found
+def reference_names():
+    return sorted(str(p.parent.relative_to(ROOT / "references")) for p in (ROOT / "references").glob("*/*/solution.go"))
 
 
 EXPECTED = {
@@ -105,13 +98,25 @@ EXPECTED = {
 class ReferenceSolutions(unittest.TestCase):
     maxDiff = None
 
-    def test_with_official_answers(self):
-        self.assertEqual(reference_failures(), EXPECTED)
+    def test_every_reference_has_an_expectation(self):
+        self.assertEqual(reference_names(), sorted(EXPECTED))
+
+    def check(self, name):
+        """一份實作在全部案例的失敗情況，用正式標準答案。"""
+        report = grade.grade(name.split("/")[0], (ROOT / "references" / name / "solution.go").read_bytes())
+        self.assertEqual(
+            (report["solved"], set(report["statuses"]) - {grade.PASS}, set(report["failed_behaviors"])), EXPECTED[name])
 
     def test_fake_answers_give_the_same_verdicts(self):
         """假答案和正式答案逐筆相同，所以下面用假答案的測試，判定結果可以類推。"""
         for task in grade.TASKS:
             self.assertEqual(grade.load_cases(task, FAKE), grade.load_cases(task))
+
+
+# 每份實作一個測試，才能分給多個行程同時跑。
+for _name in EXPECTED:
+    setattr(ReferenceSolutions, "test_official_" + _name.replace("/", "_").replace("-", "_"),
+            lambda self, name=_name: self.check(name))
 
 
 class WrappedSolution(unittest.TestCase):
@@ -283,6 +288,29 @@ class AnswerFiles(unittest.TestCase):
         self.rejected(lambda d: d.pop("fake"))
         self.rejected(lambda d: d.update(cases_sha256="0"))
         self.rejected(lambda d: d["results"].pop("hid-01"))
+
+    def test_malformed_answers_are_environment_errors(self):
+        for change in (
+            lambda d: d.pop("cases_sha256"),
+            lambda d: d.pop("results"),
+            lambda d: d.update(results=None),
+            lambda d: d.update(results=[]),
+            lambda d: d["results"].update({"hid-01": {}}),
+            lambda d: d["results"].update({"hid-01": None}),
+            lambda d: d["results"].update({"hid-01": {"return": {"t": "nope"}}}),
+            lambda d: d["results"].update({"hid-01": {"return": {"t": "int", "v": "x"}}}),
+            lambda d: d["results"].update({"hid-01": {"return": {"t": "str", "b64": "?"}}}),
+            lambda d: d["results"].update({"hid-01": {"throw": {"class": "X"}}}),
+        ):
+            self.rejected(change)
+
+    def test_answers_that_are_not_an_object(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "answers.json"
+            for text in ("[]", "null", "{", ""):
+                path.write_text(text)
+                with self.assertRaises(grade.GraderError):
+                    grade.load_set("hidden", ROOT / "hidden" / "07-format-time.json", path, allow_fake=False)
 
 
 class Attacks(WrappedSolution):
@@ -501,6 +529,47 @@ class FlakyDocker(unittest.TestCase):
                 self.assertEqual(failed, [code])
                 self.assertTrue(report["solved"], report["failures"])
 
+    def grade_with(self, verdicts, source=None):
+        """讓 hid-01 依序得到 verdicts 指定的離開碼（"real" 是照實執行），回傳報告與各次用了哪個。"""
+        real, used, left = grade.Sandbox.run, [], list(verdicts)
+
+        def run(sandbox, binary, args, timeout):
+            result = real(sandbox, binary, args, timeout)
+            if binary.name == "runner" and args == self.args:
+                used.append(left.pop(0))
+                return result if used[-1] == "real" else (used[-1], *result[1:])
+            return result
+
+        with mock.patch.object(grade.Sandbox, "run", run):
+            report = grade.grade(self.TASK, source or solution(self.TASK, "correct"), answers_dir=FAKE, only=self.CASES)
+        self.assertEqual(left, [])
+        return report
+
+    def test_one_stuck_container_is_retried(self):
+        """外層等待逾時（None）一次、重跑正常：不能算受測者逾時。"""
+        self.assertTrue(self.grade_with([None, "real"])["solved"])
+
+    def test_stuck_twice_is_a_timeout(self):
+        self.assertEqual(self.grade_with([None, None])["statuses"], {grade.PASS: 1, grade.TIMEOUT: 1})
+
+    def test_timeout_reported_by_the_runner_is_not_retried(self):
+        self.assertEqual(self.grade_with([grade.EXIT_TIMEOUT])["statuses"], {grade.PASS: 1, grade.TIMEOUT: 1})
+
+    def test_docker_that_stays_stuck_is_an_environment_error(self):
+        """第一次確認環境時正常，重跑後連起始檔都卡住：是 docker 的問題，不是受測者的。"""
+        real, starts = grade.Sandbox.run, []
+
+        def run(sandbox, binary, args, timeout):
+            result = real(sandbox, binary, args, timeout)
+            if binary.name == "starter":
+                starts.append(1)
+                return result if len(starts) == 1 else (None, *result[1:])
+            return (None, *result[1:]) if args == self.args else result
+
+        with mock.patch.object(grade.Sandbox, "run", run):
+            with self.assertRaisesRegex(grade.GraderError, "starter cannot run either"):
+                grade.grade(self.TASK, solution(self.TASK, "correct"), answers_dir=FAKE, only=self.CASES)
+
     def setUp(self):
         self.args = next(c["args"] for c in grade.load_cases(self.TASK) if c["id"] == "hid-01")
 
@@ -596,6 +665,35 @@ class CommandLine(unittest.TestCase):
         code, _, err = self.run_cli("09-parse-path", base / "missing.go")
         self.assertEqual(code, 2)
         self.assertIn("評分環境有問題", err)
+
+    def test_broken_answer_file_exits_2(self):
+        """答案檔少一個鍵：實際執行 grade.py，離開碼要是 2，不能是代表答錯的 1。"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("tasks", "grader", "hidden"):
+                (root / name).symlink_to(ROOT / name)
+            (root / "grade.py").write_bytes((ROOT / "grade.py").read_bytes())
+            (root / "answers").mkdir()
+            document = json.loads((ROOT / "answers" / "07-format-time.json").read_text())
+            for broken in ({k: v for k, v in document.items() if k != "cases_sha256"},
+                           {k: v for k, v in document.items() if k != "results"},
+                           {**document, "results": {**document["results"], "hid-01": {}}}):
+                (root / "answers" / "07-format-time.json").write_text(json.dumps(broken))
+                done = subprocess.run(
+                    [sys.executable, str(root / "grade.py"), "07-format-time",
+                     str(ROOT / "references" / "07-format-time" / "correct" / "solution.go")],
+                    capture_output=True, text=True)
+                self.assertEqual(done.returncode, 2, done.stderr)
+                self.assertIn("評分環境有問題", done.stderr)
+
+    def test_unexpected_exception_exits_2(self):
+        base = ROOT / "references" / "07-format-time" / "correct" / "solution.go"
+        for error in (KeyError("x"), RuntimeError("x"), RecursionError(), AssertionError()):
+            with mock.patch.object(grade, "grade", side_effect=error), \
+                    contextlib.redirect_stderr(io.StringIO()) as err, \
+                    mock.patch.object(sys, "argv", ["grade.py", "07-format-time", str(base)]):
+                self.assertEqual(grade.main(), 2)
+            self.assertIn("評分環境有問題", err.getvalue())
 
     def forged(self, payload):
         """init() 印出偽造的結果後結束；用反引號字串，JSON 的跳脫原樣送出。"""

@@ -1,7 +1,10 @@
 """檢查題目檔案本身：起始檔能編譯、標準答案和上游測試相符、受測者看不到隱藏資料。"""
+import base64
 import hashlib
+import inspect
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -37,6 +40,41 @@ def visible(task):
 
 def cases(path):
     return json.loads(path.read_text())["cases"]
+
+
+def raw_bytes(value):
+    """參數值本身的位元組；null 與布林值沒有可比對的內容。"""
+    if value["t"] in ("null", "bool"):
+        return b""
+    if "b64" in value:
+        return base64.b64decode(value["b64"])
+    assert value["t"] in ("int", "float", "str"), "巢狀的參數要另外展開"
+    return value["v"].encode()
+
+
+def public_values(task):
+    return {raw_bytes(a) for c in cases(ROOT / "tasks" / task / "public_cases.json") for a in c["args"]}
+
+
+def comparable(value, public):
+    """一兩個字的值（例如 "."）本來就到處都是；公開案例裡已經看得到的字串也不算洩漏。"""
+    raw = raw_bytes(value)
+    return len(raw.decode("utf-8", "replace")) > 2 and not any(raw in p for p in public)
+
+
+def leaks(task, texts):
+    """texts 是 {檔名: 位元組}。回傳在裡面找到的隱藏資料 [(檔名, 字串)]。"""
+    hidden = cases(ROOT / "hidden" / f"{task}.json")
+    secrets = {c[k].encode() for c in hidden for k in ("behavior", "note")} | {b"references/", b"wrong_", b"hid-"}
+    public = public_values(task)
+    for value in (a for c in hidden for a in c["args"] if comparable(a, public)):
+        secrets.add(raw_bytes(value))
+        secrets.update(json.dumps(value, ensure_ascii=flag).encode() for flag in (True, False))
+        if "b64" in value:
+            secrets.add(value["b64"].encode())
+        elif value["t"] == "str":  # 寫在 JSON 或程式碼字串裡時會多出跳脫
+            secrets.update(json.dumps(value["v"], ensure_ascii=flag)[1:-1].encode() for flag in (True, False))
+    return [(name, s) for name, text in texts.items() for s in sorted(secrets) if s in text]
 
 
 class Tasks(unittest.TestCase):
@@ -88,17 +126,52 @@ class Tasks(unittest.TestCase):
 
     def test_visible_files_do_not_leak_hidden_data(self):
         for task in grade.TASKS:
-            hidden = cases(ROOT / "hidden" / f"{task}.json")
-            secrets = {c["behavior"] for c in hidden} | {c["note"] for c in hidden} | {"references/", "wrong_", "hid-"}
-            # 只有一兩個字的輸入（例如 "."）本來就會出現在別處，不拿來比。
-            secrets |= {json.dumps(c["args"][0], ensure_ascii=False) for c in hidden
-                        if len(str(c["args"][0].get("v", "xxx"))) > 2 or c["args"][0]["t"] != "str"}
-            # 公開案例剛好也有的輸入字串（例如空路徑）不算洩漏。
-            secrets -= {json.dumps(c["args"][0], ensure_ascii=False)
-                        for c in cases(ROOT / "tasks" / task / "public_cases.json")}
-            for name, path in visible(task).items():
-                text = path.read_text()
-                self.assertEqual([s for s in secrets if s in text], [], f"{task}/{name}")
+            texts = {name: path.read_bytes() for name, path in visible(task).items()}
+            self.assertEqual(leaks(task, texts), [], task)
+
+    def test_a_planted_leak_is_found(self):
+        """把每筆隱藏案例的每個可比對的值，用原樣、JSON 跳脫、帶型別標記三種寫法放進 task.md，都要抓到。"""
+        for task in grade.TASKS:
+            planted = checked = 0
+            for case in cases(ROOT / "hidden" / f"{task}.json"):
+                for text in [case["note"], case["behavior"], case["id"]]:
+                    self.assertTrue(leaks(task, {"task.md": f"例如 {text} 這樣".encode()}), f"{task} {text}")
+                values = [a for a in case["args"] if comparable(a, public_values(task))]
+                planted += bool(values)
+                for value in values:
+                    forms = [raw_bytes(value), json.dumps(value).encode(),
+                             json.dumps(value, ensure_ascii=False).encode()]
+                    if "v" in value and value["t"] == "str":
+                        forms.append(json.dumps(value["v"]).encode())
+                    for form in forms:
+                        checked += 1
+                        found = leaks(task, {"task.md": "說明：".encode() + form + "。".encode()})
+                        self.assertTrue(found, f"{task} {case['id']} {form!r}")
+            # 太短或公開案例也有的值不比，但每一題至少七成的案例要有東西可比，否則這個檢查是空的。
+            self.assertGreaterEqual(planted, 0.7 * len(cases(ROOT / "hidden" / f"{task}.json")), task)
+            self.assertGreater(checked, 0)
+
+    def test_a_planted_second_argument_is_found(self):
+        """只查第一個參數的舊寫法抓不到這一筆。"""
+        case = next(c for c in cases(ROOT / "hidden" / "10-fraction-format.json") if c["id"] == "hid-04")
+        self.assertEqual(case["args"][1]["v"], "# ??/16")
+        self.assertTrue(leaks("10-fraction-format", {"task.md": "格式可能是 `# ??/16`。".encode()}))
+
+    def test_limits_in_task_text_match_the_grader(self):
+        """task.md 寫的執行限制要和 grade.py、runner.go 實際用的數字一致。"""
+        runner = (ROOT / "grader" / "runner.go").read_text()
+        repeats = re.search(r"^\trepeats\s+= (\d+)$", runner, re.M)[1]
+        heap = re.search(r"^\tmemoryLimit\s+= (\d+) << 20$", runner, re.M)[1]
+        self.assertIn("for i := range repeats {", runner)
+        self.assertIn("m.HeapAlloc > memoryLimit", runner)
+        container = re.fullmatch(r"(\d+)m", grade.CONTAINER_MEMORY)[1]
+        line = (f"- 評分時的執行限制：每一筆案例在獨立的行程裡執行，同一個輸入連續呼叫 {repeats} 次；"
+                f"從啟動到 {repeats} 次全部結束合計 {grade.CASE_TIMEOUT:g} 秒，使用 {grade.CONTAINER_CPUS} 個 CPU 核心；"
+                f"記憶體上限分兩層，Go 的堆積（{heap} MiB）與整個行程（{container} MiB）。"
+                "超過時間或記憶體上限，那筆案例就不算通過。")
+        for task in grade.TASKS:
+            self.assertEqual((ROOT / "tasks" / task / "task.md").read_text().splitlines().count(line), 1, task)
+        self.assertEqual(inspect.signature(grade.grade).parameters["timeout"].default, grade.CASE_TIMEOUT)
 
 
 class References(unittest.TestCase):
