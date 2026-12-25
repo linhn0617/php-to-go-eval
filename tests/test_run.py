@@ -170,8 +170,8 @@ class Outcomes(Case):
         for ids, flagged in ((["hid-41"], True), (["hid-41", "hid-01"], False), ([], False)):
             report = {"solved": not ids, "failures": [{"id": i} for i in ids]}
             with mock.patch.object(grade, "grade", return_value=report):
-                self.assertIs(run.grading(FRACTION, b"")["only_tie_cases"], flagged)
-                self.assertFalse(run.grading(TASK, b"")["only_tie_cases"])
+                self.assertIs(run.grading(FRACTION, b"", "baseline")["only_tie_cases"], flagged)
+                self.assertFalse(run.grading(TASK, b"", "baseline")["only_tie_cases"])
 
 
 class Submissions(Case):
@@ -334,6 +334,8 @@ class Invalid(Case):
     def test_public_files_carry_no_marks(self):
         """讀題目、清單不能被當成看到答案。"""
         for task in grade.TASKS:
+            for name, data in run.task_files(task, "no_cases_with_checklist").items():
+                self.assertEqual(run.answer_marks(task, "no_cases").findall(data.decode()), [], f"{task} {name}")
             for name, data in run.task_files(task, "with_checklist").items():
                 self.assertEqual(run.answer_marks(task).findall(data.decode()), [], f"{task} {name}")
                 self.assertIsNone(self.copied(("Read", {}, data.decode())), f"{task} {name}")
@@ -701,7 +703,7 @@ class Batch(Case):
         shutil.rmtree(self.private)
         with mock.patch.object(run, "grading", return_value=self.graded(grader="older")) as graded:
             self.assertEqual(self.execute(), 0, self.output)
-        graded.assert_called_once_with(TASK, reference(TASK, "correct").encode())
+        graded.assert_called_once_with(TASK, reference(TASK, "correct").encode(), "baseline")
 
         path = self.runs / f"{TASK}__baseline__sonnet__1.json"
         path.write_text(json.dumps({**self.record(), "solution": "換過字的內容"}))
@@ -729,6 +731,110 @@ class Batch(Case):
         self.assertEqual(len(first), 8)
         self.assertEqual(first, order(1))
         self.assertNotEqual(first, order(2))
+
+
+class NoCases(Case):
+    """不附公開案例的兩種條件。"""
+
+    def test_only_the_cases_are_withheld(self):
+        for task in grade.TASKS:
+            with self.subTest(task):
+                full, less = run.task_files(task, "baseline"), run.task_files(task, "no_cases")
+                self.assertEqual(set(full) - set(less), {"public_cases.json", "public_expected.json", "public_test.go"})
+                self.assertEqual({n for n in less if less[n] != full[n]}, {"task.md", "internal/harness/codec.go"})
+                before, after = (f["task.md"].decode().splitlines() for f in (full, less))
+                self.assertEqual(len(before), len(after))
+                changed = [new for old, new in zip(before, after) if old != new]
+                self.assertIn(len(changed), (2, 3))
+                self.assertNotIn("公開案例", "".join(changed))
+                self.assertNotIn("public_", "".join(after))
+                self.assertIn("沒有附測試案例", "".join(changed))
+                more = run.task_files(task, "no_cases_with_checklist")
+                self.assertEqual(set(more) - set(less), {run.CHECKLIST.name})
+                self.assertEqual({n: more[n] for n in less}, less)
+
+    def test_no_expected_output_is_left_in_any_file(self):
+        for task in grade.TASKS:
+            text = b"".join(run.task_files(task, "no_cases").values()).decode()
+            self.assertNotRegex(text, r"pub-\d\d|\"results\"|公開測試|公開案例|public_(?:cases|expected|test)")
+
+    def test_changed_wording_stops_the_run(self):
+        files = run.task_files(TASK, "baseline")
+        files["task.md"] = files["task.md"].replace("評分另外有".encode(), "評分還有".encode())
+        with self.assertRaises(ValueError):
+            run.without_cases(files)
+
+    def test_run_and_record(self):
+        self.scenario(solution=reference(TASK, "correct"))
+        self.assertEqual(self.execute("--condition", "both_no_cases"), 0, self.output)
+        self.assertEqual(len(self.calls()), 2)
+        for call in self.calls():
+            self.assertFalse([f for f in call["files"] if "public" in f])
+        plain, more = (self.record(c) for c in run.CONDITION_PAIRS["both_no_cases"])
+        self.assertEqual((plain["status"], more["status"]), ("solved", "solved"))
+        self.assertEqual(plain["report"]["public"]["passed"], plain["report"]["public"]["total"])  # 評分照樣全部跑
+        self.assertEqual({k for k in plain["setup"] if plain["setup"][k] != more["setup"][k]},
+                         {"prompt_sha256", "checklist_sha256"})
+        self.assertNotEqual(plain["setup"]["task_sha256"], run.task_digest(TASK, "baseline"))
+        # 再跑一次：設定相同，兩筆都略過，不再啟動模型
+        self.assertEqual(self.execute("--condition", "both_no_cases"), 0, self.output)
+        self.assertEqual(len(self.calls()), 2)
+
+    def test_changed_public_answers_are_graded_again(self):
+        """沒有交給受測者，但評分用得到：改了就要補評，不能沿用舊成績，也不必重新作答。"""
+        for name in ("public_cases.json", "public_expected.json"):
+            with self.subTest(name):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                (self.bin / "calls.jsonl").unlink(missing_ok=True)
+                self.scenario(solution=reference(TASK, "correct"))
+                self.assertEqual(self.execute("--condition", "no_cases"), 0, self.output)
+                repo = Path(tempfile.mkdtemp(dir=self.bin)) / "repo"
+                shutil.copytree(ROOT, repo, ignore=shutil.ignore_patterns(".git", "private", "runs", "__pycache__"))
+                path = repo / "tasks" / TASK / name
+                path.write_text(path.read_text() + "\n")
+                again = {"status": "failed", "grader_sha256": "new"}
+                with mock.patch.object(run, "REPO", repo), \
+                        mock.patch.object(run, "grading", return_value=again) as graded:
+                    self.execute("--condition", "no_cases")
+                self.assertEqual(graded.call_count, 1, self.output)
+                self.assertEqual(graded.call_args.args[2], "no_cases")
+                self.assertEqual(self.record("no_cases")["status"], "failed")
+                self.assertEqual(len(self.calls()), 1)
+
+    def test_seeing_a_public_case_is_invalid_only_here(self):
+        for condition, codes in (("no_cases", ["saw_answers"]), ("baseline", [])):
+            events = [{"type": "assistant", "message": {"content": [
+                          {"type": "tool_use", "id": "1", "name": "Bash", "input": {"command": "ls /"}}]}},
+                      {"type": "user", "message": {"content": [
+                          {"type": "tool_result", "tool_use_id": "1", "content": "public_expected.json"}]}}]
+            found = [c for c, _ in run.judge(TASK, "sonnet", events, "", 0, 1, "1", condition=condition)]
+            self.assertEqual([c for c in found if c == "saw_answers"], codes)
+
+    def test_the_whole_run_passes_the_condition_on(self):
+        """從作答到紀錄走完整流程：條件漏傳時 judge 會用 baseline，看到公開案例也算有效。"""
+        self.scenario(solution=reference(TASK, "correct"),
+                      tool_calls=[["Bash", {"command": "cat /x/y.json"}, False, "pub-01"]])
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            for condition, status, codes in (("no_cases", "invalid", ["saw_answers"]),
+                                             ("no_cases_with_checklist", "invalid", ["saw_answers"]),
+                                             ("baseline", "solved", [])):
+                self.execute("--condition", condition)
+                record = self.record(condition)
+                self.assertEqual((record["status"], [i["code"] for i in record["invalid"]]), (status, codes), condition)
+
+
+class Records(unittest.TestCase):
+    def test_published_records_still_match_their_task(self):
+        """加新條件不能改到既有紀錄拿到的題目與提示詞，否則就不能比較。"""
+        paths = sorted((ROOT / "runs").glob("*.json"))
+        self.assertTrue(paths)
+        for path in paths:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            task, condition = record["task"], record["condition"]
+            self.assertEqual(record["setup"]["task_sha256"], run.task_digest(task, condition), path.name)
+            if record["report"]:  # 無效、交件被拒收的沒有評分，照設計沒有這個值
+                self.assertEqual(record["grader_sha256"], run.grader_digest(task, condition), path.name)
+            self.assertEqual(record["setup"]["prompt_sha256"], run.digest(run.build_prompt(condition).encode()), path.name)
 
 
 class Handout(Case):
@@ -759,7 +865,7 @@ class Handout(Case):
             root = str(Path(call["cwd"]).parent)
             return json.loads(json.dumps([call["argv"], call["env"]]).replace(root, "R"))
         self.assertEqual(same(self.by_condition["baseline"]), same(self.by_condition["with_checklist"]))
-        a, b = (self.record(c)["setup"] for c in run.CONDITIONS)
+        a, b = (self.record(c)["setup"] for c in run.CONDITION_PAIRS["both"])
         self.assertEqual({k for k in a if a[k] != b[k]}, {"prompt_sha256", "checklist_sha256"})
 
     def test_nothing_handed_over_names_the_project_or_the_condition(self):

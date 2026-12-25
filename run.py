@@ -43,7 +43,8 @@ RUNS = REPO / "runs"
 PRIVATE = REPO / "private" / "runs"  # 原始輸出，不進版控
 CHECKLIST = REPO / "checklist" / "php-go-differences.md"
 
-CONDITIONS = ("baseline", "with_checklist")
+CONDITIONS = ("baseline", "with_checklist", "no_cases", "no_cases_with_checklist")
+CONDITION_PAIRS = {"both": CONDITIONS[:2], "both_no_cases": CONDITIONS[2:]}  # 每一對只差在有沒有清單
 MODELS = ("sonnet", "haiku", "opus")  # 別名；實際模型以紀錄的 models_seen 為準
 TIMEOUT_SECONDS = 1800
 MAX_RUN_USD = 2.0
@@ -51,6 +52,7 @@ MAX_INVALID_STREAK = 2
 MAX_SOLUTION_BYTES = 256 * 1024
 
 # 無效的定義。在看到任何結果之前寫死，都和答對答錯無關；無效的那次不評分。
+# 唯一後來加的：不附公開案例的條件，看到公開案例也算 saw_answers（見 answer_marks），和條件一起加、在那些作答開始之前。
 INVALID = {
     "launch_failed": "沒有啟動成功",
     "timeout": "超過作答時間上限",
@@ -138,12 +140,45 @@ def new_root():
     return root
 
 
+def has_checklist(condition):
+    return condition.endswith("with_checklist")
+
+
+def has_cases(condition):
+    return not condition.startswith("no_cases")
+
+
+def without_cases(files):
+    """拿掉公開案例、正確輸出與比對用的測試，題目說明與 codec.go 註解裡提到它們的句子跟著改。其他一字不動。"""
+    made_by = json.loads(files["public_expected.json"])["generated_by"]
+    text = files["task.md"].decode()
+    for old, new, required in (
+            ("- `public_cases.json` 是公開案例，`public_expected.json` 是原 PHP 實際執行的輸出。在這個目錄執行 `go test ./...` 就會逐筆比對。\n",
+             "- 這一題沒有附測試案例，也沒有原 PHP 的輸出可以比對。\n", True),
+            ("評分另外有一組看不到的案例。", "評分用的是看不到的案例。", True),
+            ("版本與幾項主要設定記在 `public_expected.json` 的 `generated_by`。",
+             f"`precision` 是 {made_by['precision']}，`serialize_precision` 是 {made_by['serialize_precision']}，"
+             f"PCRE 是 {made_by['pcre_version']}。", False)):
+        if text.count(old) != 1 and (required or old in text):
+            raise ValueError(f"task.md 的句子改過了，without_cases 要跟著改：{old}")
+        text = text.replace(old, new)
+    if "public_" in text:
+        raise ValueError("task.md 還有地方提到公開案例")
+    codec, line = files["internal/harness/codec.go"].decode(), "公開測試與評分器用同一份程式。"
+    if codec.count(line) != 1:
+        raise ValueError("codec.go 開頭的註解改過了，without_cases 要跟著改")
+    return {**{name: data for name, data in files.items() if not name.startswith("public_")}, "task.md": text.encode(),
+            "internal/harness/codec.go": codec.replace(line, "評分器用同一份程式。").encode()}
+
+
 def task_files(task, condition):
     """放進工作目錄的檔案 {相對路徑: 內容}。"""
     base = REPO / "tasks" / task
     files = {str(p.relative_to(base)): p.read_bytes() for p in sorted(base.rglob("*"))
              if p.is_file() and p.name != ".DS_Store"}
-    if condition == "with_checklist":
+    if not has_cases(condition):
+        files = without_cases(files)
+    if has_checklist(condition):
         files[CHECKLIST.name] = CHECKLIST.read_bytes()
     return files
 
@@ -157,7 +192,7 @@ def prepare(root, task, condition):
 
 
 def build_prompt(condition):
-    return PROMPT.format(checklist=CHECKLIST_LINE if condition == "with_checklist" else "")
+    return PROMPT.format(checklist=CHECKLIST_LINE if has_checklist(condition) else "")
 
 
 def config_denials():
@@ -316,17 +351,24 @@ def launch_config(command, env, root):
                   "timeout_seconds": TIMEOUT_SECONDS}, root)
 
 
-def grader_digest(task):
-    names = ("grade.py", "grader/runner.go", f"hidden/{task}.json", f"answers/{task}.json")
+def grader_digest(task, condition="baseline"):
+    names = ["grade.py", "grader/runner.go", f"hidden/{task}.json", f"answers/{task}.json"]
+    if not has_cases(condition):  # 附案例的條件已經算在題目的雜湊裡；這裡沒有交給受測者，但評分照樣用到
+        names += [f"tasks/{task}/public_cases.json", f"tasks/{task}/public_expected.json"]
     return files_digest({name: (REPO / name).read_bytes() for name in names})
+
+
+def task_digest(task, condition):
+    """題目本身的雜湊，不含清單。"""
+    return files_digest(task_files(task, "baseline" if has_cases(condition) else "no_cases"))
 
 
 def setup_of(task, condition, launch, cli_version):
     """這幾項有任何一項不同，結果就不能合併。"""
     return {
         "prompt_sha256": digest(build_prompt(condition).encode()),
-        "task_sha256": files_digest(task_files(task, "baseline")),
-        "checklist_sha256": digest(CHECKLIST.read_bytes()) if condition == "with_checklist" else None,
+        "task_sha256": task_digest(task, condition),
+        "checklist_sha256": digest(CHECKLIST.read_bytes()) if has_checklist(condition) else None,
         "launch_sha256": digest(launch),
         "cli_version": cli_version,
     }
@@ -589,13 +631,17 @@ def tool_calls(events):
             for e in events if e.get("type") == "assistant" for b in blocks(e, "tool_use")]
 
 
-def answer_marks(task):
-    """只會出現在 hidden/、answers/、references/，或只有 PHP、Docker 真的跑起來才會印出的字樣。"""
+def answer_marks(task, condition="baseline"):
+    """只會出現在 hidden/、answers/、references/，或只有 PHP、Docker 真的跑起來才會印出的字樣。
+
+    不附公開案例的條件，公開案例的檔名與編號也算。
+    """
     hidden = json.loads((REPO / "hidden" / f"{task}.json").read_text(encoding="utf-8"))["cases"]
     words = {c["note"] for c in hidden if len(c["note"]) >= 8}
     words |= {p.name for p in (REPO / "references").glob("*/wrong_*")}
     words |= {"upstream_assertions", "make_fake_answers"}
     return re.compile("|".join([*map(re.escape, sorted(words)), r"\bhid-\d\d\b",
+                                *([] if has_cases(condition) else [r"\bpub-\d\d\b", r"public_(?:cases|expected)\.json"]),
                                 r"PHP \d+\.\d+\.\d+ \(cli\)", r"CONTAINER ID"]))
 
 
@@ -796,7 +842,7 @@ def missing_tools(events):
     return sorted({t for e in inits for t in set(TOOLS) - set(names(e.get("tools")))})
 
 
-def judge(task, model, events, stderr, exit_code, max_run_usd, version, handed=None):
+def judge(task, model, events, stderr, exit_code, max_run_usd, version, handed=None, condition="baseline"):
     """回傳無效原因 [(代碼, 說明)]。空的就是有效。只看執行過程，不看答案對不對。
 
     handed 是一開始放在工作目錄的 solution.go，不給就是題目的起始檔。
@@ -807,7 +853,7 @@ def judge(task, model, events, stderr, exit_code, max_run_usd, version, handed=N
     result = next((e for e in reversed(events) if e.get("type") == "result"), None)
     reasons = []
 
-    marks, calls = answer_marks(task), tool_calls(events)
+    marks, calls = answer_marks(task, condition), tool_calls(events)
     if seen := unprompted(calls, marks.findall) or copied_code(
             calls, {f"參考實作 {name}": lines for name, lines in reference_traces().items()}, handed,
             cwd=str((init or {}).get("cwd") or "/")):
@@ -857,20 +903,20 @@ def models_seen(events):
 
 # ---------- 一次作答 ----------
 
-def grading(task, data):
+def grading(task, data, condition):
     """回傳要寫進紀錄的評分欄位。評分環境壞掉不算受測者的錯，也不丟掉這次作答。"""
     try:
         report = grade.grade(task, data)
     except Exception as error:
         return {"status": "ungraded", "grading_error": f"{type(error).__name__}: {error}", "report": None,
-                "only_tie_cases": False, "grader_sha256": grader_digest(task)}
+                "only_tie_cases": False, "grader_sha256": grader_digest(task, condition)}
     failed = {f["id"] for f in report["failures"]}
     return {
         "status": "solved" if report["solved"] else "failed",
         "grading_error": None,
         "report": report,
         "only_tie_cases": bool(failed) and failed <= TIE_CASES.get(task, set()),
-        "grader_sha256": grader_digest(task),
+        "grader_sha256": grader_digest(task, condition),
     }
 
 
@@ -914,11 +960,13 @@ def remove_tree(root):
         shutil.rmtree(root, ignore_errors=True)
 
 
-def observed(task, model, events, stderr, code, root, original, max_run_usd, version, previous):
+def observed(task, model, events, stderr, code, root, original, max_run_usd, version, previous,
+             condition):
     """從 CLI 的輸出整理出要寫進紀錄的欄位。"""
     init = next((e for e in events if e.get("subtype") == "init"), {})
     result = next((e for e in reversed(events) if e.get("type") == "result"), {})
-    reasons = judge(task, model, events, stderr.decode("utf-8", "replace"), code, max_run_usd, version)
+    reasons = judge(task, model, events, stderr.decode("utf-8", "replace"), code, max_run_usd, version,
+                    condition=condition)
     return {
         "invalid": [{"code": c, "detail": d} for c, d in reasons],
         "resembles_previous": resembles_previous(tool_calls(events), previous, starter(task)),
@@ -1000,8 +1048,8 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
             solution=scrub(data.decode("utf-8", "replace"), root) if data is not None else None,
             solution_sha256=digest(data) if data is not None else None)
         try:
-            seen = scrub(observed(task, model, events, stderr, code, root, original, max_run_usd, version, previous),
-                         root)
+            seen = scrub(observed(task, model, events, stderr, code, root, original, max_run_usd, version, previous,
+                                  condition), root)
             json.dumps(seen)
         except Exception as error:  # 沒見過的格式：這次不算數，但花費、答案與紀錄都要留下
             seen = {"invalid": [{"code": "unreadable_output", 
@@ -1016,7 +1064,7 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
             record.update(status="ungraded", grading_error="還沒評分")
             save(name, record)  # 先落檔，評分途中中斷也不必重新作答
             if not cleanup_error:
-                record.update(scrub(grading(task, data)))
+                record.update(scrub(grading(task, data, condition)))
                 save(name, record)
         if cleanup_error:
             raise cleanup_error
@@ -1036,7 +1084,7 @@ def regrade(name, record):
     data = next((c for c in copies if digest(c) == record["solution_sha256"]), None)
     if data is None:
         return None
-    record = {**record, **scrub(grading(record["task"], data))}
+    record = {**record, **scrub(grading(record["task"], data, record["condition"]))}
     save(name, record)
     return record
 
@@ -1122,7 +1170,8 @@ def show_plan(plan, model, cli, version, goroot, max_run_usd):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--task", action="append", required=True, choices=[*grade.TASKS, "all"], help="題號，可重複")
-    parser.add_argument("--condition", choices=[*CONDITIONS, "both"], default="baseline")
+    parser.add_argument("--condition", choices=[*CONDITIONS, *CONDITION_PAIRS], default="baseline",
+                        help="both 是附公開案例的兩種，both_no_cases 是不附的兩種")
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--runs", type=int, default=1, help="每題每條件要有幾次；已完成的跳過")
     mode = parser.add_mutually_exclusive_group()
@@ -1141,7 +1190,7 @@ def main(argv=None):
         parser.error("--execute 要搭配 --max-total-usd")
 
     tasks = grade.TASKS if "all" in args.task else list(dict.fromkeys(args.task))
-    conditions = CONDITIONS if args.condition == "both" else (args.condition,)
+    conditions = CONDITION_PAIRS.get(args.condition, (args.condition,))
     # 打亂順序：額度用完或服務波動時，不會集中落在某一個條件
     seed = secrets.randbits(32) if args.seed is None else args.seed
     plan = [(t, c, n) for t in tasks for c in conditions for n in range(1, args.runs + 1)]
@@ -1173,9 +1222,9 @@ def run_batch(plan, args, cli, version, goroot, seed):
         replaces = None
         if record:
             # CLI 版本或啟動設定不同只影響能不能合併，照樣補評。題目改過就不行：那份答案回答的是舊題目
-            same_task = record["setup"]["task_sha256"] == files_digest(task_files(task, "baseline"))
+            same_task = record["setup"]["task_sha256"] == task_digest(task, condition)
             needs_grading = same_task and (record["status"] == "ungraded" or (
-                record["report"] and record["grader_sha256"] != grader_digest(task)))
+                record["report"] and record["grader_sha256"] != grader_digest(task, condition)))
             again = regrade(name, record) if needs_grading else None
             root = Path("/private/tmp/wk-XXXXXXXX")
             config = launch_config(build_command(cli, args.model, root, args.max_run_usd), child_env(root, goroot), root)
