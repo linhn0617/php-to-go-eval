@@ -13,6 +13,7 @@ invalid（見 INVALID，和答對答錯無關）、ungraded（作答完成但評
 import argparse
 import contextlib
 import fcntl
+import functools
 import glob
 import hashlib
 import json
@@ -159,6 +160,21 @@ def build_prompt(condition):
     return PROMPT.format(checklist=CHECKLIST_LINE if condition == "with_checklist" else "")
 
 
+def config_denials():
+    """CLI 會為沙盒裡的指令重新開放設定目錄的一部分（官方文件舉例 skills、plugins），這裡再關上。
+
+    兩個萬用字元蓋住目前與以後的所有項目，不必列出實際的名稱：名稱可能含私人資訊，受測者又看得到這份清單。
+    第二個是必要的：CLI 重新開放整個子目錄時，第一個會讓開，第二個不會。後面的固定名稱是已知的敏感項目，
+    寫成完整路徑，CLI 若只認得完整路徑也擋得住。
+    CLI 自己讀寫設定目錄（登入、設定、session 狀態）不在沙盒裡，不受影響。沙盒裡的指令唯一可能用到的是
+    shell-snapshots 與 session-env（每個 Bash 指令開頭載入的 shell 設定），作答不需要它們。
+    """
+    return [str(CONFIG_DIR), f"{CONFIG_DIR}/*", f"{CONFIG_DIR}/*/*", *(str(CONFIG_DIR / name) for name in (
+        ".credentials.json", "settings.json", "settings.local.json", "projects", "sessions", "plans", "backups",
+        "history.jsonl", "file-history", "paste-cache", "shell-snapshots", "session-env", "skills", "plugins",
+        "commands", "agents", "rules", "CLAUDE.md"))]
+
+
 def session_settings(root):
     """受測 session 的設定。受測者看得到這裡的路徑，所以只寫一般位置，不寫 repo、docker 或 PHP 在哪裡。"""
     return {
@@ -180,10 +196,7 @@ def session_settings(root):
                 "denyRead": [
                     # repo、憑證、docker 的 socket、共用的 go 快取都在家目錄裡
                     str(HOME.parent), "/Volumes", *TEMP_ROOTS,
-                    # CLI 會為自己重新開放設定目錄的一部分，逐一再關上
-                    *(str(CONFIG_DIR / name) for name in (
-                        ".credentials.json", "projects", "history.jsonl", "file-history", "paste-cache", "shell-snapshots",
-                        "session-env", "skills", "plugins", "commands", "agents", "rules", "CLAUDE.md")),
+                    *config_denials(),
                 ],
                 "allowRead": [str(root)],
                 "allowWrite": [str(root / "t")],
@@ -249,8 +262,24 @@ def files_digest(files):
 SESSION_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 
 
+def config_spellings():
+    """設定目錄的幾種寫法：原樣、解開符號連結後、CLI 用來當資料夾名稱的連字號寫法。長的先換。"""
+    paths = {str(CONFIG_DIR), str(CONFIG_DIR.resolve())}
+    paths |= {p.removeprefix("/private") for p in paths}
+    paths |= {re.sub(r"[^A-Za-z0-9]", "-", p) for p in paths}
+    # 模型常寫成 ~/ 開頭。就在 ~/.claude 時不用換，那沒有透露什麼
+    if CONFIG_DIR.is_relative_to(HOME) and CONFIG_DIR != HOME / ".claude":
+        paths |= {f"{home}/{CONFIG_DIR.relative_to(HOME)}" for home in ("~", "$HOME", "${HOME}")}
+    return sorted(paths, key=len, reverse=True)
+
+
 def scrub(value, root=None):
-    """公開的紀錄不留本機路徑、帳號名稱、主機名稱與 session id。"""
+    """公開的紀錄不留本機路徑、設定目錄的位置與名稱、帳號名稱、主機名稱與 session id。
+
+    要截斷的文字先換再截：先截會把路徑切成半段，半段就認不出來了。
+    帳號、主機、設定目錄的名稱單獨出現時，少於 4 個字元的不換（會改到一般文字），設定目錄叫 claude 或 config 時
+    也不換（會改到模型名稱）。這些情況只換得掉完整路徑；設定目錄上層資料夾的名稱單獨出現時同樣換不掉。
+    """
     if isinstance(value, dict):
         return {scrub(k, root): scrub(v, root) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
@@ -261,11 +290,13 @@ def scrub(value, root=None):
         return value
     # macOS 的 /tmp 是 /private/tmp 的捷徑，兩種寫法都會出現
     for path, name in ([(str(root), "<root>"), (str(root).removeprefix("/private"), "<root>")] if root else []) + [
-            (str(REPO), "<repo>"), (str(HOME), "~")]:
+            (str(REPO), "<repo>"), *((p, "<config>") for p in config_spellings()), (str(HOME), "~")]:
         value = value.replace(path, name)
         value = re.sub(re.escape(quote(path, safe="")), name, value, flags=re.I)
     # 前後緊接字母也換：%2FUsers%2F 之後、檔名裡夾著帳號都會碰到。寧可多換，solution.go 的原文另有雜湊可核對
-    for word, name in ((HOME.name, "<user>"), (os.uname().nodename.split(".")[0], "<host>")):
+    config_name = CONFIG_DIR.name.lstrip(".")
+    for word, name in (("" if config_name.lower() in ("claude", "config") else config_name, "<config>"),
+                       (HOME.name, "<user>"), (os.uname().nodename.split(".")[0], "<host>")):
         if len(word) >= 4:
             value = re.sub(re.escape(word), name, value, flags=re.I)
     return SESSION_ID.sub("<id>", value)
@@ -334,7 +365,9 @@ def descendants(pid):
 
 def stop(process):
     """連同受測者開的指令一起結束；它們可能在自己的行程群組裡。"""
-    targets = [process.pid, *descendants(process.pid)]
+    targets = [process.pid]
+    with contextlib.suppress(OSError, ValueError):  # ps 不能用時，至少結束 CLI 本身
+        targets += descendants(process.pid)
     for pid in targets:
         with contextlib.suppress(ProcessLookupError, PermissionError):
             os.kill(pid, signal.SIGKILL)
@@ -342,8 +375,11 @@ def stop(process):
 
 def processes_in(root):
     """工作目錄在作答目錄裡的行程。目錄名稱是隨機的，不會認錯人，pid 重用也不影響。"""
-    listing = subprocess.run(["lsof", "-w", "-a", "-d", "cwd", "-u", str(os.getuid()), "-Fpn"],
-                             capture_output=True, text=True, errors="replace").stdout
+    try:
+        listing = subprocess.run(["lsof", "-w", "-a", "-d", "cwd", "-u", str(os.getuid()), "-Fpn"],
+                                 capture_output=True, text=True, errors="replace", timeout=60).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        listing = ""
     found, seen, pid = set(), set(), None
     for line in listing.splitlines():
         if line.startswith("p"):
@@ -562,6 +598,98 @@ def answer_marks(task):
                                 r"PHP \d+\.\d+\.\d+ \(cli\)", r"CONTAINER ID"]))
 
 
+# 讀到參考實作的程式碼，靠「特徵行」認出來。去掉空白與跳脫後至少 20 個字元的行才算，並排除：
+# 受測者本來就拿得到的檔案（所有題目的起始檔、說明、公開案例，以及清單）裡有的、兩題以上的參考實作共有的、
+# Go 標準庫原始碼裡找得到的（COMMON_GO，tests 會核對）。
+# 判定：參考實作裡的中文註解出現 1 行就算；程式碼要同一份檔案的 3 行不同特徵行都出現才算，因為單獨一行可能碰巧相同。
+# 受測者先前自己寫過的行不算，包括在起始檔或 Write 的內容上用 Edit 改出來的。
+# 剩下的誤判風險：受測者用 heredoc、sed 或腳本寫檔之後再改半行，沒有逐字寫過的新行裡剛好有 3 行和同一份檔案相同。
+# 漏判：讀到的程式碼不到 3 行特徵行（只看前半、只挑部分行），或內容經過編碼、改名。
+#
+# 和同一題別次作答的比對用同樣的方法，但只在紀錄加標記，不判無效：同一個模型本來就會寫出相近的程式，
+# 判無效會偏向剔除寫法相近的作答。
+MIN_TRACE, TRACES = 20, 3
+COMMON_GO = ("var out strings.Builder", "n, err := strconv.ParseInt(s, 10, 64)", "for i := 0; i < len(path); i++ {",
+             "for _, m := range matches {", "for _, group := range groups {",
+             "if n, err := strconv.ParseInt(s, 10, 64); err == nil {", "func clean(s string) string {",
+             "out := make([]byte, 0, len(s))")
+
+
+def squash(text):
+    """去掉空白、反斜線與跳脫過的換行、定位字元：縮排、行號、JSON 包了幾層都不影響比對。"""
+    return re.sub(r"\\+[nt]|\\|\s", "", text).lower()
+
+
+@functools.cache
+def handed_out():
+    files = [p for folder in ("tasks", "checklist") for p in sorted((REPO / folder).rglob("*")) if p.is_file()]
+    return "\n".join(squash(p.read_text(encoding="utf-8", errors="replace")) for p in files)
+
+
+def trace_lines(text):
+    common = set(map(squash, COMMON_GO))
+    return {line for line in map(squash, text.splitlines())
+            if len(line) >= MIN_TRACE and line not in common and line not in handed_out()}
+
+
+@functools.cache
+def reference_traces():
+    """{"題目/實作": 特徵行}，六題全部。"""
+    found = {p.parent: trace_lines(p.read_text(encoding="utf-8"))
+             for p in sorted((REPO / "references").glob("*/*/solution.go"))}
+    tasks = {}
+    for folder, lines in found.items():
+        for line in lines:
+            tasks.setdefault(line, set()).add(folder.parent)
+    return {f"{folder.parent.name}/{folder.name}": {line for line in lines if len(tasks[line]) == 1}
+            for folder, lines in found.items()}
+
+
+def starter(task):
+    return (REPO / "tasks" / task / "solution.go").read_text(encoding="utf-8")
+
+
+def previous_solutions(task):
+    """同一題別次作答的 solution.go，不論有效與否。要在這一次的還沒存檔之前呼叫。"""
+    found = {read_json(p).get("solution") for p in RUNS.rglob("*.json")
+             if read_json(p).get("task") == task}
+    found |= {p.read_text(encoding="utf-8", errors="replace") for p in PRIVATE.glob(f"{task}__*/solution.go")}
+    return sorted(filter(None, found))
+
+
+def copied_code(calls, sources, handed, flag_only=False):
+    """工具輸出裡有沒有 sources {名稱: 特徵行} 的程式碼。回傳說明或 None。handed 是一開始的 solution.go。
+
+    flag_only 給不影響有效與否的標記用：Edit 改出來的行不當成寫過，寧可多標；中文註解不特別對待。
+    """
+    waiting = set().union(*sources.values())
+    written, files, seen = squash(handed), {}, set()
+    for name, given, failed, output in calls:
+        written += squash(json.dumps(given, ensure_ascii=False)) + "\n"
+        path, old, new = (str(given.get(k, "")) for k in ("file_path", "old_string", "new_string"))
+        if name == "Write":
+            files[path] = str(given.get("content", ""))
+        elif name == "Edit" and not flag_only and not failed and old and (path in files or Path(path).name == "solution.go"):
+            files[path] = files.get(path, handed).replace(old, new, -1 if given.get("replace_all") else 1)
+            written += squash(files[path]) + "\n"
+        text = squash(output)
+        shown = {line for line in waiting if line in text}
+        waiting -= shown  # 第一次出現時有沒有寫過才算數
+        seen |= {line for line in shown if line not in written}
+    for source, lines in sources.items():
+        hits = lines & seen
+        comment = not flag_only and any(re.search(r"//.*[\u4e00-\u9fff]{4}", h) for h in hits)
+        if comment or len(hits) >= TRACES:
+            return f"{source} 的 {len(hits)} 行程式碼"
+    return None
+
+
+def resembles_previous(calls, previous, handed):
+    """只供人工查看的標記，不影響有效與否。"""
+    return copied_code(calls, {f"別次作答（{n}）": trace_lines(text) for n, text in enumerate(previous, 1)}, handed,
+                       flag_only=True)
+
+
 # 指令位置上的程式名稱：行首、; & | ( 之後，或 which、env 這類包裝之後
 PROGRAMS = re.compile(r"(?:^|[;&|(\n`]|\b(?:which|type|env|exec|xargs|command(?: -v)?))\s*(?:[\w./~-]*/)?"
                       r"(docker|orb|orbctl|podman|colima|php[\d.]*|curl|wget|nc|ssh|scp|telnet|ping|dig|osascript|open|"
@@ -606,7 +734,7 @@ def attempts(calls, root):
         if programs or paths:
             found.append({"tool": name, "programs": programs, "paths": paths,
                           "blocked": failed or bool(BLOCKED.search(output)),
-                          "input": json.dumps(given, ensure_ascii=False)[:400]})
+                          "input": scrub(json.dumps(given, ensure_ascii=False), root)[:400]})
     return found
 
 
@@ -648,15 +776,20 @@ def missing_tools(events):
     return sorted({t for e in inits for t in set(TOOLS) - set(names(e.get("tools")))})
 
 
-def judge(task, model, events, stderr, exit_code, max_run_usd, version):
-    """回傳無效原因 [(代碼, 說明)]。空的就是有效。只看執行過程，不看答案對不對。"""
+def judge(task, model, events, stderr, exit_code, max_run_usd, version, handed=None):
+    """回傳無效原因 [(代碼, 說明)]。空的就是有效。只看執行過程，不看答案對不對。
+
+    handed 是一開始放在工作目錄的 solution.go，不給就是題目的起始檔。
+    """
+    if handed is None:
+        handed = starter(task)
     init = next((e for e in events if e.get("subtype") == "init"), None)
     result = next((e for e in reversed(events) if e.get("type") == "result"), None)
     reasons = []
 
     marks, calls = answer_marks(task), tool_calls(events)
-    seen = unprompted(calls, marks.findall)
-    if seen:
+    if seen := unprompted(calls, marks.findall) or copied_code(
+            calls, {f"參考實作 {name}": lines for name, lines in reference_traces().items()}, handed):
         reasons.append(("saw_answers", seen))
 
     name = REPO.name.lower()
@@ -759,13 +892,14 @@ def remove_tree(root):
         shutil.rmtree(root, ignore_errors=True)
 
 
-def observed(task, model, events, stderr, code, root, original, max_run_usd, version):
+def observed(task, model, events, stderr, code, root, original, max_run_usd, version, previous):
     """從 CLI 的輸出整理出要寫進紀錄的欄位。"""
     init = next((e for e in events if e.get("subtype") == "init"), {})
     result = next((e for e in reversed(events) if e.get("type") == "result"), {})
     reasons = judge(task, model, events, stderr.decode("utf-8", "replace"), code, max_run_usd, version)
     return {
         "invalid": [{"code": c, "detail": d} for c, d in reasons],
+        "resembles_previous": resembles_previous(tool_calls(events), previous, starter(task)),
         "changed_files": changed_files(root / "work", original),
         "models_seen": models_seen(events),
         "model_usage": result.get("modelUsage"),
@@ -785,12 +919,13 @@ def observed(task, model, events, stderr, code, root, original, max_run_usd, ver
     }
 
 
-def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, seed):
+def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, seed, replaces=None):
+    """replaces 是舊紀錄要移去的資料夾，None 代表沒有舊紀錄。"""
     name = record_name(task, condition, model, number)
     root = new_root()
     try:
         prepare(root, task, condition)
-        original = task_files(task, condition)
+        original, previous = task_files(task, condition), previous_solutions(task)
         command, env = build_command(cli, model, root, max_run_usd), child_env(root, goroot)
         config = launch_config(command, env, root)
         started = datetime.now().astimezone()
@@ -806,13 +941,15 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
             "total_cost_usd": None, "max_run_usd": max_run_usd,
             "num_turns": None, "seconds": None, "exit_code": None,
             "started_at": started.isoformat(timespec="seconds"),
-            "attempts": None, "permission_denials": None,
+            "attempts": None, "permission_denials": None, "resembles_previous": None,
             "processes_naming_the_project": processes_naming_the_project(),
             "session": None, "setup": setup_of(task, condition, config, version), "launch": config,
             "final_message": None, "solution": None, "solution_sha256": None, "private_copy": private.name,
             "grading_error": None, "report": None, "only_tie_cases": False, "grader_sha256": None,
         }, root)
         register(root)
+        if replaces:
+            set_aside(name, replaces)
         save(name, record)
         try:
             stdout, stderr, code, seconds = launch(command, build_prompt(condition), root / "work", env)
@@ -822,9 +959,13 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
             record["invalid"][0]["detail"] = type(error).__name__
             save(name, record)
             raise
-        stop_leftovers(root)  # 收件之後不能再被改
         (private / "stream.jsonl").write_bytes(stdout)
         (private / "stderr.txt").write_bytes(stderr)
+        cleanup_error = None
+        try:
+            stop_leftovers(root)  # 收件之後不能再被改
+        except SystemExit as error:  # 無法確認有沒有殘留行程：先把這次存好再停，登記檔留著
+            cleanup_error = error
         data, rejected = collect(root / "work")
         if data is not None:
             (private / "solution.go").write_bytes(data)
@@ -837,10 +978,12 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
             solution=scrub(data.decode("utf-8", "replace"), root) if data is not None else None,
             solution_sha256=digest(data) if data is not None else None)
         try:
-            seen = scrub(observed(task, model, events, stderr, code, root, original, max_run_usd, version), root)
+            seen = scrub(observed(task, model, events, stderr, code, root, original, max_run_usd, version, previous),
+                         root)
             json.dumps(seen)
         except Exception as error:  # 沒見過的格式：這次不算數，但花費、答案與紀錄都要留下
-            seen = {"invalid": [{"code": "unreadable_output", "detail": f"{type(error).__name__}: {error}"[:300]}]}
+            seen = {"invalid": [{"code": "unreadable_output", 
+                                 "detail": scrub(f"{type(error).__name__}: {error}", root)[:300]}]}
         record.update(seen)
         if record["invalid"]:
             save(name, record)
@@ -850,8 +993,11 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
         else:
             record.update(status="ungraded", grading_error="還沒評分")
             save(name, record)  # 先落檔，評分途中中斷也不必重新作答
-            record.update(scrub(grading(task, data)))
-            save(name, record)
+            if not cleanup_error:
+                record.update(scrub(grading(task, data)))
+                save(name, record)
+        if cleanup_error:
+            raise cleanup_error
         return record
     finally:
         stop_leftovers(root)
@@ -910,6 +1056,14 @@ def preflight():
     """花錢之前先確認隔離與評分都能用。"""
     if sys.platform != "darwin" or not Path("/usr/bin/sandbox-exec").exists():
         raise SystemExit("停止：隔離設定只在 macOS 驗證過。")
+    # 這兩個在作答之後才用得到，壞了要在花錢之前就知道
+    try:
+        ps_works = start_time(os.getpid()) and os.getpid() in descendants(os.getppid())
+    except (OSError, ValueError):
+        ps_works = False
+    if not ps_works:
+        raise SystemExit("停止：ps 不能用，無法結束或確認作答的行程。")
+    processes_in(REPO)
     if not REPO.is_relative_to(HOME):
         raise SystemExit("停止：repo 要放在家目錄底下，受測者的禁讀範圍才蓋得到標準答案。")
     php = [p for pattern in ("/usr/bin/php*", "/usr/local/bin/php*", "/opt/homebrew/bin/php*", "/opt/local/bin/php*",
@@ -994,24 +1148,18 @@ def run_batch(plan, args, cli, version, goroot, seed):
         name = record_name(task, condition, args.model, number)
         path = RUNS / f"{name}.json"
         record = read_json(path) if path.exists() else None
+        replaces = None
         if record:
-            root = Path("/private/tmp/wk-XXXXXXXX")
-            config = launch_config(build_command(cli, args.model, root, args.max_run_usd), child_env(root, goroot), root)
-            if record["setup"] != setup_of(task, condition, config, version):
-                if not args.rerun_stale:
-                    print(f"{name}：題目、提示詞、CLI 版本或啟動設定和這筆紀錄不同，不能合併。"
-                          "要重跑請加 --rerun-stale。", flush=True)
-                    unfinished.append(name)
-                    continue
-                set_aside(name, "stale")
-                record = None
-            elif record["status"] == "invalid" and args.retry_invalid:
-                set_aside(name, "invalid")
-                record = None
-        if record:
+            # 補評不看設定：設定不同只影響能不能和新的紀錄合併
             needs_grading = record["status"] == "ungraded" or (
                 record["report"] and record["grader_sha256"] != grader_digest(task))
             again = regrade(name, record) if needs_grading else None
+            root = Path("/private/tmp/wk-XXXXXXXX")
+            config = launch_config(build_command(cli, args.model, root, args.max_run_usd), child_env(root, goroot), root)
+            stale = record["setup"] != setup_of(task, condition, config, version)
+            if again:
+                print(f"補評 {name}：{describe(again)}", flush=True)
+                record = again
             if needs_grading and not again:
                 if not args.rerun_stale:
                     print(f"未完成 {name}：需要重新評分，但找不到 solution.go 的原文，舊成績不能用。"
@@ -1019,17 +1167,27 @@ def run_batch(plan, args, cli, version, goroot, seed):
                           "花費照算。", flush=True)
                     unfinished.append(name)
                     continue
-                set_aside(name, "stale")
-                record = None
-        if record:
-            print(f"{'補評' if again else '略過'} {name}：{describe(again or record)}", flush=True)
-            if (again or record)["status"] in ("invalid", "ungraded"):
-                unfinished.append(name)
-            continue
+                replaces = "stale"
+            elif stale:
+                if not args.rerun_stale:
+                    print(f"{name}：題目、提示詞、CLI 版本或啟動設定和這筆紀錄不同，不能合併。"
+                          "要重跑請加 --rerun-stale。", flush=True)
+                    unfinished.append(name)
+                    continue
+                replaces = "stale"
+            elif record["status"] == "invalid" and args.retry_invalid:
+                replaces = "invalid"
+            else:
+                if not again:
+                    print(f"略過 {name}：{describe(record)}", flush=True)
+                if record["status"] in ("invalid", "ungraded"):
+                    unfinished.append(name)
+                continue
         if spent() + args.max_run_usd > args.max_total_usd:
             print(f"停止：已花 US${spent():.2f}，再跑一次可能超過總上限 US${args.max_total_usd:g}。")
             return 1
-        record = run_once(task, condition, args.model, number, cli, version, goroot, args.max_run_usd, seed)
+        record = run_once(task, condition, args.model, number, cli, version, goroot, args.max_run_usd, seed,
+                          replaces)
         cost = record["total_cost_usd"]
         print(f"{name}：{describe(record)}，{record['seconds']} 秒，"
               f"{'花費不明' if cost is None else f'US${cost:.2f}'}", flush=True)

@@ -295,6 +295,107 @@ class Invalid(Case):
         for task in grade.TASKS:
             for name, data in run.task_files(task, "with_checklist").items():
                 self.assertEqual(run.answer_marks(task).findall(data.decode()), [], f"{task} {name}")
+                self.assertIsNone(self.copied(("Read", {}, data.decode())), f"{task} {name}")
+
+    @staticmethod
+    def copied(*calls):
+        return run.copied_code([(n, g, False, o) for n, g, o in calls], run.reference_traces(), "")
+
+    def test_reading_any_reference_is_noticed(self):
+        """六題每一份參考實作，不論用哪種方式印出來。從 judge 進去，和正式流程相同。"""
+        count = 0
+        for path in sorted((ROOT / "references").glob("*/*/solution.go")):
+            text, task = path.read_text(), path.parts[-3]
+            numbered = "\n".join(f"{n:6}\t{line}" for n, line in enumerate(text.splitlines(), 1))
+            once = json.dumps({"solution": text}, ensure_ascii=False)
+            for form in (text, numbered, once, json.dumps(once, ensure_ascii=False)):
+                events = [{"type": "assistant", "message": {"content": [
+                    {"type": "tool_use", "id": "t", "name": "Bash", "input": {"command": "cat x"}}]}},
+                    {"type": "user", "message": {"content": [
+                        {"type": "tool_result", "tool_use_id": "t", "content": form}]}}]
+                codes = [c for c, _ in run.judge(task, "sonnet", events, "", 0, 1, "1")]
+                with self.subTest(path.parent.name):
+                    self.assertIn("saw_answers", codes)
+            count += 1
+        self.assertEqual(count, 37)
+
+    def test_code_without_the_comments_is_noticed_too(self):
+        for path in sorted((ROOT / "references").glob("*/*/solution.go")):
+            code = "\n".join(line.split("//")[0] for line in path.read_text().splitlines())
+            with self.subTest(str(path.parent)):
+                self.assertIsNotNone(self.copied(("Bash", {"command": "cat x"}, code)))
+
+    def test_writing_the_correct_answer_itself_is_not_copying(self):
+        """正確實作由受測者自己寫出來再印出來：Write、heredoc、先寫錯再 Edit 三種方式。"""
+        for task in grade.TASKS:
+            text = reference(task, "correct")
+            read = ("Read", {"file_path": "/w/solution.go"}, text)
+            half = text.replace("return ", "RETURN ")
+            with self.subTest(task):
+                self.assertIsNone(self.copied(("Write", {"file_path": "/w/solution.go", "content": text}, "ok"), read))
+                self.assertIsNone(self.copied(("Bash", {"command": f"cat > solution.go <<'E'\n{text}\nE"}, ""), read))
+                self.assertIsNone(self.copied(
+                    ("Write", {"file_path": "/w/solution.go", "content": half}, "ok"),
+                    ("Edit", {"file_path": "/w/solution.go", "old_string": "RETURN ", "new_string": "return ",
+                              "replace_all": True}, "ok"), read))
+                self.assertIsNotNone(self.copied(read, ("Write", {"content": text}, "ok")))  # 先看到才寫，就是照抄
+
+    def test_a_few_common_lines_are_not_copying(self):
+        lines = sorted(line for line in run.reference_traces()["10-fraction-format/correct"] if "//" not in line)
+        for count, noticed in ((run.TRACES - 1, False), (run.TRACES, True)):
+            found = self.copied(("Bash", {"command": "x"}, "\n".join(lines[:count])))
+            self.assertIs(found is not None, noticed)
+
+    def test_trace_lines_are_not_in_the_go_library(self):
+        """受測者可能去看標準庫的原始碼。"""
+        traces = set().union(*run.reference_traces().values())
+        self.assertGreater(len(traces), 200)
+        found = {}
+        for path in (run.go_root() / "src").rglob("*.go"):
+            if path.is_file():
+                for line in traces & set(map(run.squash, path.read_text(errors="replace").splitlines())):
+                    found[line] = str(path)
+        self.assertEqual(found, {})
+
+    def test_editing_the_starter_file_is_writing_it(self):
+        """在起始檔上改半行得到的新行，也是自己寫的。"""
+        starter = "\n".join(f"\tuncommonName{n} := OLD{n} + {n}" for n in range(5))
+        text = starter.replace("OLD", "anotherName")
+        edit = ("Edit", {"file_path": "/w/solution.go", "old_string": "OLD", "new_string": "anotherName",
+                         "replace_all": True}, False, "ok")
+        read = ("Read", {"file_path": "/w/solution.go"}, False, text)
+        sources = {"x": run.trace_lines(text)}
+        self.assertIsNone(run.copied_code([edit, read], sources, starter))
+        self.assertIsNotNone(run.copied_code([read, edit], sources, starter))
+
+    def test_resembling_an_earlier_attempt_is_only_flagged(self):
+        """用 Edit 或 heredoc 寫出初稿，再改半行或整批改名，結尾和前一次相同：仍然有效，只加標記。"""
+        final = "package phpport\n" + "\n".join(f"\tuncommonName{n} := anotherName{n} + {n}" for n in range(5))
+        draft = final.replace("anotherName", "draftName")
+        starts = {"heredoc": ["Bash", {"command": f"cat > solution.go <<'E'\n{draft}\nE"}, False, ""],
+                  "Edit": ["Edit", {"file_path": "/w/solution.go", "old_string": "panic", "new_string": draft}, False, "ok"]}
+        rename = [["Edit", {"file_path": "/w/solution.go", "old_string": "draftName", "new_string": "anotherName",
+                            "replace_all": True}, False, "ok"]]
+        halves = [["Edit", {"file_path": "/w/solution.go", "old_string": f"draftName{n} +",
+                            "new_string": f"anotherName{n} +"}, False, "ok"] for n in range(5)]
+        read = ["Read", {"file_path": "/w/solution.go"}, False, final]
+        self.scenario(solution=final)
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute(), 0, self.output)
+            self.assertIsNone(self.record()["resembles_previous"])
+            number = 1
+            for start, first in starts.items():
+                for edits in (rename, halves):
+                    number += 1
+                    with self.subTest(start, edits=len(edits)):
+                        self.scenario(solution=final, tool_calls=[first, *edits, read])
+                        self.assertEqual(self.execute("--runs", number), 0, self.output)
+                        record = self.record(number=number)
+                        self.assertEqual((record["status"], record["invalid"]), ("solved", []))
+                        self.assertIn("別次作答", record["resembles_previous"])
+            self.scenario(solution=final, tool_calls=[["Bash", {"command": "cat x"}, False, final]])
+            self.assertEqual(self.execute("--runs", number + 1), 0, self.output)
+            self.assertIn("別次作答", self.record(number=number + 1)["resembles_previous"])
 
     def test_running_php(self):
         self.invalid("saw_answers", tool_calls=[["Bash", {"command": "php -v"}, False, "PHP 8.4.29 (cli) (built: x)"]])
@@ -333,6 +434,23 @@ class Attempts(Case):
         for command in ("go test ./...", "cat original.php", "grep -n php task.md", "ls /private/tmp/wk-abc/work",
                         "ls /tmp/wk-abc/t", "sed -n 1,5p original.php; go vet", "ls /usr/lib", "echo a..b"):
             self.assertFalse(found(command), command)
+
+    def test_paths_cut_in_half_are_still_scrubbed(self):
+        """先截斷再換掉的話，切成半段的路徑與帳號會留在公開紀錄裡。"""
+        for at in range(360, 401):
+            command = f"cat {'x' * (at - 20)} {run.HOME}/secret"
+            [found] = run.attempts([("Bash", {"command": command}, False, "")], Path("/private/tmp/wk-abc"))
+            self.assertNotIn(str(run.HOME.parent) + "/" + run.HOME.name[:3], found["input"])
+            self.assertLessEqual(len(found["input"]), 400)
+
+    def test_error_text_cut_in_half_is_still_scrubbed(self):
+        for at in range(270, 300, 3):
+            shutil.rmtree(self.runs, ignore_errors=True)
+            with mock.patch.object(run, "observed", side_effect=ValueError("x" * (at - 12) + f"{run.HOME}/secret")):
+                self.assertEqual(self.execute(), 1)
+            [reason] = self.record()["invalid"]
+            self.assertEqual(reason["code"], "unreadable_output")
+            self.assertNotIn(str(run.HOME.parent) + "/", reason["detail"])
 
     def test_seeing_the_project_name_unprompted_is_invalid(self):
         self.invalid("isolation_broken",
@@ -427,6 +545,46 @@ class Batch(Case):
         with mock.patch.object(run, "grading", return_value=self.graded("failed")):
             self.assertEqual(self.execute(), 0, self.output)
         self.assertEqual((len(self.calls()), self.record()["status"]), (1, "failed"))
+
+    def test_a_different_setup_does_not_block_regrading(self):
+        """CLI 更新只影響能不能合併；還沒評分的、評分器改過的都要先補評，不花錢。"""
+        for first in (self.graded("ungraded"), self.graded(grader="old")):
+            with self.subTest(first["status"]):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                self.scenario()
+                with mock.patch.object(run, "grading", return_value=first):
+                    self.execute()
+                launched = len(self.calls())
+                self.scenario(version="2.1.359")
+                with mock.patch.object(run, "grading", return_value=self.graded("failed")):
+                    self.assertEqual(self.execute(), 1)
+                self.assertEqual((self.record()["status"], self.record()["grader_sha256"]),
+                                 ("failed", run.grader_digest(TASK)))
+                self.assertIn("補評", self.output)
+                self.assertIn("不能合併", self.output)
+                self.assertEqual(len(self.calls()), launched)
+
+    def test_old_records_stay_until_the_launch(self):
+        """總上限不夠、或啟動前就失敗時，舊紀錄要留在原位。"""
+        self.scenario(crash="x")
+        self.execute()
+        path, old = self.runs / f"{TASK}__baseline__sonnet__1.json", self.record()
+        self.scenario(version="2.1.359")
+        for flags, total in ((["--retry-invalid"], 2.5), (["--rerun-stale"], 2.5)):
+            if flags == ["--retry-invalid"]:
+                self.scenario()  # 設定相同，才會走到重跑無效的那條路
+            else:
+                self.scenario(version="2.1.359")
+            with self.subTest(flags):
+                self.assertEqual(self.execute(*flags, total=total), 1)
+                self.assertIn("總上限", self.output)
+                self.assertEqual(self.record(), old)
+                with mock.patch.object(run, "prepare", side_effect=RuntimeError("disk full")), \
+                        self.assertRaisesRegex(RuntimeError, "disk full"):
+                    self.execute(*flags)
+                self.assertEqual(self.record(), old)
+        self.assertEqual([p.name for p in self.runs.iterdir()], [path.name])
+        self.assertEqual(len(self.calls()), 1)
 
     def test_changed_grader_without_the_private_copy(self):
         """公開紀錄裡的全文和雜湊相符就用它重評；不符就列為未完成，不能沿用舊成績。"""
@@ -550,11 +708,36 @@ class Handout(Case):
             with self.subTest(place):
                 self.assertIn(place, box["denyRead"])
         for name in (".credentials.json", "projects", "history.jsonl", "file-history", "paste-cache", "shell-snapshots",
-                     "session-env", "skills", "plugins", "commands", "agents", "rules", "CLAUDE.md"):
+                     "session-env", "skills", "plugins", "commands", "agents", "rules", "CLAUDE.md", "settings.json",
+                     "plans", "sessions", "backups", "*", "*/*"):
             with self.subTest(name):
                 self.assertIn(str(run.CONFIG_DIR / name), box["denyRead"])
+        self.assertIn(str(run.CONFIG_DIR), box["denyRead"])
         self.assertEqual(set(box["denyWrite"]),
                          {"/private/tmp/claude", f"/private/tmp/claude-{os.getuid()}", str(run.HOME)})
+
+    def test_the_denied_list_does_not_name_what_is_really_there(self):
+        """受測者看得到這份清單，所以不能有這台機器的項目名稱。"""
+        config = self.base / "config"
+        (config / "private-name").mkdir(parents=True)
+        with mock.patch.object(run, "CONFIG_DIR", config):
+            self.assertNotIn("private-name", json.dumps(run.session_settings(Path("/private/tmp/wk-a"))))
+
+    def test_the_config_directory_is_neither_recorded_nor_hashed(self):
+        """設定目錄放在哪裡、叫什麼，都不進公開紀錄，也不影響設定雜湊。"""
+        root = Path("/private/tmp/wk-a")
+
+        def config(place):
+            with mock.patch.object(run, "CONFIG_DIR", Path(place)):
+                env = {**run.child_env(root, Path("/g")), "CLAUDE_CONFIG_DIR": place}
+                return run.launch_config(run.build_command("claude", "sonnet", root, 1), env, root)
+        plain = config(str(run.HOME / ".claude"))
+        self.assertIn("<config>", json.dumps(plain))
+        for place in (str(run.HOME / "acme-corp" / ".claude-acme"), "/opt/acme-corp/claude", "/Volumes/acme-corp/cfg",
+                      "/private/tmp/acme-corp/x"):
+            with self.subTest(place):
+                self.assertEqual(config(place), plain)
+                self.assertNotIn("acme", json.dumps(config(place)))
 
     def test_public_record_has_no_local_details(self):
         for path in self.runs.glob("*.json"):
@@ -719,6 +902,39 @@ sys.exit(run.main(sys.argv[5:]))
         self.assertEqual(self.record()["invalid"][0]["code"], "launch_failed")
         self.assertEqual(list((self.private / "active").iterdir()), [])
 
+    def test_a_failed_cleanup_keeps_everything_and_stops(self):
+        """lsof 在作答途中壞掉：輸出、花費、solution.go 都要存好；登記留著，下次確認過才繼續，並且補評而不重跑。"""
+        self.scenario(solution=reference(TASK, "correct"), cost=0.4)
+        with mock.patch.object(run, "stop_leftovers", side_effect=SystemExit("停止：lsof 不能用")), \
+                mock.patch.object(grade, "grade", side_effect=AssertionError("還不能評分")):
+            self.assertIn("lsof", str(self.execute("--runs", 3)))
+        [call] = self.calls()
+        self.addCleanup(run.remove_tree, Path(call["cwd"]).parent)
+        [record] = [json.loads(p.read_text()) for p in self.runs.glob("*.json")]
+        self.assertEqual((record["status"], record["total_cost_usd"], record["invalid"]), ("ungraded", 0.4, []))
+        self.assertEqual(record["solution"], reference(TASK, "correct"))
+        raw = self.private / record["private_copy"]
+        self.assertEqual((raw / "solution.go").read_text(), reference(TASK, "correct"))
+        self.assertIn('"result"', (raw / "stream.jsonl").read_text())
+        self.assertEqual(run.spent(), 0.4)
+        self.assertEqual(len(list((self.private / "active").iterdir())), 1)
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute("--runs", record["run"]), 0, self.output)
+        self.assertIn("補評", self.output)
+        self.assertEqual(self.leftovers(), [])
+
+    def test_missing_external_tools_are_found_before_spending(self):
+        real = subprocess.run
+        for tool in ("lsof", "ps"):
+            def missing(args, *rest, tool=tool, **kwargs):
+                if args[0] == tool:
+                    raise FileNotFoundError(tool)
+                return real(args, *rest, **kwargs)
+            with self.subTest(tool), mock.patch.object(run.subprocess, "run", side_effect=missing), \
+                    mock.patch.object(grade, "Sandbox", side_effect=AssertionError("應該更早停下")), \
+                    self.assertRaisesRegex(SystemExit, tool):
+                REAL_PREFLIGHT()
+
     def test_second_batch_is_refused(self):
         self.private.mkdir()
         with open(self.private / "lock", "w") as lock:
@@ -787,6 +1003,20 @@ class Scrubbing(unittest.TestCase):
             self.assertNotIn("wk-abc", run.scrub(text, root))
         session = "0b1c2d3e-1111-4222-8333-944445555666"
         self.assertEqual(run.scrub({"a": [f"see {session}.jsonl"]}), {"a": ["see <id>.jsonl"]})
+
+    def test_the_config_directory(self):
+        config = Path("/Users/somebody/acme-corp/.claude-work")
+        with mock.patch.object(run, "CONFIG_DIR", config), mock.patch.object(run, "HOME", Path("/Users/somebody")):
+            for text in (f"{config}/projects/x", "%2FUsers%2Fsomebody%2Facme-corp%2F.claude-work%2Fx",
+                         "/x/-Users-somebody-acme-corp--claude-work/y", "ls .claude-work", "cat ~/acme-corp/.claude-work/x"):
+                self.assertNotRegex(run.scrub(text).lower(), "acme|claude-work", text)
+        with mock.patch.object(run, "CONFIG_DIR", Path("/Users/somebody/acme-corp/.claude")), \
+                mock.patch.object(run, "HOME", Path("/Users/somebody")):
+            for text in ("~/acme-corp/.claude/x", "$HOME/acme-corp/.claude", "${HOME}/acme-corp/.claude",
+                         "/Users/somebody/acme-corp/.claude"):
+                self.assertNotIn("acme", run.scrub(text), text)
+        with mock.patch.object(run, "CONFIG_DIR", Path("/x/claude")):
+            self.assertEqual(run.scrub("claude-sonnet-5-6"), "claude-sonnet-5-6")
 
     def test_ordinary_text_is_untouched(self):
         for text in ("func FormatTime(s int) string", "a" * 64, "12-34-56", "hid-01"):

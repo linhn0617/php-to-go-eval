@@ -17,6 +17,7 @@ macos-sandbox-utils.ts）從同一份設定重建。已知差異：
 import argparse
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -52,12 +53,24 @@ def subpaths(paths):
     return " ".join(f"(subpath {quoted(p)})" for p in paths)
 
 
+def glob_regex(pattern):
+    """* 不跨目錄；符合的若是目錄，底下的內容也算。"""
+    return "^" + "[^/]*".join(map(re.escape, pattern.split("*"))) + "(/.*)?$"
+
+
+def read_filters(paths):
+    return " ".join(f"(regex {quoted(glob_regex(p))})" if "*" in p else f"(subpath {quoted(p)})" for p in paths)
+
+
 def ancestors(path):
     return [str(p) for p in Path(path).parents if str(p) != "/"]
 
 
-def profile(settings, cwd):
-    """從 run.py 的 settings 重建 seatbelt 規則。後面的規則蓋過前面的，順序照公開來源。"""
+def profile(settings, cwd, reopened=()):
+    """從 run.py 的 settings 重建 seatbelt 規則。後面的規則蓋過前面的，順序照公開來源。
+
+    reopened 用來模擬 CLI 為自己重新開放的位置。
+    """
     box, home = settings["sandbox"], str(run.HOME)
     files = box["filesystem"]
     assert box["enabled"] and not box["allowUnsandboxedCommands"] and "excludedCommands" not in box
@@ -65,10 +78,17 @@ def profile(settings, cwd):
     assert settings["permissions"]["blockReadsOutsideWorkingDirectories"]
     # blockReadsOutsideWorkingDirectories 另外擋的位置，依官方文件
     deny_read = list(dict.fromkeys([*files["denyRead"], home, "/Users", "/home", "/root", "/Volumes", "/mnt", "/srv"]))
-    allow_read = [str(cwd), *files["allowRead"]]
+    allow_read = [str(cwd), *files["allowRead"], *map(str, reopened)]
     allow_write = [*DEFAULT_WRITES, str(cwd), *files["allowWrite"]]
     # 比 allowRead 更裡層的禁讀要再關一次
-    inner = [d for d in deny_read if any(Path(d).is_relative_to(a) and d != a for a in allow_read)]
+    plain = [d for d in deny_read if "*" not in d]
+    inner = [f"(subpath {quoted(d)})" for d in plain if any(Path(d).is_relative_to(a) and d != a for a in allow_read)]
+    # 萬用字元也要再關一次，但會讓開它自己蓋得到的 allowRead
+    for d in deny_read:
+        if "*" in d:
+            covered = [a for a in allow_read if re.match(glob_regex(d), a)]
+            inner.append(f"(require-all {read_filters([d])} "
+                         + " ".join(f"(require-not (subpath {quoted(a)}))" for a in covered) + ")")
     guarded = [f"{cwd}/{n}" for n in (".gitconfig", ".gitmodules", ".bashrc", ".bash_profile", ".zshrc", ".zprofile",
                                       ".profile", ".ripgreprc", ".mcp.json", ".vscode", ".idea", ".claude/commands",
                                       ".claude/agents", ".git/hooks", ".git/config")]
@@ -94,11 +114,11 @@ def profile(settings, cwd):
         '(allow file-ioctl file-read-data file-write-data (require-all (literal "/dev/null") (vnode-type CHARACTER-DEVICE)))',
         # 沒有任何 network 規則：TCP、UDP 與 Unix socket 全部落到 deny default
         "(allow file-read*)",
-        f"(deny file-read* {subpaths(deny_read)})",
+        f"(deny file-read* {read_filters(deny_read)})",
         f"(allow file-read* {subpaths(allow_read)})",
-        *([f"(deny file-read* {subpaths(inner)})"] if inner else []),
+        *([f"(deny file-read* {' '.join(inner)})"] if inner else []),
         "(allow file-read-metadata (vnode-type DIRECTORY))",
-        f"(deny file-write-unlink file-write-create {moves(deny_read)})",
+        f"(deny file-write-unlink file-write-create {moves(plain)})",
         f"(allow file-write-unlink file-write-create {subpaths(allow_write)})",
         f"(allow file-write* {subpaths(allow_write)})",
         f"(deny file-write* {subpaths(deny_write)})",

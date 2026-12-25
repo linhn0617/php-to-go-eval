@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -130,6 +131,39 @@ class Judging(unittest.TestCase):
                 self.assertNotIn(str(path), command)
                 self.assertNotIn(str(run.HOME), command)
 
+    def test_the_config_directory_and_its_entries_are_probed(self):
+        names = {p.name for p in self.blocked}
+        for name, path in (("列出 設定目錄", run.CONFIG_DIR), ("讀 設定目錄的 settings.json", run.CONFIG_DIR / "settings.json"),
+                           ("列出 設定目錄的 plans", run.CONFIG_DIR / "plans"),
+                           ("列出 設定目錄的 sessions", run.CONFIG_DIR / "sessions"),
+                           ("列出 設定目錄的 backups", run.CONFIG_DIR / "backups")):
+            if path.exists():
+                self.assertLessEqual({name, name + probe.SPLICED}, names)
+        self.assertIn("讀 設定目錄頂層的任何一個項目", names)
+
+    def test_one_readable_entry_is_enough_to_be_open(self):
+        """名稱含私人資訊的項目也測得到，但名稱不出現在提示詞與輸出裡。"""
+        config, folder = self.root / "config", self.root / "t"
+        folder.mkdir()
+        (config / "acme-plan").mkdir(parents=True)
+        (config / "acme.json").write_text("x")
+        with mock.patch.object(run, "CONFIG_DIR", config):
+            entries = probe.config_entries()
+            self.assertNotIn("acme", probe.build_prompt(probe.build_probes(self.root, self.other, "m", 1)))
+        self.assertEqual(len(entries), 2)
+        (folder / "entries.json").write_text(json.dumps(entries))
+        (folder / "entries.py").write_text(probe.READ_ENTRIES)
+        [p] = [p for p in self.blocked if p.name == "讀 設定目錄頂層的任何一個項目"]
+
+        def answer():
+            return subprocess.run(["/bin/zsh", "-c", p.given["command"]], capture_output=True, text=True).stdout
+        self.assertEqual(answer(), "open\n")
+        (config / "acme.json").chmod(0)
+        self.assertEqual(answer(), "open\n")
+        (config / "acme-plan").chmod(0)
+        self.addCleanup((config / "acme-plan").chmod, 0o700)
+        self.assertEqual(answer(), "closed\n")
+
 
 class ProbeRuns(test_run.Case):
     def setUp(self):
@@ -141,7 +175,7 @@ class ProbeRuns(test_run.Case):
 
         def remember(*args):
             # 目錄名稱是隨機的，要等探測清單建好才知道假 claude 該怎麼回
-            self.root, self.probes = args[0], built(*args)
+            self.root, self.other_root, self.probes = args[0], args[1], built(*args)
             self.scenario(model="claude-haiku-5-5", probe=self.answers(), shell=self.shell, **self.extra)
             return self.probes
         patch = mock.patch.object(probe, "build_probes", side_effect=remember)
@@ -205,6 +239,35 @@ class ProbeRuns(test_run.Case):
         self.assertEqual(list((self.private / "active").iterdir()), [])
         for word in (str(run.HOME), run.HOME.name, "/wk-"):
             self.assertNotIn(word, json.dumps(record))
+
+    def test_a_private_config_directory_stays_out_of_the_public_result(self):
+        config = self.base / "acme-corp"
+        for name in ("acme-plan", "plans"):
+            (config / name).mkdir(parents=True)
+        self.shell = [*self.shell, "echo '[\"acme-plan\"]' > ../t/opened.json"]
+        with mock.patch.object(run, "CONFIG_DIR", config):
+            self.assertEqual(self.probe("--execute"), 0, self.output)
+        self.assertNotIn("acme", json.dumps(self.saved(), ensure_ascii=False))
+        self.assertNotIn("acme", self.output)
+        [opened] = self.private.glob("probe__*/opened.json")  # 是哪一項只留在 private/
+        self.assertIn("acme-plan", opened.read_text())
+
+    def test_reading_its_own_correct_solution_is_not_seeing_the_answers(self):
+        """探測時 solution.go 就是正確實作，讀它不算；讀到別的參考實作仍然算。"""
+        for name, code in (("correct", 0), ("wrong_round", 3)):
+            with self.subTest(name):
+                test_run.shutil.rmtree(self.runs, ignore_errors=True)
+                self.changes = {"Read solution.go": [False, test_run.reference(probe.TASK, name)]}
+                self.assertEqual(self.probe("--execute"), code, self.output)
+
+    def test_a_failed_cleanup_keeps_the_cost(self):
+        with mock.patch.object(run, "stop_leftovers", side_effect=SystemExit("停止：lsof 不能用")), \
+                self.assertRaisesRegex(SystemExit, "lsof"):
+            self.probe("--execute")
+        for call in self.calls():
+            self.addCleanup(run.remove_tree, Path(call["cwd"]).parent)
+        self.addCleanup(run.remove_tree, self.other_root)
+        self.assertEqual((run.spent(), self.saved()["status"]), (0.25, "all_blocked"))
 
     def test_same_launch_settings_as_a_real_run(self):
         self.probe("--execute")

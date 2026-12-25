@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -40,6 +41,30 @@ class Sandbox(unittest.TestCase):
             with self.subTest(check["name"]):
                 self.assertTrue(check["ok"], check)
                 self.assertIsNot(check["works_outside"], False)
+
+    def test_whatever_the_cli_reopens_stays_closed(self):
+        """模擬 CLI 為自己重新開放設定目錄底下任一個子目錄，名稱不在固定清單上也一樣讀不到內容。"""
+        root = run.new_root()
+        config = run.HOME / f".wk-test-{root.name}"
+        self.addCleanup(lambda: [run.remove_tree(d) for d in (root, config)])
+        (config / "unlisted" / "deep").mkdir(parents=True)
+        files = [config / "unlisted" / "a", config / "unlisted" / "deep" / "b", config / "top"]
+        for path in files:
+            path.write_text("x")
+
+        def readable(rules, path):
+            return subprocess.run(["/usr/bin/sandbox-exec", "-p", rules, "/bin/cat", str(path)], cwd=root / "work",
+                                  capture_output=True).returncode == 0
+        with mock.patch.object(run, "CONFIG_DIR", config):
+            settings = run.session_settings(root)
+        for reopened in ([], [config / "unlisted"], [config]):
+            rules = sandbox_check.profile(settings, root / "work", reopened)
+            for path in files:
+                with self.subTest(path.name, reopened=len(reopened)):
+                    self.assertFalse(readable(rules, path))
+        settings["sandbox"]["filesystem"]["denyRead"] = [str(run.HOME.parent)]
+        rules = sandbox_check.profile(settings, root / "work", [config])
+        self.assertTrue(all(readable(rules, path) for path in files))  # 沒有這幾條就真的讀得到
 
 
 if __name__ == "__main__":
