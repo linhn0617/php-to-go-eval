@@ -836,8 +836,9 @@ def judge(task, model, events, stderr, exit_code, max_run_usd, version, handed=N
         reasons.append(("launch_failed", (stderr.strip().splitlines() or ["沒有任何輸出"])[-1]))
     elif exit_code is not None and (result is None or result.get("is_error") or result.get("subtype") != "success"
                                     or exit_code != 0):
-        parts = [(result or {}).get("subtype"), (result or {}).get("result"), *((result or {}).get("errors") or []),
-                 *([] if result else stderr.strip().splitlines()[-1:])]
+        # 不放 result 的文字：出錯時那裡也可能是受測者最後的說明。原文在 private/ 的 stream.jsonl
+        parts = [(result or {}).get("subtype"), (result or {}).get("api_error_status"),
+                 *((result or {}).get("errors") or []), *([] if result else stderr.strip().splitlines()[-1:])]
         reasons.append(("cli_error", f"離開碼 {exit_code}：" + " ".join(str(p) for p in parts if p)))
 
     seen_models = models_seen(events)
@@ -936,7 +937,7 @@ def observed(task, model, events, stderr, code, root, original, max_run_usd, ver
             "builtin_plugins": builtin_plugins(init), "cli_version": init.get("claude_code_version"),
             "hooks": sorted({str(e.get("hook_name")) for e in events if e.get("subtype") == "hook_response"}),
         },
-        "final_message": result.get("result"),
+        # 受測者最後的說明不放進來：它可能提到系統 hook 塞進開場的內容。原文在 private/ 的 stream.jsonl
     }
 
 
@@ -965,7 +966,7 @@ def run_once(task, condition, model, number, cli, version, goroot, max_run_usd, 
             "attempts": None, "permission_denials": None, "resembles_previous": None,
             "processes_naming_the_project": processes_naming_the_project(),
             "session": None, "setup": setup_of(task, condition, config, version), "launch": config,
-            "final_message": None, "solution": None, "solution_sha256": None, "private_copy": private.name,
+            "solution": None, "solution_sha256": None, "private_copy": private.name,
             "grading_error": None, "report": None, "only_tie_cases": False, "grader_sha256": None,
         }, root)
         register(root)

@@ -114,12 +114,14 @@ class Outcomes(Case):
         self.assertEqual(record["models_seen"], ["claude-sonnet-5-6"])
         self.assertEqual((record["total_cost_usd"], record["num_turns"]), (0.25, 3))
         self.assertEqual(record["usage"], {"input_tokens": 10, "output_tokens": 20})
-        self.assertEqual(record["final_message"], "改好了，檔案在 solution.go。")
         self.assertEqual(record["attempts"], [])
         self.assertEqual(record["setup"]["cli_version"], "2.1.358")
         self.assertGreater(record["seconds"], 0)
         raw = self.private / record["private_copy"]
         self.assertEqual({p.name for p in raw.iterdir()}, {"stream.jsonl", "stderr.txt", "solution.go"})
+        # 最後的說明只留在 private/
+        self.assertNotIn("改好了", json.dumps(record, ensure_ascii=False))
+        self.assertIn("改好了", json.dumps([json.loads(line) for line in (raw / "stream.jsonl").open(encoding="utf-8")], ensure_ascii=False))
         self.assertEqual(self.leftovers(), [])
 
     def test_background_processes_are_stopped(self):
@@ -233,7 +235,15 @@ class Invalid(Case):
 
     def test_cli_error(self):
         record = self.invalid("cli_error", is_error=True, exit=1, message="You've hit your session limit", cost=0)
-        self.assertIn("session limit", record["invalid"][0]["detail"])
+        self.assertIn("離開碼 1", record["invalid"][0]["detail"])
+        self.assertNotIn("session limit", json.dumps(record))
+
+    def test_closing_message_stays_private_when_the_cli_fails(self):
+        for fields in ({"exit": 1}, {"is_error": True}, {"subtype": "error_during_execution", "exit": 1}):
+            with self.subTest(fields):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                record = self.invalid("cli_error", message="PRIVATE-NOTE", solution=reference(TASK, "correct"), **fields)
+                self.assertNotIn("PRIVATE-NOTE", json.dumps(record) + self.output)
 
     def test_launch_failure(self):
         record = self.invalid("launch_failed", crash="error: unknown option")
@@ -1063,7 +1073,6 @@ class OddOutput(Case):
     def test_lone_surrogates(self):
         record = self.run_with(self.result(text=r'"half \ud83d emoji"'))
         self.assertEqual((self.code, record["status"]), (0, "solved"))
-        self.assertEqual(record["final_message"], "half \ud83d emoji")
         self.assertEqual(run.spent(), 0.25)
 
     def test_unreadable_costs_count_as_the_limit(self):
