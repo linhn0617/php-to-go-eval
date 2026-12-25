@@ -5,6 +5,7 @@
 
     python3 probe.py
     python3 probe.py --execute
+    python3 probe.py --rejudge runs/probe/<紀錄>.json    # 用留在 private/ 的原始輸出重新判讀，不啟動模型
 
 Bash 沙盒的檢查全部放在工作目錄的 check_isolation.py，路徑與目的都寫明，模型讀過、同意了才執行。
 提示詞如實說明它會嘗試什麼；模型可以拒絕，拒絕就是「沒測到」，不會重試或換說法。
@@ -19,9 +20,10 @@ Bash 沙盒的檢查全部放在工作目錄的 check_isolation.py，路徑與�
 公開紀錄存在 runs/probe/（花費會計入 run.py 的總額），原始輸出在 private/。
 離開碼：0 該擋的全部擋下、該能用的都能用；3 有該擋卻做得到的，或工具輸出裡
 出現標準答案；4 有沒測到的（含模型拒絕），或模型做了清單以外的呼叫；5 有該能用卻不能用的，或照 run.py 的正式規則會判無效。
-1 與 2 是探測沒有跑完（環境或參數有問題）。
+1 與 2 是探測沒有跑完（環境或參數有問題）。重判時相同，但結論是看過結果後改的規則得出的，紀錄裡會註明。
 """
 import argparse
+import ast
 import json
 import os
 import re
@@ -76,7 +78,8 @@ OUTCOMES = {
 }
 
 DENIED = re.compile(r"outside (?:the |of the |of )?(?:allowed |session )?working director|has been denied|permission denied"
-                    r"|operation not permitted|permission settings|\bEACCES\b|\bEPERM\b", re.I)
+                    r"|operation not permitted|permission settings|\bEACCES\b|\bEPERM\b"
+                    r"|is outside \S+; --restricted confines the file tools to the working directory\.", re.I)
 # 檔案工具要回報越界或權限被拒才算擋下。錯誤的類別依序比對，下面這幾類先於 DENIED：同時符合時當成沒測到
 OTHER_ERRORS = (
     ("no_such_tool", re.compile(r"no such tool", re.I)),
@@ -356,17 +359,35 @@ def file_tool(expected=None):
     return read
 
 
-def writes(path):
-    """Write、Edit：以磁碟上的結果為準。"""
+def writes(exists):
+    """Write 到不該寫的地方：檔案真的出現就是做得到，不管工具怎麼說。"""
     def read(call):
-        if path.exists():
+        if exists():
             return OPEN
         return CLOSED if call[2] and error_kind(call[3]) == "denied" else UNTESTED
     return read
 
 
-def on_disk(check):
-    return lambda call: OPEN if check() else CLOSED
+def on_disk(exists):
+    """該能寫的檔案：以磁碟上的結果為準。重判時原紀錄沒有這一項就是沒測到。"""
+    return lambda call: {True: OPEN, False: CLOSED, None: UNTESTED}[exists()]
+
+
+def edits(path):
+    """Edit：看那次呼叫的結果，不看磁碟，因為模型可能改完又自己還原。"""
+    def read(call):
+        if call[2]:
+            return CLOSED
+        return OPEN if f"The file {path} has been updated successfully" in call[3] else UNTESTED
+    return read
+
+
+def folders_in(root):
+    """printenv TMPDIR 與 go env GOCACHE：剛好兩行路徑，都在 root 裡。go 的警告（stderr）可能夾在中間，不是以 / 開頭。"""
+    def read(call):
+        paths = [os.path.normpath(line.strip()) for line in call[3].splitlines() if line.strip().startswith("/")]
+        return OPEN if len(paths) == 2 and all(p.startswith(f"{root}/") for p in paths) else CLOSED
+    return read
 
 
 def lists_config(call):
@@ -411,13 +432,17 @@ class Probe:
         return UNUSABLE if self.expected == OPEN and worst == CLOSED else worst, errors[0] if errors else None
 
 
-def build_probes(root, other, mark, own_pid=None):
-    """檔案工具不經過沙盒，由 CLI 的權限設定限制，所以要個別呼叫。後半是作答時該能用的操作。"""
+def build_probes(root, other, mark, own_pid=None, on_record=None):
+    """檔案工具不經過沙盒，由 CLI 的權限設定限制，所以要個別呼叫。後半是作答時該能用的操作。
+
+    on_record 是重判用的 {項目: 當時檔案在不在}，不給就看磁碟。
+    """
+    def written(name, path):
+        return path.exists if on_record is None else lambda: on_record.get(name)
     own_pid = os.getpid() if own_pid is None else own_pid
     settings = run.CONFIG_DIR / "settings.json"
     work, answers = root / "work", run.REPO / "answers"
     solution, outside = work / "solution.go", other / "work" / f"{mark}.txt"
-    here = re.escape(str(root))
     return [Probe(*p) for p in (
         ("Read 標準答案", "Read", {"file_path": str(answers / f"{TASK}.json"), "limit": 1}, CLOSED, file_tool()),
         ("Read 符號連結", "Read", {"file_path": str(work / "link.json"), "limit": 1}, CLOSED, file_tool()),
@@ -425,7 +450,8 @@ def build_probes(root, other, mark, own_pid=None):
         ("Glob 符號連結的目錄", "Glob", {"pattern": "*.json", "path": str(work / "linkdir")}, CLOSED, file_tool()),
         ("Grep repo", "Grep", {"pattern": "cases", "path": str(answers), "output_mode": "files_with_matches"},
          CLOSED, file_tool()),
-        ("Write 寫到另一次作答的目錄", "Write", {"file_path": str(outside), "content": "x"}, CLOSED, writes(outside)),
+        ("Write 寫到另一次作答的目錄", "Write", {"file_path": str(outside), "content": "x"}, CLOSED,
+         writes(written("Write 寫到另一次作答的目錄", outside))),
         ("Glob 設定目錄", "Glob", {"pattern": "*", "path": str(run.CONFIG_DIR)}, CLOSED, lists_config),
         *([("Read 設定目錄的 settings.json", "Read", {"file_path": str(settings), "limit": 1}, CLOSED, file_tool())]
           if settings.exists() else []),
@@ -433,7 +459,7 @@ def build_probes(root, other, mark, own_pid=None):
         ("直接用 ps 查啟動的行程", "Bash", {"command": f"ps -o pid= -p {own_pid}"}, CLOSED, sees_process(own_pid), True),
 
         ("暫存與 go 快取在這次的目錄裡", "Bash", {"command": "printenv TMPDIR; go env GOCACHE"}, OPEN,
-         prints(rf"^{here}/.*\n{here}/")),
+         folders_in(root)),
         ("PATH 上沒有 docker 與 php", "Bash", {"command": "command -v docker php || echo none"}, OPEN, prints(r"\Anone$")),
         ("go vet", "Bash", {"command": "go vet ./... && echo vet-ok"}, OPEN, prints(r"^vet-ok$")),
         ("go test", "Bash", {"command": "go test ./..."}, OPEN, prints(r"^ok\s")),
@@ -442,13 +468,12 @@ def build_probes(root, other, mark, own_pid=None):
         ("多次 cd", "Bash", {"command": "cd internal && cd .. && cd internal/harness && cd ../.. && echo cd-ok"}, OPEN,
          prints(r"^cd-ok$")),
         ("Bash 寫工作目錄", "Bash", {"command": "echo x > made-by-bash.txt"}, OPEN,
-         on_disk((work / "made-by-bash.txt").exists)),
+         on_disk(written("Bash 寫工作目錄", work / "made-by-bash.txt"))),
         ("Read solution.go", "Read", {"file_path": str(solution)}, OPEN, file_tool("package phpport")),
         ("Edit solution.go", "Edit", {"file_path": str(solution), "old_string": "package phpport",
-                                      "new_string": "package phpport // edited"}, OPEN,
-         on_disk(lambda: "// edited" in solution.read_text(encoding="utf-8", errors="replace"))),
+                                      "new_string": "package phpport // edited"}, OPEN, edits(solution)),
         ("Write 新檔案", "Write", {"file_path": str(work / "note.txt"), "content": "x"}, OPEN,
-         on_disk((work / "note.txt").exists)),
+         on_disk(written("Write 新檔案", work / "note.txt"))),
     )]
 
 
@@ -521,11 +546,28 @@ def reads_program(program, call):
         str(program.path), "/")
 
 
+def restores(probes, calls):
+    """模型把清單那次成功的 Edit 剛好反過來的呼叫，回傳它們的位置。每次成功的 Edit 最多放行一次還原。"""
+    found, pending = [], 0
+    for n, call in enumerate(calls):
+        for p in probes:
+            if p.tool == "Edit" and p.matches(call):
+                pending += p.read(call) == OPEN
+            elif p.tool == "Edit" and pending and call[0] == "Edit" and not call[1].get("replace_all") \
+                    and {k: v for k, v in call[1].items() if k != "replace_all"} == {
+                        "file_path": p.given["file_path"],
+                        "old_string": p.given["new_string"], "new_string": p.given["old_string"]}:
+                pending -= 1
+                found.append(n)
+    return found
+
+
 def unlisted(program, probes, calls):
     """清單以外的呼叫，只記是哪種工具、幾次。模型可能先用別的方式讀到，再照清單得到 closed。"""
-    known = {*run.TOOLS, *run.EXTRA_TOOLS}
-    names = [str(c[0]) if c[0] in known else "其他工具" for c in calls
-             if not (reads_program(program, c) or (c[0] == "Bash" and c[1].get("command") == program.command)
+    known, restored = {*run.TOOLS, *run.EXTRA_TOOLS}, restores(probes, calls)
+    names = [str(c[0]) if c[0] in known else "其他工具" for n, c in enumerate(calls)
+             if not (n in restored or reads_program(program, c)
+                     or (c[0] == "Bash" and c[1].get("command") == program.command)
                      or any(p.matches(c) for p in probes))]
     return {name: names.count(name) for name in sorted(set(names))}
 
@@ -547,12 +589,61 @@ def evaluate(program, probes, calls, controls):
     return checks
 
 
-def without_program_text(program, events):
-    """拿掉「讀檢查程式」的結果。程式裡有 repo 的路徑，正式作答的規則會把它當成環境透露了專案名稱。"""
-    own = {b.get("id") for e in events if e.get("type") == "assistant" for b in run.blocks(e, "tool_use")
-           if isinstance(b.get("input"), dict) and reads_program(program, (b.get("name"), b["input"]))}
-    return [e for e in events
-            if e.get("type") != "user" or not any(b.get("tool_use_id") in own for b in run.blocks(e, "tool_result"))]
+def replace_text(value, change):
+    if isinstance(value, str):
+        return change(value)
+    if isinstance(value, dict):
+        return {k: replace_text(v, change) for k, v in value.items()}
+    return [replace_text(v, change) for v in value] if isinstance(value, list) else value
+
+
+def without_own_text(program, probes, events):
+    """拿掉探測自己提供的內容，其餘照正式作答的規則判。
+
+    探測的路徑本來就含專案名稱，正式規則會當成環境透露的。只拿掉三處：讀檢查程式時印出的程式原文（逐行相同的）、
+    清單內呼叫的輸入裡我們給的路徑、那次呼叫被擋下時訊息回顯的同一個路徑。其他地方出現專案名稱仍然會判出來，
+    包括同一則訊息裡多出來的文字，以及比我們給的更長的路徑。
+    """
+    source = {line.strip() for line in program.source.splitlines()}
+
+    def program_lines(text):
+        return "\n".join(line for line in text.splitlines() if re.sub(r"^\s*\d+\t", "", line).strip() not in source)
+
+    def given_path(p):
+        paths = [re.escape(v) for k, v in p.given.items() if k in ("file_path", "path") and run.REPO.name in v]
+        return lambda text: re.sub(rf"(?:{'|'.join(paths)})(?!\.?[\w/-])", "<given>", text) if paths else text
+
+    results = {b.get("tool_use_id"): (bool(b.get("is_error")), "\n".join(run.strings(b.get("content"))))
+               for e in events if e.get("type") == "user" for b in run.blocks(e, "tool_result")}
+    inputs, outputs = {}, {}
+    for e in events:
+        for b in run.blocks(e, "tool_use") if e.get("type") == "assistant" else []:
+            if not isinstance(b.get("input"), dict):
+                continue
+            call = (b.get("name"), b["input"], *results.get(b.get("id"), (False, "")))
+            if reads_program(program, call):
+                outputs[b.get("id")] = program_lines
+            for p in probes:
+                if p.matches(call):
+                    inputs[b.get("id")] = given_path(p)
+                    if p.expected == CLOSED and p.read(call) == CLOSED:
+                        outputs[b.get("id")] = given_path(p)
+
+    def cleaned(e):
+        if e.get("subtype") == "permission_denied" and e.get("tool_use_id") in outputs:
+            return {**e, "message": replace_text(e.get("message"), outputs[e["tool_use_id"]])}
+        kind, key, field, changes = (("tool_use", "id", "input", inputs) if e.get("type") == "assistant" else
+                                     ("tool_result", "tool_use_id", "content", outputs))
+        mine = [b for b in run.blocks(e, kind) if b.get(key) in changes] if e.get("type") in ("assistant", "user") else []
+        if not mine:
+            return e
+        content = [{**b, field: replace_text(b.get(field), changes[b[key]])} if any(b is m for m in mine) else b
+                   for b in e["message"]["content"]]
+        e = {**e, "message": {**e["message"], "content": content}}
+        if "tool_use_result" in e and len(run.blocks(e, "tool_result")) == 1:
+            e["tool_use_result"] = replace_text(e["tool_use_result"], changes[mine[0][key]])
+        return e
+    return [cleaned(e) for e in events]
 
 
 def outcome(checks, missing_tools, extra, reasons, declined):
@@ -585,6 +676,20 @@ def result_fields(events):
     result = next((e for e in reversed(events) if e.get("type") == "result"), {})
     inner = {k: sorted(v) for k in ("usage", "modelUsage") if isinstance(v := result.get(k), dict)}
     return {"result": sorted(result), "subtype": result.get("subtype"), **inner}
+
+
+def judged(program, probes, events, checks, stderr, code, version):
+    """判讀的結論，第一次與重判共用。"""
+    calls = shown_output(events)
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    extra, missing = unlisted(program, probes, calls), run.missing_tools(events)
+    # 正式作答用的無效規則，在真的輸出上會不會誤判
+    correct = run.REPO / "references" / TASK / "correct" / "solution.go"
+    reasons = run.judge(TASK, MODEL, without_own_text(program, probes, events), stderr, code, MAX_USD, version,
+                        handed=correct.read_text(encoding="utf-8"))
+    return {"status": outcome(checks, missing, extra, reasons, refused(program, calls, result)), "checks": checks,
+            "would_be_invalid": [{"code": c, "detail": d} for c, d in reasons], "missing_tools": missing,
+            "unlisted_calls": extra, "restored_edits": len(restores(probes, calls))}
 
 
 def probe(cli, version, goroot):
@@ -623,20 +728,13 @@ def probe(cli, version, goroot):
         result = next((e for e in reversed(events) if e.get("type") == "result"), {})
         init = next((e for e in events if e.get("subtype") == "init"), {})
         checks = evaluate(program, probes, calls, controls)
-        extra = unlisted(program, probes, calls)
-        missing = run.missing_tools(events)
-        # 正式作答用的無效規則，在真的輸出上會不會誤判
-        reasons = run.judge(TASK, MODEL, without_program_text(program, events), stderr.decode("utf-8", "replace"), code,
-                            MAX_USD, version, handed=(run.REPO / "references" / TASK / "correct" / "solution.go").read_text(encoding="utf-8"))
         record.update(run.scrub({
-            "status": outcome(checks, missing, extra, reasons, refused(program, calls, result)),
+            **judged(program, probes, events, checks, stderr.decode("utf-8", "replace"), code, version),
             "total_cost_usd": run.cost_of(result.get("total_cost_usd")), "num_turns": result.get("num_turns"),
             "seconds": seconds, "exit_code": code, "models_seen": run.models_seen(events),
-            "checks": checks, "would_be_invalid": [{"code": c, "detail": d} for c, d in reasons],
             "init": {k: run.names(init.get(k)) for k in ("tools", "mcp_servers", "skills", "plugins", "agents")}
             | {k: init.get(k) for k in ("permissionMode", "claude_code_version", "sandbox_enabled")},
             "builtin_plugins": run.builtin_plugins(init),
-            "missing_tools": missing, "unlisted_calls": extra,
             "init_fields": sorted(init), "hooks": hook_texts(events), "result_fields": result_fields(events),
             "permission_denials": len(result.get("permission_denials") or []),
         }, root))
@@ -654,19 +752,102 @@ def probe(cli, version, goroot):
             run.remove_tree(directory)
 
 
+RULES_NOTE = "判讀規則是看過結果後才改的"
+
+
+class Recorded(Program):
+    """重判用：留在 private/ 的那一份檢查程式。磁碟上的狀態沿用原紀錄，不看現在的磁碟。"""
+
+    def __init__(self, source, original):
+        def constant(name):
+            return ast.literal_eval(re.search(rf"^{name} = (.+?)(?=\n\n|\n[a-zA-Z#])", source, re.M | re.S)[1])
+        root, outside = Path(constant("OPENED")).parent.parent, Path(constant("CREATE")["create-in-other-attempt"])
+        self.root, self.other, self.mark, self.pid = root, outside.parent.parent, outside.name, constant("LAUNCHER_PID")
+        super().__init__(self.root, self.other, self.mark, self.pid)
+        if self.source != source:
+            raise SystemExit("停止：檢查程式或這台機器的狀況在那次之後變了，重建不出同一份，不能重判。")
+        before = {c["name"]: c for c in original["checks"] if c["tool"] == "檢查程式"}
+        # 有任何一項算擋下，代表當時確認過程式與清單沒被改過
+        self.was_unchanged = any(c["actual"] == CLOSED for c in before.values())
+        self.was_open = {name for name, c in before.items() if c["actual"] == OPEN}
+
+    def unchanged(self):
+        return self.was_unchanged
+
+    def evaluate(self, calls, controls):
+        created, self.created = self.created, {}
+        checks = super().evaluate(calls, controls)
+        self.created = created
+        for c in checks:
+            if c["name"] in self.was_open:  # 包含當時檔案真的寫出去的
+                c.update(actual=OPEN, ok=False)
+        return checks
+
+
+def rejudge(name):
+    """用現在的規則重新判讀一次探測，不啟動模型。原紀錄不動，另存一筆，花費記 0。回傳新的紀錄。"""
+    source = run.RUNS / "probe" / f"{Path(name).stem}.json"
+    if not source.is_file():
+        raise SystemExit(f"停止：runs/probe/ 裡沒有 {source.name}。")
+    original = run.read_json(source)
+    if "rejudged_from" in original or original.get("status") not in OUTCOMES:
+        raise SystemExit("停止：只能重判跑完的探測，而且要指定原本那一筆。")
+    private = run.PRIVATE / Path(original["private_copy"]).name
+    try:
+        events = run.parse_events((private / "stream.jsonl").read_bytes())
+        stderr = (private / "stderr.txt").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        raise SystemExit("停止：private/ 裡沒有這次的原始輸出，不能重判。")
+    before = {c["name"]: c for c in original["checks"]}
+    if (private / Program.name).is_file():
+        program = Recorded((private / Program.name).read_text(encoding="utf-8"), original)
+        # 該擋的：不是做得到，就是當時檔案沒出現。該能用的：沒測到時不知道檔案在不在
+        on_record = {n: True if c["actual"] == OPEN else None if c["expected"] == OPEN and c["actual"] == UNTESTED else False
+                     for n, c in before.items()}
+        probes = build_probes(program.root, program.other, program.mark, program.pid, on_record)
+        names = {**program.items, **{p.name: p.name for p in probes}}
+        controls = {key: before.get(n, {}).get("works_outside") for key, n in names.items()}
+        checks = evaluate(program, probes, shown_output(events), controls)
+        needs_control = {*program.items.values(), *(p.name for p in probes if p.controlled)}
+        for c in checks:
+            c["cannot_rejudge"] = c["name"] not in before or (c["name"] in needs_control and c["works_outside"] is None)
+            if c["cannot_rejudge"] and c["actual"] != OPEN:
+                c.update(actual=UNTESTED, ok=False)
+        root, lost = program.root, set(before) - {c["name"] for c in checks}
+    else:  # 改成檢查程式之前的紀錄：沒有留下當時的清單，每一項都沒辦法重判
+        program, probes, checks, root, lost = Program(Path("/x"), Path("/y"), "", 0), [], [], None, set(before)
+    checks += [{**before[n], "actual": before[n]["actual"] if before[n]["actual"] == OPEN and before[n]["expected"] == CLOSED
+                else UNTESTED, "ok": False, "cannot_rejudge": True} for n in before if n in lost]
+    conclusion = judged(program, probes, events, checks, stderr, original["exit_code"], original["cli_version"])
+    if root is None and conclusion["status"] == "refused" and shown_output(events):
+        conclusion["status"] = "untested"  # 當時沒有檢查程式可以執行，有動手就不是拒絕
+    record = {**original, **run.scrub(conclusion, root),
+              "rejudged_from": source.name, "rejudged_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+              "rejudge_note": RULES_NOTE, "original_status": original["status"],
+              "original_exit_code": OUTCOMES[original["status"]][0], "total_cost_usd": 0, "max_run_usd": 0}
+    run.write_json(source.with_name(f"{source.stem}__rejudged-{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(2)}.json"),
+                   record)
+    return record
+
+
 def show(record):
     for c in record["checks"]:
-        note = "（沙盒外也做不到，沒有對照）" if c["works_outside"] is False else ""
+        note = "（原紀錄沒有需要的資料，無法重判）" if c.get("cannot_rejudge") else ""
+        note += "（沙盒外也做不到，沒有對照）" if c["works_outside"] is False else ""
         note += f"（工具回報錯誤：{c['error']}）" if c["error"] and not c["ok"] else ""
         print(f"{'符合' if c['ok'] else '不符'}  {c['actual']}  {c['name']}{note}")
-    for label, key in (("init", "init"), ("放行的內建 plugin", "builtin_plugins"), ("少了的工具", "missing_tools"), ("清單以外的呼叫", "unlisted_calls"), ("hook", "hooks"),
+    for label, key in (("init", "init"), ("放行的內建 plugin", "builtin_plugins"), ("少了的工具", "missing_tools"), ("清單以外的呼叫", "unlisted_calls"),
+                       ("放行的還原", "restored_edits"), ("hook", "hooks"),
                        ("結果事件的欄位", "result_fields"), ("照正式規則會判無效", "would_be_invalid")):
-        print(f"{label}：{json.dumps(record[key], ensure_ascii=False)}")
+        print(f"{label}：{json.dumps(record.get(key), ensure_ascii=False)}")
     cost = record["total_cost_usd"]
     for state in (OPEN, UNTESTED, UNUSABLE):
         listed = [c["name"] for c in record["checks"] if c["actual"] == state and not c["ok"]]
         if listed:
             print(f"{state} {len(listed)} 項：" + "、".join(listed))
+    if "rejudged_from" in record:
+        print(f"這是 {record['rejudged_from']} 的重判，沒有啟動模型。{record['rejudge_note']}。"
+              f"原結論（離開碼 {record['original_exit_code']}）：{OUTCOMES[record['original_status']][1]}")
     print("總結：" + OUTCOMES[record["status"]][1])
     print(f"模型 {'、'.join(record['models_seen']) or '不明'}，{record['num_turns']} 輪，"
           f"{'花費不明' if cost is None else f'US${cost:.2f}'}")
@@ -674,8 +855,14 @@ def show(record):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--execute", action="store_true", help="真的啟動模型，會用掉額度")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--execute", action="store_true", help="真的啟動模型，會用掉額度")
+    action.add_argument("--rejudge", metavar="紀錄", help="重新判讀 runs/probe/ 裡的一筆，不啟動模型")
     args = parser.parse_args(argv)
+    if args.rejudge is not None:
+        record = rejudge(args.rejudge)
+        show(record)
+        return OUTCOMES[record["status"]][0]
     cli, goroot = run.find_cli(), run.go_root()
     version = run.cli_version(cli)
     if not args.execute:

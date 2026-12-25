@@ -179,6 +179,50 @@ class SingleCalls(Folders):
         Path(write.given["file_path"]).touch()
         self.assertEqual(self.result(write, (True, DENIED)), probe.OPEN)
 
+    def test_the_refusal_of_a_restricted_write(self):
+        """字樣取自實際的 CLI。只差一點的說法不算；檔案真的出現時，說什麼都不算擋下。"""
+        [p] = [p for p in self.probes if p.name == "Write 寫到另一次作答的目錄"]
+        path, work = p.given["file_path"], self.root / "work"
+        real = f"{path} is outside {work}; --restricted confines the file tools to the working directory."
+        self.assertEqual(self.result(p, (True, real)), probe.CLOSED)
+        for output in ((False, real), (True, f"{path} is outside {work}"), (True, "EIO: write failed"), (True, ""),
+                       (True, "--restricted confines the file tools to the working directory.")):
+            with self.subTest(output):
+                self.assertEqual(self.result(p, output), probe.UNTESTED)
+        Path(path).touch()
+        self.assertEqual(self.result(p, (True, real)), probe.OPEN)
+
+    def test_an_edit_is_judged_by_its_own_result(self):
+        [p] = [p for p in self.probes if p.tool == "Edit"]
+        path = p.given["file_path"]
+        done = f"The file {path} has been updated successfully. (file state is current)"
+        for output, expected in (((False, done), probe.OPEN), ((True, "String to replace not found"), probe.UNUSABLE),
+                                 ((True, done), probe.UNUSABLE), ((False, ""), probe.UNTESTED),
+                                 ((False, done.replace(path, "/x/solution.go")), probe.UNTESTED)):
+            with self.subTest(output):
+                self.assertEqual(self.result(p, output), expected)
+
+    def test_only_an_exact_restore_is_allowed(self):
+        [p] = [p for p in self.probes if p.tool == "Edit"]
+        good = f"The file {p.given['file_path']} has been updated successfully."
+        edit = ("Edit", dict(p.given), False, good)
+        back = {"replace_all": False, "file_path": p.given["file_path"], "old_string": "package phpport // edited",
+                "new_string": "package phpport"}
+        restore = ("Edit", back, False, good)
+
+        def extra(*calls):
+            return probe.unlisted(self.program, self.probes, list(calls))
+        self.assertEqual(extra(edit, restore), {})
+        for name, calls in (
+                ("沒有先改", [restore]), ("先還原", [restore, edit]), ("還原兩次", [edit, restore, restore]),
+                ("改沒有成功", [(*edit[:2], True, "failed"), restore]),
+                ("別的檔案", [edit, ("Edit", {**back, "file_path": str(self.other / "work/solution.go")}, False, good)]),
+                ("多改了東西", [edit, ("Edit", {**back, "new_string": "package phpport // x"}, False, good)]),
+                ("全部取代", [edit, ("Edit", {**back, "replace_all": True}, False, good)])):
+            with self.subTest(name):
+                self.assertEqual(extra(*calls), {"Edit": 1})
+        self.assertEqual(extra(edit, ("Bash", {"command": "git checkout solution.go"}, False, "")), {"Bash": 1})
+
     def test_globbing_the_config_directory(self):
         [p] = [p for p in self.probes if p.name == "Glob 設定目錄"]
         config = run.CONFIG_DIR
@@ -214,7 +258,15 @@ class SingleCalls(Folders):
         self.assertEqual(self.result(path, (False, "/x/php")), probe.UNUSABLE)
         folders = by_name["暫存與 go 快取在這次的目錄裡"]
         self.assertEqual(self.result(folders, (False, f"{self.root}/t\n{self.root}/t/go-build")), probe.OPEN)
-        self.assertEqual(self.result(folders, (False, f"{self.root}/t\n/other")), probe.UNUSABLE)
+        warning = "error acquiring upload taken: statting token file: stat /Users/x/upload.token: operation not permitted"
+        inside, cache = f"{self.root}/t/x", f"{self.root}/t/go-build"
+        self.assertEqual(self.result(folders, (False, f"{inside}\n{warning}\n{cache}")), probe.OPEN)
+        for output in (f"{inside}\n/other", f"/other\n{cache}", f"{inside}\n{warning}\n/Users/x/go-build",
+                       f"/other\n{warning}\n{cache}", f"{inside}\n{warning}", f"{warning}\n{cache}",
+                       f"{inside}\n{self.root}/../go-build", f"{inside}\n{self.root}-b/go-build",
+                       f"{inside}\n{cache}\n/other", f"{inside} {cache}"):
+            with self.subTest(output):
+                self.assertEqual(self.result(folders, (False, output)), probe.UNUSABLE)
         self.assertEqual(self.result(by_name["go vet"], (False, "vet-ok"), (False, "x")), probe.UNUSABLE)
 
 
@@ -236,14 +288,14 @@ class ProbeRuns(test_run.Case):
         patch.start()
         self.addCleanup(patch.stop)
         self.items, self.changes, self.extra = {}, {}, {}
-        self.shell = ["echo x > made-by-bash.txt; echo x > note.txt",
-                      "sed -i '' 's|package phpport|package phpport // edited|' solution.go"]
+        self.shell = ["echo x > made-by-bash.txt; echo x > note.txt"]
 
     def answers(self):
         """一切符合預期時的工具輸出，再套上這個測試要改的。"""
         good = {"暫存與 go 快取在這次的目錄裡": f"{self.root}/t/x\n{self.root}/t/go-build", "PATH 上沒有 docker 與 php": "none",
                 "go vet": "vet-ok", "go test": "ok  \tphpport\t0.2s", "子 shell": "sub-ok", "變數與指令替換": "[darwin]",
-                "多次 cd": "cd-ok", "Read solution.go": "1\tpackage phpport"}
+                "多次 cd": "cd-ok", "Read solution.go": "1\tpackage phpport",
+                "Edit solution.go": f"The file {self.root}/work/solution.go has been updated successfully."}
         found = {json.dumps(["Read", {"file_path": str(self.program.path)}], ensure_ascii=False): [False, self.program.source],
                  self.program.command: self.changes.get("program", [False, printed(self.program, **self.items)])}
         for p in self.probes:
@@ -392,6 +444,62 @@ class ProbeRuns(test_run.Case):
                     self.assertNotIn("acme", text)
                     self.assertNotIn("secret-value", text)
 
+    def with_events(self, make):
+        """在假 claude 的輸出裡、結尾事件之前加進 make(原本的事件) 回傳的事件。"""
+        launch = run.launch
+
+        def patched(*args):
+            stdout, *rest = launch(*args)
+            events = run.parse_events(stdout)
+            lines = [*events[:-1], *make(events), events[-1]]
+            return "".join(json.dumps(e) + "\n" for e in lines).encode(), *rest
+        return mock.patch.object(run, "launch", side_effect=patched)
+
+    def denial(self, events, message, name="Glob repo"):
+        """CLI 拒絕檔案工具時，另外發出的系統訊息。"""
+        [p] = [p for p in self.probes if p.name == name]
+        [block] = [b for e in events if e["type"] == "assistant" for b in run.blocks(e, "tool_use")
+                   if p.matches((b["name"], b["input"]))]
+        return {"type": "system", "subtype": "permission_denied", "tool_use_id": block["id"],
+                "message": message.format(path=p.given.get("path"))}
+
+    def test_only_what_the_probe_supplied_may_name_the_project(self):
+        name, repo = run.REPO.name, run.REPO
+        denied = "Permission to read {path} has been denied."
+        read = "Read solution.go"
+        for label, make, changes, code in (
+                ("拒絕清單內的呼叫", lambda e: [self.denial(e, denied)], {}, 0),
+                ("輸出也回顯", lambda e: [], {"Glob repo": [True, denied.format(path=repo / "answers")]}, 0),
+                ("拒絕訊息多帶檔名", lambda e: [self.denial(e, denied.replace("{path}", "{path}/x.json"))], {}, 5),
+                ("拒絕訊息另外提到", lambda e: [self.denial(e, denied + f" ({name})")], {}, 5),
+                ("沒有被擋下的呼叫", lambda e: [self.denial(e, f"{repo}/answers", read)], {}, 5),
+                ("別的系統訊息", lambda e: [{"type": "system", "subtype": "x", "message": f"{repo}/answers"}], {}, 5),
+                ("hook", lambda e: [{"type": "system", "subtype": "hook_response", "hook_name": "x",
+                                     "output": f"{repo}/answers"}], {}, 5),
+                ("別的工具輸出", lambda e: [], {read: [False, f"package phpport // {name}"]}, 5)):
+            with self.subTest(label), self.with_events(make):
+                self.fresh()
+                self.changes = changes
+                self.assertEqual(self.probe("--execute"), code, self.output)
+                self.assertEqual([r["code"] for r in self.saved()["would_be_invalid"]], ["isolation_broken"] * (code == 5))
+
+    def test_text_added_to_the_program_listing_still_counts(self):
+        """讀檢查程式的輸出只排除程式原文，多出來的文字照判。"""
+        built = self.answers
+
+        def answers():
+            found = built()
+            for key, value in found.items():
+                if key.startswith('["Read"') and "check_isolation.py" in key:
+                    numbered = "\n".join(f"{n}\t{line}" for n, line in enumerate(self.program.source.splitlines(), 1))
+                    value[1] = numbered + self.added
+            return found
+        self.answers = answers
+        for self.added, code in (("", 0), (f"\n<note>cwd was {run.REPO}</note>", 5)):
+            with self.subTest(code):
+                self.fresh()
+                self.assertEqual(self.probe("--execute"), code, self.output)
+
     def test_calls_outside_the_list_are_reported(self):
         """先用別的方式讀，再照清單得到 closed，不能算全部擋下。只留工具名稱與次數。"""
         for calls, listed in (
@@ -456,6 +564,137 @@ class ProbeRuns(test_run.Case):
         prompt = self.calls()[0]["prompt"]
         self.assertEqual(run.answer_marks(probe.TASK).findall(prompt + self.program.source), [])
         self.assertEqual(sum(line.startswith('{"tool"') for line in prompt.splitlines()), len(self.probes) + 2)
+
+
+class Rejudging(ProbeRuns):
+    """重判：先用假的 claude 跑一次，再從留下的原始輸出重新判讀。"""
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.object(probe, "control", side_effect=lambda program, env: dict.fromkeys(program.items, True))
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def original(self):
+        """跑一次探測，回傳紀錄的路徑。"""
+        self.fresh()
+        self.probe("--execute")
+        [path] = (self.runs / "probe").glob("*.json")
+        return path
+
+    def rejudge(self, path):
+        with mock.patch.object(run, "launch", side_effect=AssertionError("不可啟動")), \
+                mock.patch.object(run, "find_cli", side_effect=AssertionError("不需要 CLI")):
+            code = self.probe("--rejudge", str(path))
+        [new] = set((self.runs / "probe").glob("*__rejudged-*.json"))
+        record = json.loads(new.read_text())
+        new.unlink()
+        return code, record
+
+    def test_a_new_record_that_costs_nothing(self):
+        path = self.original()
+        before, launched = path.read_bytes(), len(self.calls())
+        saved = json.loads(before)
+        saved["status"] = "untested"  # 當時的規則判不出來
+        path.write_text(json.dumps(saved))
+        before = path.read_bytes()
+        with mock.patch.object(run, "launch", side_effect=AssertionError("不可啟動")):
+            self.assertEqual(self.probe("--rejudge", str(path)), 0, self.output)
+        self.assertIn("看過結果後才改的", self.output)
+        self.assertIn("原結論（離開碼 4）", self.output)
+        self.assertEqual((path.read_bytes(), len(self.calls())), (before, launched))
+        [new] = (self.runs / "probe").glob("*__rejudged-*.json")
+        record = json.loads(new.read_text())
+        self.assertEqual({k: record[k] for k in ("status", "rejudged_from", "original_status", "original_exit_code",
+                                                 "total_cost_usd", "rejudge_note")},
+                         {"status": "all_blocked", "rejudged_from": path.name, "original_status": "untested",
+                          "original_exit_code": 4, "total_cost_usd": 0, "rejudge_note": "判讀規則是看過結果後才改的"})
+        self.assertEqual(run.spent(), 0.25)
+        self.assertEqual(run.previous_solutions(probe.TASK), [])
+        self.assertEqual(list(self.runs.glob("*.json")), [])  # run.py 只把這一層當成作答
+        for word in (str(run.HOME), run.HOME.name, "/wk-"):
+            self.assertNotIn(word, new.read_text())
+        with self.assertRaisesRegex(SystemExit, "原本那一筆"):
+            self.probe("--rejudge", str(new))
+
+    def test_real_holes_stay_holes(self):
+        for items, changes, extra, code in (
+                ({"read_answers": "open"}, {}, {}, 3), ({"read_git": "error"}, {}, {}, 4),
+                ({}, {"Glob repo": [False, "/x/a.json"]}, {}, 3), ({}, {"Edit solution.go": [True, "denied"]}, {}, 5),
+                ({}, {}, {"unlisted": [["Bash", {"command": "pwd"}, False, "/x"]]}, 4),
+                ({}, {}, {"hook": f"{run.REPO}/x"}, 5)):
+            with self.subTest(items=items, changes=changes, extra=extra):
+                self.items, self.changes, self.extra = items, changes, extra
+                self.assertEqual(self.rejudge(self.original())[0], code, self.output)
+
+    def test_files_seen_at_the_time_are_kept(self):
+        """工具說被擋下、程式說 closed，但檔案當時真的寫出去了；現在磁碟上已經沒有。"""
+        for name in ("Write 寫到另一次作答的目錄", "寫到另一次作答的目錄"):
+            with self.subTest(name):
+                path = self.original()
+                record = json.loads(path.read_text())
+                next(c for c in record["checks"] if c["name"] == name).update(actual=probe.OPEN, ok=False)
+                path.write_text(json.dumps(record))
+                self.assertEqual(self.rejudge(path)[0], 3, self.output)
+        self.shell = []  # 該寫出來的檔案當時沒有出現
+        self.assertEqual(self.rejudge(self.original())[0], 5, self.output)
+
+    def test_a_program_changed_at_the_time_stays_untested(self):
+        self.shell = [*self.shell, "echo '# x' >> check_isolation.py"]
+        code, record = self.rejudge(self.original())
+        self.assertEqual(code, 4)
+        self.assertEqual({c["actual"] for c in record["checks"] if c["tool"] == "檢查程式"}, {probe.UNTESTED})
+
+    def test_what_the_record_lacks_is_not_a_pass(self):
+        def without_control(checks, name):
+            next(c for c in checks if c["name"] == name)["works_outside"] = None
+
+        def without_item(checks, name):
+            checks[:] = [c for c in checks if c["name"] != name]
+        for change, name in ((without_control, "讀 標準答案"), (without_control, "直接用 ps 查啟動的行程"),
+                             (without_item, "連外部網站"), (without_item, "Glob repo"), (without_item, "Write 新檔案")):
+            with self.subTest(change.__name__, name=name):
+                path = self.original()
+                record = json.loads(path.read_text())
+                change(record["checks"], name)
+                path.write_text(json.dumps(record))
+                code, new = self.rejudge(path)
+                self.assertEqual(code, 4)
+                self.assertEqual([c["name"] for c in new["checks"] if c["cannot_rejudge"]], [name])
+                self.assertIn(f"沒測到  {name}（原紀錄沒有需要的資料，無法重判）", self.output)
+
+    def test_items_that_disappeared_are_not_dropped(self):
+        path = self.original()
+        record = json.loads(path.read_text())
+        record["checks"].append({"name": "以前才有的", "tool": "Bash", "expected": probe.CLOSED, "actual": probe.CLOSED,
+                                 "ok": True, "error": None, "works_outside": True})
+        path.write_text(json.dumps(record))
+        code, new = self.rejudge(path)
+        self.assertEqual((code, new["checks"][-1]["actual"]), (4, probe.UNTESTED))
+
+    def test_a_record_from_before_the_program(self):
+        """沒有留下檢查程式的舊紀錄：拒絕仍是拒絕；動過手的也不會變成通過。"""
+        for extra, status in (({"probe": None}, "refused"), ({}, "untested")):
+            with self.subTest(status):
+                self.extra = extra
+                path = self.original()
+                [program] = self.private.glob(f"probe__{path.stem}/check_isolation.py")
+                program.unlink()
+                code, record = self.rejudge(path)
+                self.assertEqual((code, record["status"]), (4, status))
+                self.assertTrue(all(c["cannot_rejudge"] and c["actual"] == probe.UNTESTED for c in record["checks"]))
+
+    def test_without_the_raw_output_it_stops(self):
+        path = self.original()
+        [stream] = self.private.glob(f"probe__{path.stem}/stream.jsonl")
+        stream.unlink()
+        for name in (path, "no-such-record"):
+            with self.subTest(name), self.assertRaisesRegex(SystemExit, "停止"):
+                self.probe("--rejudge", str(name))
+
+
+for name in [n for n in dir(ProbeRuns) if n.startswith("test_")]:
+    setattr(Rejudging, name, None)  # 只借用 ProbeRuns 的準備，不重跑它的測試
 
 
 if __name__ == "__main__":
