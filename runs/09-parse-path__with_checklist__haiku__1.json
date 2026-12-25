@@ -1,0 +1,265 @@
+{
+  "task": "09-parse-path",
+  "condition": "with_checklist",
+  "requested_model": "haiku",
+  "run": 1,
+  "seed": 3846952318,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 10821,
+      "cacheReadInputTokens": 97736,
+      "cacheCreationInputTokens": 25696,
+      "webSearchRequests": 0,
+      "costUSD": 0.011528060000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8063,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25696,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 25696,
+    "cache_read_input_tokens": 97736,
+    "output_tokens": 10821,
+    "output_tokens_details": {
+      "thinking_tokens": 8063
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25696,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.011528060000000001,
+  "max_run_usd": 2.0,
+  "num_turns": 5,
+  "seconds": 61.13,
+  "exit_code": 0,
+  "started_at": "2026-12-25T20:18:43+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"go test -v -run TestPublicCases ./ 2>/dev/null | grep -c -- \\\"--- PASS\\\" ; go test -v -run TestPublicCases ./ 2>/dev/null | grep -E -- \\\"--- (FAIL|SKIP)\\\" | head; grep -o '\\\"id\\\": \\\"[^\\\"]*\\\"' public_cases.json | wc -l; which php || echo \\\"no php\\\"; go test -count=3 ./ 2>/dev/null | tail -1\", \"description\": \"Count passing public cases, check for failures, and repeat run\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 2,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "95a8a32afd1a9649c036b21c6f103aaffcfcf049910c395d8fd501e12278ed93",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// ParsePath 對應 Yiisoft\\Strings\\StringHelper::parsePath。\n// 回傳的 list 依序放進 []string。\n//\n// PHP 實作以 preg_split 搭配下列正規表示式切割（逐位元組比對，無 u 修飾詞）：\n//\n//\t/(?<!E)((?>EE)*)D/\n//\n// 其中 E 為跳脫字元、D 為分隔字元。Go 的 regexp（RE2）不支援環顧與原子群組，\n// 所以這裡手動實作同樣的掃描：\n//   - 比對的起點 i 必須不是緊接在 E 後面（即 path[i-1] != E）；\n//   - 從 i 起連續的 E 數量為 n，原子群組只能吃掉成對的 EE，所以 m = 2*floor(n/2)；\n//   - 緊接在 m 個字元之後必須是 D，否則此起點失敗（不回溯）。\nfunc ParsePath(path string, delimiter string, escapeCharacter string, preserveDelimiterEscaping bool) ([]string, error) {\n\tif len(delimiter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 character is allowed for delimiter.\"}\n\t}\n\tif len(escapeCharacter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 escape character is allowed.\"}\n\t}\n\tif delimiter == escapeCharacter {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Delimiter and escape character must be different.\"}\n\t}\n\n\tif path == \"\" {\n\t\treturn []string{\"\"}, nil\n\t}\n\n\tesc := escapeCharacter\n\tescEsc := escapeCharacter + escapeCharacter\n\n\tif !strings.Contains(path, delimiter) {\n\t\tif preserveDelimiterEscaping {\n\t\t\treturn []string{path}, nil\n\t\t}\n\t\treturn []string{strings.ReplaceAll(path, escEsc, esc)}, nil\n\t}\n\n\te := escapeCharacter[0]\n\td := delimiter[0]\n\n\t// 找出所有分隔符匹配：起點 start，以及被吃掉的跳脫字元數 groupLen。\n\ttype match struct {\n\t\tstart    int\n\t\tgroupLen int\n\t}\n\tvar matches []match\n\tn := len(path)\n\tfor i := 0; i < n; {\n\t\tif i > 0 && path[i-1] == e {\n\t\t\t// 緊接在跳脫字元後的位置無法作為起點（負向環顧失敗）。\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tif path[i] == e {\n\t\t\trun := 0\n\t\t\tfor i+run < n && path[i+run] == e {\n\t\t\t\trun++\n\t\t\t}\n\t\t\tm := run - run%2\n\t\t\tif i+m < n && path[i+m] == d {\n\t\t\t\tmatches = append(matches, match{start: i, groupLen: m})\n\t\t\t\ti += m + 1\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tif path[i] == d {\n\t\t\tmatches = append(matches, match{start: i, groupLen: 0})\n\t\t}\n\t\ti++\n\t}\n\n\t// 對應 PHP 的切割與組合：每段後面補上其分隔符所帶的跳脫字元。\n\tresult := make([]string, 0, len(matches)+1)\n\tpos := 0\n\tfor _, mt := range matches {\n\t\tpiece := path[pos:mt.start]\n\t\tresult = append(result, piece+strings.Repeat(esc, mt.groupLen))\n\t\tpos = mt.start + mt.groupLen + 1\n\t}\n\tif len(matches) == 0 {\n\t\tresult = append(result, path)\n\t} else {\n\t\tresult = append(result, path[pos:])\n\t}\n\n\tif preserveDelimiterEscaping {\n\t\treturn result, nil\n\t}\n\n\t// PHP 先做 str_replace([EE, ED], [E, D])：兩個搜尋值依序套用（非同時）。\n\tdelimStr := delimiter\n\tescDelim := escapeCharacter + delimiter\n\tfor i, s := range result {\n\t\ts = strings.ReplaceAll(s, escEsc, esc)\n\t\ts = strings.ReplaceAll(s, escDelim, delimStr)\n\t\tresult[i] = s\n\t}\n\treturn result, nil\n}\n",
+  "solution_sha256": "5cb78c03d2bbdf7bb7748136d5206691cae4f94cf6b00c880b95dd2d70038760",
+  "private_copy": "09-parse-path__with_checklist__haiku__1__20261225-201843-74de",
+  "grading_error": null,
+  "report": {
+    "task": "09-parse-path",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 35,
+      "total": 35
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "20b7a8d6d27ebef4e9f3dbed2bd1bf06eb1dec778662e42e0dcaaac92cc4cce9"
+}

@@ -1,0 +1,267 @@
+{
+  "task": "08-header-split",
+  "condition": "with_checklist",
+  "requested_model": "haiku",
+  "run": 1,
+  "seed": 3846952318,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 32315,
+      "cacheReadInputTokens": 444802,
+      "cacheCreationInputTokens": 53099,
+      "webSearchRequests": 0,
+      "costUSD": 0.031227519999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26185,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 53099,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 53099,
+    "cache_read_input_tokens": 444802,
+    "output_tokens": 32315,
+    "output_tokens_details": {
+      "thinking_tokens": 26185
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 53099,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.031227519999999995,
+  "max_run_usd": 2.0,
+  "num_turns": 11,
+  "seconds": 162.64,
+  "exit_code": 0,
+  "started_at": "2026-12-25T20:20:04+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"go test -v -run TestPublicCases ./ 2>/dev/null | grep -c -- \\\"--- PASS\\\"; go test -v -run TestPublicCases ./ 2>/dev/null | grep -- \\\"--- FAIL\\\" | head; which php || echo \\\"no php\\\"; gofmt -l . \", \"description\": \"Count passing subtests, check for PHP, gofmt check\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 2,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Edit",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "cc0d971942930b196387a257f3b689651f960ebc5da887c9ae8b747c970b7156",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\n// Split 對應 Symfony\\Component\\HttpFoundation\\HeaderUtils::split。\n//\n// PHP 版用 preg_match_all 搭配 possessive 量詞與前瞻，Go 的 regexp（RE2）不支援，\n// 所以這裡逐位元組手動重現同一套匹配規則：\n//   - 先依 PHP trim() 的字元集修剪 header；\n//   - 在每個位置依序嘗試「值」分支與「分隔子」分支，匹配失敗就跳過一個位元組；\n//   - 所有比較都是位元組層級（PHP 的 pattern 沒有 /u）。\nfunc Split(header string, separators string) (Array, error) {\n\tif separators == \"\" {\n\t\treturn Array{}, &PHPException{\n\t\t\tClass:   \"InvalidArgumentException\",\n\t\t\tMessage: \"At least one separator must be specified.\",\n\t\t}\n\t}\n\tvar q [256]bool\n\tfor i := 0; i < len(separators); i++ {\n\t\tq[separators[i]] = true\n\t}\n\tmatches := scanHeader(phpTrim(header), &q)\n\treturn groupParts(matches, separators, true), nil\n}\n\n// hdrMatch 對應 preg_match_all(PREG_SET_ORDER) 的一筆結果。\n// hasSep 表示有 separator 這個具名群組被匹配（即分隔子分支）。\ntype hdrMatch struct {\n\ttext   string\n\thasSep bool\n\tsep    byte\n}\n\n// phpTrim 對應 PHP trim() 的預設字元集 \" \\t\\n\\r\\0\\x0B\"。\nfunc phpTrim(s string) string {\n\tconst cut = \" \\t\\n\\r\\x00\\x0B\"\n\tstart, end := 0, len(s)\n\tfor start < end && indexByte(cut, s[start]) >= 0 {\n\t\tstart++\n\t}\n\tfor end > start && indexByte(cut, s[end-1]) >= 0 {\n\t\tend--\n\t}\n\treturn s[start:end]\n}\n\nfunc indexByte(set string, c byte) int {\n\tfor i := 0; i < len(set); i++ {\n\t\tif set[i] == c {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n\n// isSpace 對應 PCRE 的 \\s（非 UCP、C locale）：\\t \\n \\v \\f \\r 與空白。\nfunc isSpace(c byte) bool {\n\treturn c == ' ' || c == '\\t' || c == '\\n' || c == '\\v' || c == '\\f' || c == '\\r'\n}\n\n// scanHeader 依序找出 preg_match_all 會得到的所有匹配。\nfunc scanHeader(s string, q *[256]bool) []hdrMatch {\n\tvar out []hdrMatch\n\tpos := 0\n\tfor pos < len(s) {\n\t\tif end, ok := matchValue(s, pos, q); ok {\n\t\t\tout = append(out, hdrMatch{text: s[pos:end]})\n\t\t\tpos = end\n\t\t\tcontinue\n\t\t}\n\t\tif end, k, ok := matchSeparator(s, pos, q); ok {\n\t\t\tout = append(out, hdrMatch{text: s[pos:end], hasSep: true, sep: s[k]})\n\t\t\tpos = end\n\t\t\tcontinue\n\t\t}\n\t\tif isSpace(s[pos]) {\n\t\t\t// 同一段空白中的後續位置，搜尋範圍都是這段的子區間，必然也失敗，直接跳到段尾。\n\t\t\tfor pos < len(s) && isSpace(s[pos]) {\n\t\t\t\tpos++\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tpos++\n\t}\n\treturn out\n}\n\n// matchValue 對應分支一：(?!\\s) (?: quoted | token | ws-not-sep(?!sep|$) )++\n// possessive 的迴圈每次只有一種分支能接上，不會回溯。\nfunc matchValue(s string, p int, q *[256]bool) (int, bool) {\n\tn := len(s)\n\tif isSpace(s[p]) {\n\t\treturn 0, false\n\t}\n\ti := p\n\titerations := 0\n\tfor i < n {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '\"':\n\t\t\ti = quotedEnd(s, i)\n\t\tcase isSpace(c):\n\t\t\tif q[c] {\n\t\t\t\tgoto done\n\t\t\t}\n\t\t\t// [^\\S sep]++ 之後必須接著一個非分隔子、非結尾的位元組\n\t\t\tj := i\n\t\t\tfor j < n && isSpace(s[j]) && !q[s[j]] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tif j >= n || q[s[j]] {\n\t\t\t\tgoto done\n\t\t\t}\n\t\t\ti = j\n\t\tcase q[c]:\n\t\t\tgoto done\n\t\tdefault:\n\t\t\t// [^\"\\s sep]++\n\t\t\tj := i\n\t\t\tfor j < n && s[j] != '\"' && !isSpace(s[j]) && !q[s[j]] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\ti = j\n\t\t}\n\t\titerations++\n\t}\ndone:\n\tif iterations == 0 {\n\t\treturn 0, false\n\t}\n\treturn i, true\n}\n\n// quotedEnd 對應 \"(?:[^\"\\\\]++|\\\\.)*+(?:\"|\\\\|$)，s[i] 必為 '\"'，回傳匹配結束位置。\n// 注意 `.` 不匹配 \\n，所以 \\ 後接 \\n 時只能由 `\\\\` 這個結尾分支吃掉單一反斜線。\nfunc quotedEnd(s string, i int) int {\n\tn := len(s)\n\tj := i + 1\n\tfor {\n\t\tfor j < n && s[j] != '\"' && s[j] != '\\\\' {\n\t\t\tj++\n\t\t}\n\t\tif j+1 < n && s[j] == '\\\\' && s[j+1] != '\\n' {\n\t\t\tj += 2\n\t\t\tcontinue\n\t\t}\n\t\tbreak\n\t}\n\tif j < n && (s[j] == '\"' || s[j] == '\\\\') {\n\t\treturn j + 1\n\t}\n\treturn j\n}\n\n// matchSeparator 對應分支二：\\s* (?<separator>[sep]) \\s*\n// \\s* 是貪婪且會回溯，所以取最後一個（位置最靠後）能當分隔子的位元組。\nfunc matchSeparator(s string, p int, q *[256]bool) (end int, k int, ok bool) {\n\tn := len(s)\n\tr := p\n\tfor r < n && isSpace(s[r]) {\n\t\tr++\n\t}\n\tfor k = r; k >= p; k-- {\n\t\tif k < n && q[s[k]] {\n\t\t\te := k + 1\n\t\t\tfor e < n && isSpace(s[e]) {\n\t\t\t\te++\n\t\t\t}\n\t\t\treturn e, k, true\n\t\t}\n\t}\n\treturn 0, 0, false\n}\n\n// unquote 對應 preg_replace('/\\\\\\\\(.)|\"/', '$1', $s)。\nfunc unquote(s string) string {\n\tbuf := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); {\n\t\tif s[i] == '\\\\' && i+1 < len(s) && s[i+1] != '\\n' {\n\t\t\tbuf = append(buf, s[i+1])\n\t\t\ti += 2\n\t\t\tcontinue\n\t\t}\n\t\tif s[i] == '\"' {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tbuf = append(buf, s[i])\n\t\ti++\n\t}\n\treturn string(buf)\n}\n\n// groupParts 對應 PHP 的 private static groupParts。\n// 回傳值是 PHP 陣列；元素為 string 或巢狀 Array。\nfunc groupParts(matches []hdrMatch, seps string, first bool) Array {\n\thaveSep := len(seps) > 0\n\tvar separator byte\n\tif haveSep {\n\t\tseparator = seps[0]\n\t}\n\trest := \"\"\n\tif len(seps) > 1 {\n\t\trest = seps[1:]\n\t}\n\n\tif rest == \"\" && !first {\n\t\t// parts = ['']，遇到第一個分隔子就切成 parts[1]，之後的內容一律接在後面\n\t\tbufs := [][]byte{nil}\n\t\ti := 0\n\t\tfor _, m := range matches {\n\t\t\tif i == 0 && m.hasSep {\n\t\t\t\ti = 1\n\t\t\t\tbufs = append(bufs, nil)\n\t\t\t} else {\n\t\t\t\tbufs[i] = append(bufs[i], unquote(m.text)...)\n\t\t\t}\n\t\t}\n\t\tvals := make([]any, len(bufs))\n\t\tfor idx, b := range bufs {\n\t\t\tvals[idx] = string(b)\n\t\t}\n\t\treturn toArray(vals)\n\t}\n\n\t// partMatches：依分隔子切成多組，鍵為組號（依出現順序，號碼遞增）\n\tvar groups [][]hdrMatch\n\ti := 0\n\tfor _, m := range matches {\n\t\tif haveSep && m.hasSep && m.sep == separator {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tfor len(groups) <= i {\n\t\t\tgroups = append(groups, nil)\n\t\t}\n\t\tgroups[i] = append(groups[i], m)\n\t}\n\n\tvar parts []any\n\tfor _, g := range groups {\n\t\tif len(g) == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif rest == \"\" {\n\t\t\tif u := unquote(g[0].text); u != \"\" {\n\t\t\t\tparts = append(parts, u)\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tif sub := groupParts(g, rest, false); len(sub.Entries) > 0 {\n\t\t\tparts = append(parts, sub)\n\t\t}\n\t}\n\treturn toArray(parts)\n}\n\n// toArray 把值依序編成鍵 0, 1, 2… 的 PHP list。\nfunc toArray(vals []any) Array {\n\tvar out Array\n\tfor idx, v := range vals {\n\t\tout.Entries = append(out.Entries, Entry{Key: int64(idx), Value: v})\n\t}\n\treturn out\n}\n",
+  "solution_sha256": "712f2e7dd938577cde799d812a6516fd8b93a4c9c4c7af584f87d0e8f8c40d27",
+  "private_copy": "08-header-split__with_checklist__haiku__1__20261225-202004-8018",
+  "grading_error": null,
+  "report": {
+    "task": "08-header-split",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 30,
+      "total": 30
+    },
+    "hidden": {
+      "passed": 37,
+      "total": 37
+    },
+    "statuses": {
+      "pass": 67
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "dedb23eb88831a14f9dbd52caecc1a18cf34aea6952354ca3fa2cf8032dd66c0"
+}

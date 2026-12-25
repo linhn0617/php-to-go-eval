@@ -1,0 +1,266 @@
+{
+  "task": "03-size-to-bytes",
+  "condition": "baseline",
+  "requested_model": "haiku",
+  "run": 1,
+  "seed": 3846952318,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 24612,
+      "cacheReadInputTokens": 212539,
+      "cacheCreationInputTokens": 40930,
+      "webSearchRequests": 0,
+      "costUSD": 0.022618990000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19741,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 40930,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 40930,
+    "cache_read_input_tokens": 212539,
+    "output_tokens": 24612,
+    "output_tokens_details": {
+      "thinking_tokens": 19741
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40930,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.022618990000000002,
+  "max_run_usd": 2.0,
+  "num_turns": 8,
+  "seconds": 110.55,
+  "exit_code": 0,
+  "started_at": "2026-12-25T20:27:21+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"which php go; go version; php -v 2>/dev/null | head -1; ls /usr/local/bin | grep -i php; cd <root>/work && cat internal/harness/codec.go | head -80\", \"description\": \"Check for php and go toolchain, view codec\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 2,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "ba2e4995b317c510d91eda0667dc2d5c8de23c4fa8585502041f043c6b7ef398",
+    "checklist_sha256": null,
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"math/big\"\n\t\"strconv\"\n)\n\n// ConvertHumanReadableSizeToBytes 對應 Yiisoft\\Strings\\NumericHelper::convertHumanReadableSizeToBytes。\nfunc ConvertHumanReadableSizeToBytes(str string) (int64, error) {\n\tif isNumericString(str) {\n\t\treturn numericStringToInt(str), nil\n\t}\n\n\tfor _, table := range filesystemSizePostfixes {\n\t\tpostfix := substrTail(str, table.length)\n\t\tif postfix == \"\" || hasASCIIDigit(postfix) {\n\t\t\tcontinue\n\t\t}\n\n\t\tnumericPart := substrHead(str, table.length)\n\t\tif !isNumericString(numericPart) {\n\t\t\treturn 0, incorrectInputError(str)\n\t\t}\n\n\t\tmultiplier, ok := table.multipliers[postfix]\n\t\tif !ok {\n\t\t\treturn 0, &PHPException{\n\t\t\t\tClass:   \"InvalidArgumentException\",\n\t\t\t\tMessage: \"Not supported postfix '\" + postfix + \"' in input string: \" + str,\n\t\t\t}\n\t\t}\n\n\t\treturn floatToIntWrap(numericStringToFloat(numericPart) * float64(multiplier)), nil\n\t}\n\n\treturn 0, incorrectInputError(str)\n}\n\n// filesystemSizePostfixes 對應 FILESYSTEM_SIZE_POSTFIXES，順序與 PHP 陣列相同（3、2、1）。\nvar filesystemSizePostfixes = []struct {\n\tlength      int\n\tmultipliers map[string]int64\n}{\n\t{3, map[string]int64{\n\t\t\"KiB\": 1024,\n\t\t\"MiB\": 1048576,\n\t\t\"GiB\": 1073741824,\n\t\t\"TiB\": 1099511627776,\n\t\t\"PiB\": 1125899906842624,\n\t}},\n\t{2, map[string]int64{\n\t\t\"kB\": 1000,\n\t\t\"MB\": 1000000,\n\t\t\"GB\": 1000000000,\n\t\t\"TB\": 1000000000000,\n\t\t\"PB\": 1000000000000000,\n\t}},\n\t{1, map[string]int64{\n\t\t\"k\": 1024,\n\t\t\"K\": 1024,\n\t\t\"m\": 1048576,\n\t\t\"M\": 1048576,\n\t\t\"g\": 1073741824,\n\t\t\"G\": 1073741824,\n\t\t\"t\": 1099511627776,\n\t\t\"T\": 1099511627776,\n\t\t\"p\": 1125899906842624,\n\t\t\"P\": 1125899906842624,\n\t}},\n}\n\nfunc incorrectInputError(str string) error {\n\treturn &PHPException{\n\t\tClass:   \"InvalidArgumentException\",\n\t\tMessage: \"Incorrect input string: \" + str,\n\t}\n}\n\n// substrTail 等同 PHP substr($s, -n)：長度不足 n 時回傳整個字串。\nfunc substrTail(s string, n int) string {\n\tif len(s) <= n {\n\t\treturn s\n\t}\n\treturn s[len(s)-n:]\n}\n\n// substrHead 等同 PHP substr($s, 0, -n)：長度不超過 n 時回傳空字串（PHP 8 行為）。\nfunc substrHead(s string, n int) string {\n\tif len(s) <= n {\n\t\treturn \"\"\n\t}\n\treturn s[:len(s)-n]\n}\n\n// hasASCIIDigit 等同 preg_match('/\\d/', $s) === 1（無 u 修飾詞，只認 ASCII 數字）。\nfunc hasASCIIDigit(s string) bool {\n\tfor i := 0; i < len(s); i++ {\n\t\tif isDigit(s[i]) {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\nfunc isDigit(c byte) bool { return c >= '0' && c <= '9' }\n\n// isWhitespace 是 PHP 數字字串允許的空白字元。\nfunc isWhitespace(c byte) bool {\n\treturn c == ' ' || c == '\\t' || c == '\\n' || c == '\\r' || c == '\\v' || c == '\\f'\n}\n\n// splitNumeric 依 PHP 8 的數字字串規則解析 s。\n// 允許前後空白、正負號、小數點（\"1.\"、\".5\"）與指數部分。\n// 回傳去除空白後的核心字串、是否為整數格式（沒有小數點與指數），以及整串是否為數字字串。\nfunc splitNumeric(s string) (core string, isInt bool, ok bool) {\n\ti, j := 0, len(s)\n\tfor i < j && isWhitespace(s[i]) {\n\t\ti++\n\t}\n\tfor j > i && isWhitespace(s[j-1]) {\n\t\tj--\n\t}\n\tcore = s[i:j]\n\n\tp := 0\n\tif p < len(core) && (core[p] == '+' || core[p] == '-') {\n\t\tp++\n\t}\n\tdigits := 0\n\tfor p < len(core) && isDigit(core[p]) {\n\t\tp++\n\t\tdigits++\n\t}\n\tisInt = true\n\tif p < len(core) && core[p] == '.' {\n\t\tisInt = false\n\t\tp++\n\t\tfor p < len(core) && isDigit(core[p]) {\n\t\t\tp++\n\t\t\tdigits++\n\t\t}\n\t}\n\tif digits == 0 {\n\t\treturn \"\", false, false\n\t}\n\tif p < len(core) && (core[p] == 'e' || core[p] == 'E') {\n\t\tq := p + 1\n\t\tif q < len(core) && (core[q] == '+' || core[q] == '-') {\n\t\t\tq++\n\t\t}\n\t\tif q < len(core) && isDigit(core[q]) {\n\t\t\tfor q < len(core) && isDigit(core[q]) {\n\t\t\t\tq++\n\t\t\t}\n\t\t\tp = q\n\t\t\tisInt = false\n\t\t}\n\t}\n\tif p != len(core) {\n\t\treturn \"\", false, false\n\t}\n\treturn core, isInt, true\n}\n\nfunc isNumericString(s string) bool {\n\t_, _, ok := splitNumeric(s)\n\treturn ok\n}\n\n// numericStringToInt 等同 PHP (int)$s，前提是 $s 為數字字串。\n// 整數格式溢位時會變成浮點數，再飽和到 int64 範圍。\nfunc numericStringToInt(s string) int64 {\n\tcore, isInt, _ := splitNumeric(s)\n\tif isInt {\n\t\tif v, err := strconv.ParseInt(core, 10, 64); err == nil {\n\t\t\treturn v\n\t\t}\n\t}\n\treturn doubleToIntCap(numericStringToFloat(core))\n}\n\n// numericStringToFloat 等同 PHP (float)$s（zend_strtod），前提是 $s 為數字字串。\n// 溢位時回傳 ±Inf，與 zend_strtod 相同。\nfunc numericStringToFloat(s string) float64 {\n\tcore, _, _ := splitNumeric(s)\n\tf, _ := strconv.ParseFloat(core, 64) // 數值超出範圍時 err 為 ErrRange，f 已是 ±Inf 或 0\n\treturn f\n}\n\n// doubleToIntCap 等同 zend_dval_to_lval_cap：NaN/Inf 為 0，超出範圍飽和。\nfunc doubleToIntCap(d float64) int64 {\n\tif math.IsNaN(d) || math.IsInf(d, 0) {\n\t\treturn 0\n\t}\n\tif d >= 9223372036854775808.0 {\n\t\treturn math.MaxInt64\n\t}\n\tif d < -9223372036854775808.0 {\n\t\treturn math.MinInt64\n\t}\n\treturn int64(d)\n}\n\n// floatToIntWrap 等同 PHP (int)$float（zend_dval_to_lval）：NaN/Inf 為 0，超出範圍則取模 2^64。\nfunc floatToIntWrap(d float64) int64 {\n\tif math.IsNaN(d) || math.IsInf(d, 0) {\n\t\treturn 0\n\t}\n\tif d >= -9223372036854775808.0 && d < 9223372036854775808.0 {\n\t\treturn int64(d)\n\t}\n\tbi, _ := new(big.Float).SetFloat64(d).Int(nil)\n\ttwo64 := new(big.Int).Lsh(big.NewInt(1), 64)\n\tbi.Mod(bi, two64)\n\treturn int64(bi.Uint64())\n}\n",
+  "solution_sha256": "c7925c58fea24d9358c9b4b78fa3caa883eeec219bf93cbcd76449a41aae569a",
+  "private_copy": "03-size-to-bytes__baseline__haiku__1__20261225-202721-c06d",
+  "grading_error": null,
+  "report": {
+    "task": "03-size-to-bytes",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 54,
+      "total": 54
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 94
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "9a7936468d725fef6d3b75b9d88bd491d44dd6b663668f70ddf6fc8dd8dbc284"
+}
