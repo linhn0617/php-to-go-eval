@@ -1,0 +1,265 @@
+{
+  "task": "05-query-parse",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 1,
+  "seed": 1316919717,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 3854,
+      "cacheReadInputTokens": 57725,
+      "cacheCreationInputTokens": 17435,
+      "webSearchRequests": 0,
+      "costUSD": 0.1140685,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17435,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17435,
+    "cache_read_input_tokens": 57725,
+    "output_tokens": 3854,
+    "output_tokens_details": {
+      "thinking_tokens": 1134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17435,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.1140685,
+  "max_run_usd": 2.0,
+  "num_turns": 4,
+  "seconds": 36.04,
+  "exit_code": 0,
+  "started_at": "2026-12-25T16:04:09+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat original.php solution.go types.go public_test.go public_cases.json public_expected.json; ls -R internal; which php go\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 2,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "c8dae4dea2da09b29f476888f184b9873e0940b7913c8a08e1584d5976472859",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\n// PHP 內建常數的值。\nconst (\n\tPHPQueryRFC1738 int64 = 1 // PHP_QUERY_RFC1738\n\tPHPQueryRFC3986 int64 = 2 // PHP_QUERY_RFC3986\n)\n\n// Parse 對應 GuzzleHttp\\Psr7\\Query::parse。\n// urlEncoding 只會是 bool 或 int64。\nfunc Parse(str string, urlEncoding any) (Array, error) {\n\tvar result Array\n\tif str == \"\" {\n\t\treturn result, nil\n\t}\n\n\t// true 與 RFC1738 都是「+ 轉空白後解百分號」；RFC3986 只解百分號；\n\t// 其餘（false、其他整數）原樣保留。\n\tdecode, plus := false, false\n\tswitch v := urlEncoding.(type) {\n\tcase bool:\n\t\tdecode, plus = v, v\n\tcase int64:\n\t\tdecode = v == PHPQueryRFC1738 || v == PHPQueryRFC3986\n\t\tplus = v == PHPQueryRFC1738\n\t}\n\tdecoder := func(s string) string {\n\t\tif !decode {\n\t\t\treturn s\n\t\t}\n\t\treturn urlDecode(s, plus)\n\t}\n\n\tindex := make(map[any]int) // 鍵 -> 在 result.Entries 的位置\n\tfor more := true; more; {\n\t\tvar kvp string\n\t\tkvp, str, more = strings.Cut(str, \"&\")\n\t\trawKey, rawValue, hasValue := strings.Cut(kvp, \"=\")\n\t\tkey := arrayKey(decoder(rawKey))\n\t\tvar value any\n\t\tif hasValue {\n\t\t\tvalue = decoder(rawValue)\n\t\t}\n\n\t\ti, exists := index[key]\n\t\tif !exists {\n\t\t\tindex[key] = len(result.Entries)\n\t\t\tresult.Entries = append(result.Entries, Entry{Key: key, Value: value})\n\t\t\tcontinue\n\t\t}\n\t\tlist, isArray := result.Entries[i].Value.(*Array)\n\t\tif !isArray {\n\t\t\tlist = &Array{Entries: []Entry{{Key: int64(0), Value: result.Entries[i].Value}}}\n\t\t\tresult.Entries[i].Value = list\n\t\t}\n\t\tlist.Entries = append(list.Entries, Entry{Key: int64(len(list.Entries)), Value: value})\n\t}\n\n\t// 累積時用指標避免每次重新裝箱，回傳前換回 Array。\n\tfor i := range result.Entries {\n\t\tif list, ok := result.Entries[i].Value.(*Array); ok {\n\t\t\tresult.Entries[i].Value = *list\n\t\t}\n\t}\n\treturn result, nil\n}\n\n// arrayKey 模擬 PHP 陣列鍵的轉換：標準十進位的 int64 字串會變成 int 鍵。\nfunc arrayKey(s string) any {\n\tif s == \"\" || len(s) > 20 || (s[0] != '-' && (s[0] < '0' || s[0] > '9')) {\n\t\treturn s\n\t}\n\tn, err := strconv.ParseInt(s, 10, 64)\n\tif err != nil || strconv.FormatInt(n, 10) != s {\n\t\treturn s\n\t}\n\treturn n\n}\n\n// urlDecode 對應 rawurldecode；plus 為 true 時對應 urldecode。\n// 不完整或無效的 %xx 原樣保留。\nfunc urlDecode(s string, plus bool) string {\n\tif strings.IndexByte(s, '%') < 0 && (!plus || strings.IndexByte(s, '+') < 0) {\n\t\treturn s\n\t}\n\tout := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c == '+' && plus {\n\t\t\tc = ' '\n\t\t} else if c == '%' && i+2 < len(s) {\n\t\t\thi, ok1 := unhex(s[i+1])\n\t\t\tlo, ok2 := unhex(s[i+2])\n\t\t\tif ok1 && ok2 {\n\t\t\t\tc = hi<<4 | lo\n\t\t\t\ti += 2\n\t\t\t}\n\t\t}\n\t\tout = append(out, c)\n\t}\n\treturn string(out)\n}\n\nfunc unhex(c byte) (byte, bool) {\n\tswitch {\n\tcase c >= '0' && c <= '9':\n\t\treturn c - '0', true\n\tcase c >= 'a' && c <= 'f':\n\t\treturn c - 'a' + 10, true\n\tcase c >= 'A' && c <= 'F':\n\t\treturn c - 'A' + 10, true\n\t}\n\treturn 0, false\n}\n",
+  "solution_sha256": "d62b9c4b22c37416a2e5fac807be6c24796923b257549f2367d435ba761b6dad",
+  "private_copy": "05-query-parse__baseline__sonnet__1__20261225-160409-1129",
+  "grading_error": null,
+  "report": {
+    "task": "05-query-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 21,
+      "total": 21
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 59
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "2013e270bc4db9aef245d676a22c8ae20c0225274309b48883116f4ea95eaf3b"
+}
