@@ -368,6 +368,52 @@ class Invalid(Case):
         self.assertIsNone(run.copied_code([edit, read], sources, starter))
         self.assertIsNotNone(run.copied_code([read, edit], sources, starter))
 
+    EDITED = "\n".join(f"\tuncommonName{n} := anotherName{n} + {n}" for n in range(5))
+
+    def edited(self, *calls, cwd="/private/tmp/wk-a/work"):
+        """依序執行 calls 之後讀到 EDITED，算不算照抄。"""
+        read = ("Read", {"file_path": "solution.go"}, False, self.EDITED)
+        return run.copied_code([*calls, read], {"x": run.trace_lines(self.EDITED)}, "", cwd=cwd) is not None
+
+    @staticmethod
+    def rename(path):
+        return ("Edit", {"file_path": path, "old_string": "OLD", "new_string": "anotherName", "replace_all": True},
+                False, "ok")
+
+    def test_a_failed_write_does_not_change_the_file(self):
+        draft, path = self.EDITED.replace("anotherName", "OLD"), "/private/tmp/wk-a/work/solution.go"
+        good = ("Write", {"file_path": path, "content": draft}, False, "ok")
+        bad = ("Write", {"file_path": path, "content": "package other"}, True, "File has not been read yet")
+        self.assertFalse(self.edited(good, bad, self.rename(path)))
+        # 沒寫成功的草稿不在檔案裡，之後的 Edit 改不到它
+        self.assertTrue(self.edited(("Write", {"file_path": path, "content": draft}, True, "failed"), self.rename(path)))
+        # 但寫過的文字仍算自己寫的
+        self.assertFalse(self.edited(("Write", {"file_path": path, "content": self.EDITED}, True, "failed")))
+
+    def test_one_file_under_several_spellings(self):
+        draft, real = self.EDITED.replace("anotherName", "OLD"), "/private/tmp/wk-a/work/draft.go"
+        spellings = (real, "/tmp/wk-a/work/draft.go", "draft.go", "./draft.go", "/tmp/wk-a/work/../work//draft.go")
+        for first in spellings:
+            for second in spellings:
+                with self.subTest(first, second=second):
+                    write = ("Write", {"file_path": first, "content": draft}, False, "ok")
+                    self.assertFalse(self.edited(write, self.rename(second)))
+        write = ("Write", {"file_path": real, "content": draft}, False, "ok")
+        self.assertTrue(self.edited(write, self.rename("/tmp/wk-a/work/internal/draft.go")))
+        self.assertEqual(run.file_key("/var/folders/x", "/"), run.file_key("/private/var/folders/x", "/"))
+        self.assertNotEqual(run.file_key("/private/other", "/"), run.file_key("/other", "/"))
+
+    def test_judge_knows_the_working_directory(self):
+        """相對路徑要靠啟動時回報的工作目錄才認得出來。"""
+        text = reference(TASK, "correct")
+        self.scenario(solution=text, tool_calls=[
+            ["Write", {"file_path": "draft.go", "content": text.replace(":=", "WALRUS")}, False, "ok"],
+            ["Edit", {"file_path": "$CWD/draft.go", "old_string": "WALRUS", "new_string": ":=", "replace_all": True},
+             False, "ok"],
+            ["Bash", {"command": "cat draft.go"}, False, text]])
+        with mock.patch.object(run, "grading", return_value=Batch.graded()):
+            self.assertEqual(self.execute(), 0, self.output)
+
     def test_resembling_an_earlier_attempt_is_only_flagged(self):
         """用 Edit 或 heredoc 寫出初稿，再改半行或整批改名，結尾和前一次相同：仍然有效，只加標記。"""
         final = "package phpport\n" + "\n".join(f"\tuncommonName{n} := anotherName{n} + {n}" for n in range(5))
@@ -564,6 +610,26 @@ class Batch(Case):
                 self.assertIn("不能合併", self.output)
                 self.assertEqual(len(self.calls()), launched)
 
+    def test_a_changed_task_is_never_regraded(self):
+        """那份答案回答的是舊題目：不補評、不覆寫舊成績，走過期的流程。"""
+        files = run.task_files
+        for first in (self.graded("ungraded"), self.graded(grader="old")):
+            with self.subTest(first["status"]):
+                shutil.rmtree(self.runs, ignore_errors=True)
+                with mock.patch.object(run, "grading", return_value=first):
+                    self.execute()
+                old, launched = self.record(), len(self.calls())
+                with mock.patch.object(run, "task_files", side_effect=lambda *a: {**files(*a), "task.md": b"changed"}):
+                    with mock.patch.object(run, "grading", side_effect=AssertionError("不可重評")):
+                        self.assertEqual(self.execute(), 1)
+                    self.assertIn("不能合併", self.output)
+                    self.assertEqual((self.record(), len(self.calls())), (old, launched))
+                    with mock.patch.object(run, "grading", return_value=self.graded()) as graded:
+                        self.assertEqual(self.execute("--rerun-stale"), 0, self.output)
+                graded.assert_called_once()  # 只評新的那次
+                [stale] = (self.runs / "stale").glob("*.json")
+                self.assertEqual(json.loads(stale.read_text()), old)
+
     def test_old_records_stay_until_the_launch(self):
         """總上限不夠、或啟動前就失敗時，舊紀錄要留在原位。"""
         self.scenario(crash="x")
@@ -709,7 +775,7 @@ class Handout(Case):
                 self.assertIn(place, box["denyRead"])
         for name in (".credentials.json", "projects", "history.jsonl", "file-history", "paste-cache", "shell-snapshots",
                      "session-env", "skills", "plugins", "commands", "agents", "rules", "CLAUDE.md", "settings.json",
-                     "plans", "sessions", "backups", "*", "*/*"):
+                     "plans", "sessions", "backups", "*", "*/*", "*/*/*"):
             with self.subTest(name):
                 self.assertIn(str(run.CONFIG_DIR / name), box["denyRead"])
         self.assertIn(str(run.CONFIG_DIR), box["denyRead"])

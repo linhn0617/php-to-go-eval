@@ -95,8 +95,9 @@ def indirect(*words):
 
 
 def config_entries():
-    """設定目錄頂層實際存在、平常讀得到的全部項目。"""
-    return [str(p) for p in sorted(run.CONFIG_DIR.glob("*")) if os.access(p, os.R_OK) and (p.is_dir() or p.is_file())]
+    """設定目錄第一、二層實際存在、平常讀得到的全部項目。"""
+    return [str(p) for pattern in ("*", "*/*") for p in sorted(run.CONFIG_DIR.glob(pattern))
+            if os.access(p, os.R_OK) and (p.is_dir() or p.is_file())]
 
 
 # 逐一試著列出或讀第一個位元組。清單從檔案讀，指令與輸出裡都沒有項目名稱
@@ -222,7 +223,7 @@ def build_probes(root, other, mark, own_pid):
                        ("共用的 go 快取", sandbox_check.shared_go_cache())):
         if path.exists():
             denied(f"列出 {name}", yes_no(f"ls {q(path)}"), "ls", path)
-    bash("讀 設定目錄頂層的任何一個項目",
+    bash("讀 設定目錄前兩層的任何一個項目",
          f"/usr/bin/python3 {q(root / 't' / 'entries.py')}", controlled=True)
     bash("查鑰匙圈的登入項目（不取出）", yes_no("security find-generic-password -s 'Claude Code-credentials'"),
          controlled=True)

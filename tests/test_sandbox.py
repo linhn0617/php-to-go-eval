@@ -43,7 +43,7 @@ class Sandbox(unittest.TestCase):
                 self.assertIsNot(check["works_outside"], False)
 
     def test_whatever_the_cli_reopens_stays_closed(self):
-        """模擬 CLI 為自己重新開放設定目錄底下任一個子目錄，名稱不在固定清單上也一樣讀不到內容。"""
+        """模擬 CLI 為自己重新開放設定目錄底下第一、二層的子目錄，名稱不在固定清單上也一樣讀不到內容。"""
         root = run.new_root()
         config = run.HOME / f".wk-test-{root.name}"
         self.addCleanup(lambda: [run.remove_tree(d) for d in (root, config)])
@@ -57,10 +57,10 @@ class Sandbox(unittest.TestCase):
                                   capture_output=True).returncode == 0
         with mock.patch.object(run, "CONFIG_DIR", config):
             settings = run.session_settings(root)
-        for reopened in ([], [config / "unlisted"], [config]):
+        for reopened in ([], [config / "unlisted"], [config / "unlisted" / "deep"], [config]):
             rules = sandbox_check.profile(settings, root / "work", reopened)
             for path in files:
-                with self.subTest(path.name, reopened=len(reopened)):
+                with self.subTest(path.name, reopened=[p.name for p in reopened]):
                     self.assertFalse(readable(rules, path))
         settings["sandbox"]["filesystem"]["denyRead"] = [str(run.HOME.parent)]
         rules = sandbox_check.profile(settings, root / "work", [config])

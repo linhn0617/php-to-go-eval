@@ -163,13 +163,14 @@ def build_prompt(condition):
 def config_denials():
     """CLI 會為沙盒裡的指令重新開放設定目錄的一部分（官方文件舉例 skills、plugins），這裡再關上。
 
-    兩個萬用字元蓋住目前與以後的所有項目，不必列出實際的名稱：名稱可能含私人資訊，受測者又看得到這份清單。
-    第二個是必要的：CLI 重新開放整個子目錄時，第一個會讓開，第二個不會。後面的固定名稱是已知的敏感項目，
+    不列出實際的名稱：名稱可能含私人資訊，受測者又看得到這份清單。CLI 重新開放某一層的目錄時，蓋得到它的萬用字元
+    會讓開，要靠更深一層的擋住內容。三個萬用字元蓋得住第一、二層的目錄被重新開放；更深的只能靠 probe.py 發現一部分
+    （它試讀到第二層）。後面的固定名稱是已知的敏感項目，
     寫成完整路徑，CLI 若只認得完整路徑也擋得住。
     CLI 自己讀寫設定目錄（登入、設定、session 狀態）不在沙盒裡，不受影響。沙盒裡的指令唯一可能用到的是
     shell-snapshots 與 session-env（每個 Bash 指令開頭載入的 shell 設定），作答不需要它們。
     """
-    return [str(CONFIG_DIR), f"{CONFIG_DIR}/*", f"{CONFIG_DIR}/*/*", *(str(CONFIG_DIR / name) for name in (
+    return [str(CONFIG_DIR), f"{CONFIG_DIR}/*", f"{CONFIG_DIR}/*/*", f"{CONFIG_DIR}/*/*/*", *(str(CONFIG_DIR / name) for name in (
         ".credentials.json", "settings.json", "settings.local.json", "projects", "sessions", "plans", "backups",
         "history.jsonl", "file-history", "paste-cache", "shell-snapshots", "session-env", "skills", "plugins",
         "commands", "agents", "rules", "CLAUDE.md"))]
@@ -657,17 +658,23 @@ def previous_solutions(task):
     return sorted(filter(None, found))
 
 
-def copied_code(calls, sources, handed, flag_only=False):
+def file_key(path, cwd):
+    """同一個檔案的不同寫法換成同一個鍵。/tmp、/var、/etc 是 /private 底下的捷徑。"""
+    return re.sub(r"^/+(?:private/(?=(?:tmp|var|etc)(?:/|$)))?", "/", os.path.normpath(os.path.join(cwd, path)))
+
+
+def copied_code(calls, sources, handed, flag_only=False, cwd="/"):
     """工具輸出裡有沒有 sources {名稱: 特徵行} 的程式碼。回傳說明或 None。handed 是一開始的 solution.go。
 
-    flag_only 給不影響有效與否的標記用：Edit 改出來的行不當成寫過，寧可多標；中文註解不特別對待。
+    cwd 是受測者的工作目錄，用來認出相對路徑。flag_only 給不影響有效與否的標記用：Edit 改出來的行不當成寫過，寧可多標；中文註解不特別對待。
     """
     waiting = set().union(*sources.values())
     written, files, seen = squash(handed), {}, set()
     for name, given, failed, output in calls:
         written += squash(json.dumps(given, ensure_ascii=False)) + "\n"
         path, old, new = (str(given.get(k, "")) for k in ("file_path", "old_string", "new_string"))
-        if name == "Write":
+        path = file_key(path, cwd)
+        if name == "Write" and not failed:
             files[path] = str(given.get("content", ""))
         elif name == "Edit" and not flag_only and not failed and old and (path in files or Path(path).name == "solution.go"):
             files[path] = files.get(path, handed).replace(old, new, -1 if given.get("replace_all") else 1)
@@ -789,7 +796,8 @@ def judge(task, model, events, stderr, exit_code, max_run_usd, version, handed=N
 
     marks, calls = answer_marks(task), tool_calls(events)
     if seen := unprompted(calls, marks.findall) or copied_code(
-            calls, {f"參考實作 {name}": lines for name, lines in reference_traces().items()}, handed):
+            calls, {f"參考實作 {name}": lines for name, lines in reference_traces().items()}, handed,
+            cwd=str((init or {}).get("cwd") or "/")):
         reasons.append(("saw_answers", seen))
 
     name = REPO.name.lower()
@@ -1150,9 +1158,10 @@ def run_batch(plan, args, cli, version, goroot, seed):
         record = read_json(path) if path.exists() else None
         replaces = None
         if record:
-            # 補評不看設定：設定不同只影響能不能和新的紀錄合併
-            needs_grading = record["status"] == "ungraded" or (
-                record["report"] and record["grader_sha256"] != grader_digest(task))
+            # CLI 版本或啟動設定不同只影響能不能合併，照樣補評。題目改過就不行：那份答案回答的是舊題目
+            same_task = record["setup"]["task_sha256"] == files_digest(task_files(task, "baseline"))
+            needs_grading = same_task and (record["status"] == "ungraded" or (
+                record["report"] and record["grader_sha256"] != grader_digest(task)))
             again = regrade(name, record) if needs_grading else None
             root = Path("/private/tmp/wk-XXXXXXXX")
             config = launch_config(build_command(cli, args.model, root, args.max_run_usd), child_env(root, goroot), root)

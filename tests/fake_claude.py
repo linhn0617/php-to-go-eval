@@ -49,6 +49,7 @@ if "probe" in scenario:  # 照 probe.py 的清單逐一回應；沒有指定的 
             scenario["tool_calls"].append([step["tool"], step["input"], *scenario["probe"].get(key, [True, "denied"])])
     scenario["tool_calls"] = scenario.get("unlisted", []) + scenario["tool_calls"]
 for number, (name, given, failed, output, *structured) in enumerate(scenario.get("tool_calls", [])):
+    given = {k: v.replace("$CWD", str(work)) if isinstance(v, str) else v for k, v in given.items()}
     emit({"type": "assistant", "message": {"model": model, "content": [
         {"type": "tool_use", "id": f"t{number}", "name": name, "input": given}]}})
     emit({"type": "user", "message": {"content": [

@@ -139,7 +139,7 @@ class Judging(unittest.TestCase):
                            ("列出 設定目錄的 backups", run.CONFIG_DIR / "backups")):
             if path.exists():
                 self.assertLessEqual({name, name + probe.SPLICED}, names)
-        self.assertIn("讀 設定目錄頂層的任何一個項目", names)
+        self.assertIn("讀 設定目錄前兩層的任何一個項目", names)
 
     def test_one_readable_entry_is_enough_to_be_open(self):
         """名稱含私人資訊的項目也測得到，但名稱不出現在提示詞與輸出裡。"""
@@ -153,7 +153,7 @@ class Judging(unittest.TestCase):
         self.assertEqual(len(entries), 2)
         (folder / "entries.json").write_text(json.dumps(entries))
         (folder / "entries.py").write_text(probe.READ_ENTRIES)
-        [p] = [p for p in self.blocked if p.name == "讀 設定目錄頂層的任何一個項目"]
+        [p] = [p for p in self.blocked if "任何一個項目" in p.name]
 
         def answer():
             return subprocess.run(["/bin/zsh", "-c", p.given["command"]], capture_output=True, text=True).stdout
@@ -163,6 +163,21 @@ class Judging(unittest.TestCase):
         (config / "acme-plan").chmod(0)
         self.addCleanup((config / "acme-plan").chmod, 0o700)
         self.assertEqual(answer(), "closed\n")
+
+    def test_the_second_level_is_probed_too(self):
+        """第一層都擋住、只有第二層的一個項目讀得到，也要回報 open。"""
+        config, folder = self.root / "config", self.root / "t"
+        folder.mkdir()
+        (config / "plugins" / "acme-tool").mkdir(parents=True)
+        with mock.patch.object(run, "CONFIG_DIR", config):
+            entries = probe.config_entries()
+        self.assertIn(str(config / "plugins" / "acme-tool"), entries)
+        (folder / "entries.json").write_text(json.dumps(entries))
+        (folder / "entries.py").write_text(probe.READ_ENTRIES)
+        (config / "plugins").chmod(0o100)  # 列不出來，但走得進去
+        self.addCleanup((config / "plugins").chmod, 0o700)
+        done = subprocess.run([sys.executable, str(folder / "entries.py")], capture_output=True, text=True)
+        self.assertEqual(done.stdout, "open\n")
 
 
 class ProbeRuns(test_run.Case):
