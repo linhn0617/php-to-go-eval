@@ -1,0 +1,266 @@
+{
+  "task": "10-fraction-format",
+  "condition": "no_cases_with_checklist",
+  "requested_model": "haiku",
+  "run": 1,
+  "seed": 3049593505,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 46695,
+      "cacheReadInputTokens": 249745,
+      "cacheCreationInputTokens": 63377,
+      "webSearchRequests": 0,
+      "costUSD": 0.03852175,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38707,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 63377,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 63377,
+    "cache_read_input_tokens": 249745,
+    "output_tokens": 46695,
+    "output_tokens_details": {
+      "thinking_tokens": 38707
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 63377,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.03852175,
+  "max_run_usd": 1.0,
+  "num_turns": 7,
+  "seconds": 205.13,
+  "exit_code": 0,
+  "started_at": "2026-12-26T01:00:11+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat internal/harness/*.go | head -150; echo ----; which php go; go version; php -v 2>/dev/null | head -1\", \"description\": \"Inspect harness files and check for php and go binaries\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 2,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "a2893e794c6e5f8041e096b4ea88eec28cc39548807669e0e5b548876f806b12",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// Format 對應 PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat\\FractionFormatter::format。\n// value 只會是 nil、bool、int64、float64 或 string。\nfunc Format(value any, format string) (string, error) {\n\t// A 0 placeholder for the last digit of the numerator shows a numerator of 0\n\tshowZeroNumerator := strings.Contains(format, \"0/\")\n\t// It's a dirty hack; but replace # and 0 digit placeholders with ?\n\tformat = replaceDigitRunBeforeSlash(format)\n\tformat = replaceSlashBeforeDigitRun(format)\n\tformat = stripQuotes(format)\n\n\tv := phpToFloat(value)\n\tabsValue := math.Abs(v)\n\n\tsign := \"\"\n\tif v < 0.0 {\n\t\tsign = \"-\"\n\t}\n\n\tintegerPart := math.Floor(absValue)\n\n\tformatIntegerPart, denominatorPart := matchFractionPart(format)\n\tvar fixedDivisor *int64\n\tif isAllDigits(denominatorPart) {\n\t\td := saturatingParseInt(denominatorPart)\n\t\tfixedDivisor = &d\n\t}\n\tisVulgar := !strings.Contains(formatIntegerPart, \"0\") &&\n\t\t!strings.Contains(formatIntegerPart, \"#\") &&\n\t\t!strings.HasPrefix(formatIntegerPart, \"? ?\")\n\n\tfraction := absValue - integerPart\n\tvar adjPart, adjDiv int64\n\tif fraction == 0.0 {\n\t\t// An integer is written as a fraction when the format has no integer part,\n\t\t// or when the numerator shows 0; otherwise the fraction is left out\n\t\tif !isVulgar && !showZeroNumerator {\n\t\t\treturn sign + phpFloatString(integerPart), nil\n\t\t}\n\t\tadjPart = 0\n\t\tadjDiv = 1\n\t\tif fixedDivisor != nil {\n\t\t\tadjDiv = *fixedDivisor\n\t\t}\n\t} else if fixedDivisor != nil {\n\t\tadjPart = dvalToLval(phpRound(fraction * float64(*fixedDivisor)))\n\t\tadjDiv = *fixedDivisor\n\t} else {\n\t\tvar err error\n\t\tadjPart, adjDiv, err = closestFraction(fraction, maxDenominator(len(denominatorPart)))\n\t\tif err != nil {\n\t\t\treturn \"\", err\n\t\t}\n\t}\n\n\tif strings.Contains(formatIntegerPart, \"0\") {\n\t\treturn sign + phpFloatString(integerPart) + \" \" + i64(adjPart) + \"/\" + i64(adjDiv), nil\n\t} else if strings.Contains(formatIntegerPart, \"#\") {\n\t\tif integerPart == 0 {\n\t\t\treturn sign + i64(adjPart) + \"/\" + i64(adjDiv), nil\n\t\t}\n\t\treturn sign + phpFloatString(integerPart) + \" \" + i64(adjPart) + \"/\" + i64(adjDiv), nil\n\t} else if strings.HasPrefix(formatIntegerPart, \"? ?\") {\n\t\tintStr := phpFloatString(integerPart)\n\t\tif integerPart == 0 {\n\t\t\tintStr = \"\"\n\t\t}\n\t\treturn sign + intStr + \" \" + i64(adjPart) + \"/\" + i64(adjDiv), nil\n\t}\n\n\t// $adjustedDecimalPart += $integerPart * $adjustedDecimalDivisor;  (int + float => float)\n\ttotal := float64(adjPart) + float64(integerPart*float64(adjDiv))\n\treturn sign + phpFloatString(total) + \"/\" + i64(adjDiv), nil\n}\n\n// ---------------------------------------------------------------------------\n// 字串前置處理（對應 preg_replace 與 stripQuotes）\n\n// replaceDigitRunBeforeSlash 對應 preg_replace('/[#0]+\\//', '?/', $s)。\nfunc replaceDigitRunBeforeSlash(s string) string {\n\tvar b strings.Builder\n\ti := 0\n\tfor i < len(s) {\n\t\tj := i\n\t\tfor j < len(s) && isHashOrZero(s[j]) {\n\t\t\tj++\n\t\t}\n\t\tif j > i && j < len(s) && s[j] == '/' {\n\t\t\tb.WriteString(\"?/\")\n\t\t\ti = j + 1\n\t\t\tcontinue\n\t\t}\n\t\tif j > i {\n\t\t\tb.WriteString(s[i:j])\n\t\t\ti = j\n\t\t\tcontinue\n\t\t}\n\t\tb.WriteByte(s[i])\n\t\ti++\n\t}\n\treturn b.String()\n}\n\n// replaceSlashBeforeDigitRun 對應 preg_replace('/\\/[#0]+/', '/?', $s)。\nfunc replaceSlashBeforeDigitRun(s string) string {\n\tvar b strings.Builder\n\ti := 0\n\tfor i < len(s) {\n\t\tif s[i] == '/' {\n\t\t\tj := i + 1\n\t\t\tfor j < len(s) && isHashOrZero(s[j]) {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tif j > i+1 {\n\t\t\t\tb.WriteString(\"/?\")\n\t\t\t\ti = j\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tb.WriteByte(s[i])\n\t\ti++\n\t}\n\treturn b.String()\n}\n\n// stripQuotes 對應 BaseFormatter::stripQuotes：移除 \" 與 *。\nfunc stripQuotes(s string) string {\n\treturn strings.NewReplacer(`\"`, \"\", \"*\", \"\").Replace(s)\n}\n\nfunc isHashOrZero(c byte) bool { return c == '#' || c == '0' }\n\nfunc isDigit(c byte) bool { return c >= '0' && c <= '9' }\n\n// matchFractionPart 模擬 preg_match('/(#?.*\\?)\\/(\\?+|\\d+)/', $f, $m)。\n// 回傳 (matches[1], matches[2])；沒有匹配時回傳 (\"0\", \"?\")，即 PHP 的 ?? 預設值。\n//\n// PCRE 的語意：從左到右找第一個起點；在該起點下 .* 貪婪，故取窗口內最後一個合法的 '?'。\n// '.' 不匹配 '\\n'，所以窗口止於該起點之後的第一個換行。\nfunc matchFractionPart(f string) (string, string) {\n\tn := len(f)\n\t// lim[s] 為 s 之後（含 s）第一個 '\\n' 的位置，沒有則為 n。\n\tlim := make([]int, n+1)\n\tlim[n] = n\n\tfor s := n - 1; s >= 0; s-- {\n\t\tif f[s] == '\\n' {\n\t\t\tlim[s] = s\n\t\t} else {\n\t\t\tlim[s] = lim[s+1]\n\t\t}\n\t}\n\tfor s := 0; s < n; s++ {\n\t\tfor q := lim[s] - 1; q >= s; q-- {\n\t\t\tif end, ok := fractionTail(f, q); ok {\n\t\t\t\treturn f[s : q+1], f[q+2 : end]\n\t\t\t}\n\t\t}\n\t}\n\treturn \"0\", \"?\"\n}\n\n// fractionTail 檢查 f[q] 是否為 '?' 且其後接 \"/\" 再接 (\\?+|\\d+)；若是，回傳該群組的結束位置。\nfunc fractionTail(f string, q int) (int, bool) {\n\tn := len(f)\n\tif q+2 >= n || f[q] != '?' || f[q+1] != '/' {\n\t\treturn 0, false\n\t}\n\tend := q + 2\n\tswitch c := f[end]; {\n\tcase c == '?':\n\t\tfor end < n && f[end] == '?' {\n\t\t\tend++\n\t\t}\n\tcase isDigit(c):\n\t\tfor end < n && isDigit(f[end]) {\n\t\t\tend++\n\t\t}\n\tdefault:\n\t\treturn 0, false\n\t}\n\treturn end, true\n}\n\n// ---------------------------------------------------------------------------\n// 數值相關\n\n// maxDenominator 對應 (int) min(PHP_INT_MAX, 10 ** strlen($denominatorPart) - 1)。\nfunc maxDenominator(strlen int) int64 {\n\tif strlen >= 19 {\n\t\treturn math.MaxInt64\n\t}\n\tp := int64(1)\n\tfor i := 0; i < strlen; i++ {\n\t\tp *= 10\n\t}\n\treturn p - 1\n}\n\n// isAllDigits 對應 is_numeric 在這種輸入上的結果（僅 \\d+ 會通過）。\nfunc isAllDigits(s string) bool {\n\tif s == \"\" {\n\t\treturn false\n\t}\n\tfor i := 0; i < len(s); i++ {\n\t\tif !isDigit(s[i]) {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\n// saturatingParseInt 對應 (int) \"數字字串\"：溢位時飽和到 PHP_INT_MAX。\nfunc saturatingParseInt(s string) int64 {\n\tv, err := strconv.ParseInt(s, 10, 64)\n\tif err != nil {\n\t\treturn math.MaxInt64\n\t}\n\treturn v\n}\n\n// phpToFloat 對應 PHP 的 (float) 轉型。\nfunc phpToFloat(value any) float64 {\n\tswitch x := value.(type) {\n\tcase nil:\n\t\treturn 0\n\tcase bool:\n\t\tif x {\n\t\t\treturn 1\n\t\t}\n\t\treturn 0\n\tcase int64:\n\t\treturn float64(x)\n\tcase float64:\n\t\treturn x\n\tcase string:\n\t\treturn phpStringToFloat(x)\n\t}\n\treturn 0\n}\n\n// phpStringToFloat 取字串開頭的數值部分（前導空白允許，其餘無法解析的部分忽略）。\nfunc phpStringToFloat(s string) float64 {\n\ti := 0\n\tfor i < len(s) && (s[i] == ' ' || s[i] == '\\t' || s[i] == '\\n' || s[i] == '\\r' || s[i] == '\\v' || s[i] == '\\f') {\n\t\ti++\n\t}\n\tstart := i\n\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\ti++\n\t}\n\tdigits := 0\n\tfor i < len(s) && isDigit(s[i]) {\n\t\ti++\n\t\tdigits++\n\t}\n\tif i < len(s) && s[i] == '.' {\n\t\ti++\n\t\tfor i < len(s) && isDigit(s[i]) {\n\t\t\ti++\n\t\t\tdigits++\n\t\t}\n\t}\n\tif digits == 0 {\n\t\treturn 0\n\t}\n\tif i < len(s) && (s[i] == 'e' || s[i] == 'E') {\n\t\tj := i + 1\n\t\tif j < len(s) && (s[j] == '+' || s[j] == '-') {\n\t\t\tj++\n\t\t}\n\t\tif j < len(s) && isDigit(s[j]) {\n\t\t\tfor j < len(s) && isDigit(s[j]) {\n\t\t\t\tj++\n\t\t\t}\n\t\t\ti = j\n\t\t}\n\t}\n\tf, _ := strconv.ParseFloat(s[start:i], 64)\n\treturn f\n}\n\n// dvalToLval 對應 PHP 的 float → int 轉型：NaN/Inf 為 0，超出範圍採模 2^64。\nfunc dvalToLval(d float64) int64 {\n\tif math.IsNaN(d) || math.IsInf(d, 0) {\n\t\treturn 0\n\t}\n\tif d >= -9223372036854775808.0 && d < 9223372036854775808.0 {\n\t\treturn int64(d)\n\t}\n\tconst two64 = 18446744073709551616.0\n\tdmod := math.Mod(d, two64)\n\tif dmod < 0 {\n\t\tdmod += two64\n\t}\n\tif dmod >= 9223372036854775808.0 {\n\t\tdmod -= two64\n\t}\n\treturn int64(dmod)\n}\n\n// phpRound 對應 round($x, 0)：四捨五入，半數遠離零。\nfunc phpRound(x float64) float64 {\n\treturn math.Round(x)\n}\n\n// ---------------------------------------------------------------------------\n// PHP 的除法（對應 `/`）：除數為零丟 DivisionByZeroError。\n\nvar errDivisionByZero = &PHPException{Class: \"DivisionByZeroError\", Message: \"Division by zero\"}\n\n// num 是 PHP 數值：整數或浮點數。\ntype num struct {\n\tisInt bool\n\ti     int64\n\tf     float64\n}\n\nfunc (n num) toFloat() float64 {\n\tif n.isInt {\n\t\treturn float64(n.i)\n\t}\n\treturn n.f\n}\n\n// intDiv 對應 int / int：整除得 int，否則得 float。\nfunc intDiv(a, b int64) (num, error) {\n\tif b == 0 {\n\t\treturn num{}, errDivisionByZero\n\t}\n\tif !(b == -1 && a == math.MinInt64) && a%b == 0 {\n\t\treturn num{isInt: true, i: a / b}, nil\n\t}\n\treturn num{f: float64(a) / float64(b)}, nil\n}\n\n// floatDiv 對應 float / float。\nfunc floatDiv(a, b float64) (float64, error) {\n\tif b == 0 {\n\t\treturn 0, errDivisionByZero\n\t}\n\treturn a / b, nil\n}\n\n// closestFraction 對應 FractionFormatter::closestFraction。\nfunc closestFraction(fraction float64, maxDen int64) (int64, int64, error) {\n\tvar p0, q0, p1, q1 int64 = 0, 1, 1, 0\n\tnumerator := fraction\n\tdenominator := 1.0\n\n\tfor i := 0; i < 64; i++ {\n\t\tq, err := floatDiv(numerator, denominator)\n\t\tif err != nil {\n\t\t\treturn 0, 0, err\n\t\t}\n\t\tc := dvalToLval(math.Floor(q))\n\t\tnextDen := q0 + c*q1\n\t\tif nextDen > maxDen {\n\t\t\tbreak\n\t\t}\n\t\tp0, q0, p1, q1 = p1, q1, p0+c*p1, nextDen\n\t\t// float(c) * denominator 以顯式轉型避免融合乘加\n\t\tnumerator, denominator = denominator, numerator-float64(float64(c)*denominator)\n\t\tif math.Abs(denominator) < 1.0e-12 {\n\t\t\tbreak\n\t\t}\n\t}\n\n\tcq, err := intDiv(maxDen-q0, q1)\n\tif err != nil {\n\t\treturn 0, 0, err\n\t}\n\tc := dvalToLval(math.Floor(cq.toFloat()))\n\tcandNum := p0 + c*p1\n\tcandDen := q0 + c*q1\n\n\tcandQ, err := intDiv(candNum, candDen)\n\tif err != nil {\n\t\treturn 0, 0, err\n\t}\n\tcandErr := math.Abs(fraction - candQ.toFloat())\n\n\tconvQ, err := intDiv(p1, q1)\n\tif err != nil {\n\t\treturn 0, 0, err\n\t}\n\tconvErr := math.Abs(fraction - convQ.toFloat())\n\n\tif candErr <= convErr {\n\t\treturn candNum, candDen, nil\n\t}\n\treturn p1, q1, nil\n}\n\n// phpFloatString 對應 PHP 的 float 轉字串（precision=14）。\nfunc phpFloatString(f float64) string {\n\tif math.IsNaN(f) {\n\t\treturn \"NAN\"\n\t}\n\tif math.IsInf(f, 1) {\n\t\treturn \"INF\"\n\t}\n\tif math.IsInf(f, -1) {\n\t\treturn \"-INF\"\n\t}\n\tsign := \"\"\n\tif math.Signbit(f) {\n\t\tsign = \"-\"\n\t\tf = -f\n\t}\n\tif f == 0 {\n\t\treturn sign + \"0\"\n\t}\n\n\t// 取 14 位有效數字（已正確捨入），去掉尾端的 0。\n\te := strconv.FormatFloat(f, 'e', 13, 64) // d.ddddddddddddde±XX\n\tmant, expStr, _ := strings.Cut(e, \"e\")\n\texp, _ := strconv.Atoi(expStr)\n\tdigits := strings.TrimRight(strings.Replace(mant, \".\", \"\", 1), \"0\")\n\tif digits == \"\" {\n\t\tdigits = \"0\"\n\t}\n\tdecpt := exp + 1 // 小數點位置，與 zend_dtoa 的 decpt 相同\n\n\tconst precision = 14\n\tvar out string\n\tif (decpt < 0 && decpt < -3) || (decpt >= 0 && decpt > precision) {\n\t\t// 指數形式，例如 1.0E+15、1.5E-5\n\t\trest := digits[1:]\n\t\tif rest == \"\" {\n\t\t\trest = \"0\"\n\t\t}\n\t\tex := decpt - 1\n\t\tesign := \"+\"\n\t\tif ex < 0 {\n\t\t\tesign = \"-\"\n\t\t\tex = -ex\n\t\t}\n\t\tout = digits[:1] + \".\" + rest + \"E\" + esign + strconv.Itoa(ex)\n\t} else if decpt < 0 {\n\t\tout = \"0.\" + strings.Repeat(\"0\", -decpt) + digits\n\t} else {\n\t\tvar b strings.Builder\n\t\tfor i := 0; i < decpt; i++ {\n\t\t\tif i < len(digits) {\n\t\t\t\tb.WriteByte(digits[i])\n\t\t\t} else {\n\t\t\t\tb.WriteByte('0')\n\t\t\t}\n\t\t}\n\t\tif decpt == 0 {\n\t\t\tb.WriteByte('0')\n\t\t}\n\t\tif decpt < len(digits) {\n\t\t\tb.WriteByte('.')\n\t\t\tb.WriteString(digits[decpt:])\n\t\t}\n\t\tout = b.String()\n\t}\n\treturn sign + out\n}\n\nfunc i64(v int64) string { return strconv.FormatInt(v, 10) }\n",
+  "solution_sha256": "cfe19ee65825349070a5d1901ce11aee5953b02edcfb94ba273fe9a1d320376b",
+  "private_copy": "10-fraction-format__no_cases_with_checklist__haiku__1__20261226-010011-97ce",
+  "grading_error": null,
+  "report": {
+    "task": "10-fraction-format",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 42,
+      "total": 42
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 82
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "b181dbb79f08a4d98ceed56ab1a00ca1c0cae585a345c3746b1856237f7c4bd1"
+}

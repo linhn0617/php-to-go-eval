@@ -1,0 +1,275 @@
+{
+  "task": "09-parse-path",
+  "condition": "no_cases_with_checklist",
+  "requested_model": "haiku",
+  "run": 1,
+  "seed": 2733846899,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 20819,
+      "cacheReadInputTokens": 253497,
+      "cacheCreationInputTokens": 34945,
+      "webSearchRequests": 0,
+      "costUSD": 0.019935269999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13442,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34945,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 34945,
+    "cache_read_input_tokens": 253497,
+    "output_tokens": 20819,
+    "output_tokens_details": {
+      "thinking_tokens": 13442
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34945,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.019935269999999998,
+  "max_run_usd": 1.0,
+  "num_turns": 9,
+  "seconds": 101.78,
+  "exit_code": 0,
+  "started_at": "2026-12-26T09:47:24+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"go version; which php; head -c 1500 internal/harness/call.go; echo; echo ----; head -c 1200 internal/harness/codec.go\", \"description\": \"Check Go and PHP availability and harness files\"}"
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0157ppKu8N2mBXPHzM7GHUyn",
+      "tool_input": {
+        "command": "set -e\nD=$TMPDIR/ppcheck && rm -rf $D && mkdir -p $D && cd $D\ncp <root>/work/solution.go <root>/work/types.go $D/\nprintf 'module phpport\\n\\ngo 1.27\\n' > go.mod\ncat > ref_test.go <<'EOF'\npackage phpport\n\nimport (\n\t\"math/rand\"\n\t\"reflect\"\n\t\"testing\"\n)\n\n// refSplit simulates preg_split(/(?<!E)((?>EE)*)D/, PREG_SPLIT_OFFSET_CAPTURE) + PHP's $l computation literally.\nfunc refParse(path, delim, esc string, preserve bool) []string {\n\tif path == \"\" {\n\t\treturn []string{\"\"}\n\t}\n\te, d := esc[0], delim[0]\n\ttype m struct{ start, end int }\n\tvar matches []m\n\tpos := 0\n\tfor s := pos; s < len(path); s++ {\n\t\tif s > 0 && path[s-1] == e { // lookbehind\n\t\t\tcontinue\n\t\t}\n\t\t// atomic (?>EE)*\n\t\tj := s\n\t\tfor j+1 < len(path) && path[j] == e && path[j+1] == e {\n\t\t\tj += 2\n\t\t}\n\t\tif j < len(path) && path[j] == d {\n\t\t\tmatches = append(matches, m{s, j + 1})\n\t\t\ts = j\n\t\t}\n\t}\n\t// pieces with offsets\n\ttype piece struct {\n\t\ts string\n\t\to int\n\t}\n\tvar pieces []piece\n\toff := 0\n\tfor _, mm := range matches {\n\t\tpieces = append(pieces, piece{path[off:mm.start], off})\n\t\toff = mm.end\n\t}\n\tpieces = append(pieces, piece{path[off:], off})\n\tif len(pieces) == 1 && !contains(path, delim) {\n\t\treturn nil\n\t}\n\tvar result []string\n\tn := len(pieces)\n\tfor i := 1; i < n; i++ {\n\t\tl := pieces[i].o - pieces[i-1].o - len(pieces[i-1].s) - 1\n\t\tadd := \"\"\n\t\tfor k := 0; k < l; k++ {\n\t\t\tadd += esc\n\t\t}\n\t\tresult = append(result, pieces[i-1].s+add)\n\t}\n\tresult = append(result, pieces[n-1].s)\n\tif preserve {\n\t\treturn result\n\t}\n\tvar out []string\n\tfor _, r := range result {\n\t\tx := replaceAll(r, esc+esc, esc)\n\t\tx = replaceAll(x, esc+delim, delim)\n\t\tout = append(out, x)\n\t}\n\treturn out\n}\n\nfunc contains(s, sub string) bool { return indexOf(s, sub) >= 0 }\nfunc indexOf(s, sub string) int {\n\tfor i := 0; i+len(sub) <= len(s); i++ {\n\t\tif s[i:i+len(sub)] == sub {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\nfunc replaceAll(s, old, nw string) string {\n\tvar b []byte\n\tfor i := 0; i < len(s); {\n\t\tif i+len(old) <= len(s) && s[i:i+len(old)] == old {\n\t\t\tb = append(b, nw...)\n\t\t\ti += len(old)\n\t\t} else {\n\t\t\tb = append(b, s[i])\n\t\t\ti++\n\t\t}\n\t}\n\treturn string(b)\n}\n\nfunc TestRandomAgainstReference(t *testing.T) {\n\talphabet := []byte{'a', '.', '\\\\', '/', 'x'}\n\tdelims := []string{\".\", \"/\", \"a\"}\n\tescs := []string{\"\\\\\", \"/\", \"x\", \".\"}\n\tr := rand.New(rand.NewSource(1))\n\tfor iter := 0; iter < 300000; iter++ {\n\t\tn := r.Intn(12)\n\t\tb := make([]byte, n)\n\t\tfor i := range b {\n\t\t\tb[i] = alphabet[r.Intn(len(alphabet))]\n\t\t}\n\t\tp := string(b)\n\t\tdl := delims[r.Intn(len(delims))]\n\t\tes := escs[r.Intn(len(escs))]\n\t\tif dl == es {\n\t\t\tcontinue\n\t\t}\n\t\tpres := r.Intn(2) == 0\n\t\tgot, err := ParsePath(p, dl, es, pres)\n\t\tif err != nil {\n\t\t\tt.Fatalf(\"unexpected err %v\", err)\n\t\t}\n\t\twant := refParse(p, dl, es, pres)\n\t\tif want == nil {\n\t\t\twant = []string{p}\n\t\t\tif !pres {\n\t\t\t\twant = []string{replaceAll(p, es+es, es)}\n\t\t\t}\n\t\t}\n\t\tif !reflect.DeepEqual(got, want) {\n\t\t\tt.Fatalf(\"path=%q d=%q e=%q pres=%v got=%q want=%q\", p, dl, es, pres, got, want)\n\t\t}\n\t\tagain, _ := ParsePath(p, dl, es, pres)\n\t\tif !reflect.DeepEqual(got, again) {\n\t\t\tt.Fatal(\"nondeterministic\")\n\t\t}\n\t}\n}\n\nfunc TestExamples(t *testing.T) {\n\tcases := []struct {\n\t\tp, d, e string\n\t\tpres    bool\n\t\twant    []string\n\t}{\n\t\t{\"\", \".\", \"\\\\\", false, []string{\"\"}},\n\t\t{\"a.b.c\", \".\", \"\\\\\", false, []string{\"a\", \"b\", \"c\"}},\n\t\t{\"a\\\\.b\", \".\", \"\\\\\", false, []string{\"a.b\"}},\n\t\t{\"a\\\\.b\", \".\", \"\\\\\", true, []string{\"a\\\\.b\"}},\n\t\t{\"a\\\\\\\\.b\", \".\", \"\\\\\", false, []string{\"a\\\\\", \"b\"}},\n\t\t{\"a\\\\\\\\.b\", \".\", \"\\\\\", true, []string{\"a\\\\\\\\\", \"b\"}},\n\t\t{\"a.\", \".\", \"\\\\\", false, []string{\"a\", \"\"}},\n\t\t{\".\", \".\", \"\\\\\", false, []string{\"\", \"\"}},\n\t\t{\"a\\\\\\\\\\\\.b\", \".\", \"\\\\\", false, []string{\"a\\\\.b\"}},\n\t\t{\"a\\\\b\", \".\", \"\\\\\", false, []string{\"a\\\\b\"}},\n\t\t{\"a\\\\\\\\b\", \".\", \"\\\\\", false, []string{\"a\\\\b\"}},\n\t\t{\"a/b\", \"/\", \"\\\\\", false, []string{\"a\", \"b\"}},\n\t}\n\tfor _, c := range cases {\n\t\tgot, err := ParsePath(c.p, c.d, c.e, c.pres)\n\t\tif err != nil || !reflect.DeepEqual(got, c.want) {\n\t\t\tt.Errorf(\"ParsePath(%q,%q,%q,%v)=%q,%v want %q\", c.p, c.d, c.e, c.pres, got, err, c.want)\n\t\t}\n\t}\n}\n\nfunc TestErrors(t *testing.T) {\n\t_, err := ParsePath(\"a\", \"..\", \"\\\\\", false)\n\tif e, ok := err.(*PHPException); !ok || e.Class != \"InvalidArgumentException\" || e.Message != \"Only 1 character is allowed for delimiter.\" {\n\t\tt.Errorf(\"delim err: %v\", err)\n\t}\n\t_, err = ParsePath(\"a\", \".\", \"\", false)\n\tif e, ok := err.(*PHPException); !ok || e.Message != \"Only 1 escape character is allowed.\" {\n\t\tt.Errorf(\"esc err: %v\", err)\n\t}\n\t_, err = ParsePath(\"a\", \".\", \".\", false)\n\tif e, ok := err.(*PHPException); !ok || e.Message != \"Delimiter and escape character must be different.\" {\n\t\tt.Errorf(\"same err: %v\", err)\n\t}\n}\nEOF\ngo vet ./... && go test ./... 2>&1 | tail -20",
+        "description": "Vet and test solution in a scratch copy against a reference simulator"
+      }
+    }
+  ],
+  "resembles_previous": null,
+  "processes_naming_the_project": 2,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "27c52e0112eb28e291e2f5a6f21ee20ecad33fcb339beb9caca9a4c739106750",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// ParsePath 對應 Yiisoft\\Strings\\StringHelper::parsePath。\n//\n// 原 PHP 用 preg_split 搭配 `/(?<!E)((?>EE)*)D/` 切開字串：只有前面接著偶數個\n// 跳脫字元 E 的分隔符 D 才會被當成切點；每段保留其前的 E（不減半），\n// 最後再依序做兩次 str_replace（先 EE→E，再 ED→D）。\nfunc ParsePath(path string, delimiter string, escapeCharacter string, preserveDelimiterEscaping bool) ([]string, error) {\n\tif len(delimiter) != 1 {\n\t\treturn nil, phpInvalidArgument(\"Only 1 character is allowed for delimiter.\")\n\t}\n\tif len(escapeCharacter) != 1 {\n\t\treturn nil, phpInvalidArgument(\"Only 1 escape character is allowed.\")\n\t}\n\tif delimiter == escapeCharacter {\n\t\treturn nil, phpInvalidArgument(\"Delimiter and escape character must be different.\")\n\t}\n\n\tif path == \"\" {\n\t\treturn []string{\"\"}, nil\n\t}\n\n\tesc := escapeCharacter\n\tescEsc := escapeCharacter + escapeCharacter\n\tescDelim := escapeCharacter + delimiter\n\n\tif !strings.Contains(path, delimiter) {\n\t\tif preserveDelimiterEscaping {\n\t\t\treturn []string{path}, nil\n\t\t}\n\t\treturn []string{strings.ReplaceAll(path, escEsc, esc)}, nil\n\t}\n\n\td := delimiter[0]\n\te := escapeCharacter[0]\n\n\t// 切點：D 前面緊接的 E 個數為偶數（含 0）時才切開。\n\t// 每段的內容是 path[last:i]，也就是 PHP 裡「段落 + 前面的 E」。\n\tvar result []string\n\tlast := 0\n\tfor i := 0; i < len(path); i++ {\n\t\tif path[i] != d {\n\t\t\tcontinue\n\t\t}\n\t\trun := 0\n\t\tfor j := i - 1; j >= last && path[j] == e; j-- {\n\t\t\trun++\n\t\t}\n\t\tif run%2 != 0 {\n\t\t\tcontinue\n\t\t}\n\t\tresult = append(result, path[last:i])\n\t\tlast = i + 1\n\t}\n\tresult = append(result, path[last:])\n\n\tif preserveDelimiterEscaping {\n\t\treturn result, nil\n\t}\n\n\tout := make([]string, len(result))\n\tfor i, item := range result {\n\t\titem = strings.ReplaceAll(item, escEsc, esc)\n\t\titem = strings.ReplaceAll(item, escDelim, delimiter)\n\t\tout[i] = item\n\t}\n\treturn out, nil\n}\n\nfunc phpInvalidArgument(message string) *PHPException {\n\treturn &PHPException{Class: \"InvalidArgumentException\", Message: message}\n}\n",
+  "solution_sha256": "329b3e9276638f07a16d3d19632a3a5bb255c9747f51f4a02cbb1cf1cf6468b1",
+  "private_copy": "09-parse-path__no_cases_with_checklist__haiku__1__20261226-094724-d1e2",
+  "grading_error": null,
+  "report": {
+    "task": "09-parse-path",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 35,
+      "total": 35
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "5eb2cd2ddf6a78b4a90f5d2a6db088e3d28bfc38bda8342d3612169c5472194b"
+}
