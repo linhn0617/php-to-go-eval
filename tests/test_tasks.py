@@ -29,14 +29,31 @@ DEPENDENCY = {"04-truncate", "10-fraction-format"}
 THROWS = {"03-size-to-bytes", "08-header-split", "09-parse-path"}
 # 上游測試本身用 assertEqualsWithDelta 比對的題目，公開答案和上游期望值只要求在同一個誤差內。
 DELTA = {"02-date-to-excel": 1e-5}
-# 曆法常數 1900 同時是隱藏案例必須用到的年份。原始碼節錄與上游檔名裡固定的這幾段字串不算洩漏，
-# 其他地方出現的 1900 仍然算。
-UPSTREAM_TEXT = {"02-date-to-excel": (b"CALENDAR_WINDOWS_1900", b"FormattedPHPToExcel1900", b"= 1900;",
-                                      b"== 1900)", b"year 1900", b"February 1900",
-                                      b"Jan 1900", b"31-Dec-1899", b"excel1900")}
+# 曆法常數 1900 同時是隱藏案例必須用到的年份。原始碼節錄（original.php）裡固定的這幾段字串不算洩漏，
+# 其他檔案、其他地方出現的 1900 仍然算。
+_EXCEL_1900 = (b"CALENDAR_WINDOWS_1900", b"FormattedPHPToExcel1900", b"= 1900;", b"== 1900)", b"year 1900",
+               b"February 1900", b"Jan 1900", b"31-Dec-1899", b"excel1900")
+# 每個檔案各自列出允許的字串：節錄是上游原文；其餘三個檔案只提到上游的常數名或檔名。
+UPSTREAM_TEXT = {"02-date-to-excel": {"original.php": _EXCEL_1900,
+                                      "task.md": (b"CALENDAR_WINDOWS_1900",),
+                                      "public_cases.json": (b"FormattedPHPToExcel1900",),
+                                      "source.json": (b"FormattedPHPToExcel1900",)}}
 # 原函式對只有空引號的項目會取空字串的第 0 個字元：PHP 發 warning 後照常往下跑，結果仍由原始碼決定。
 WARNINGS = {("08-header-split", case_id): ["2: Uninitialized string offset 0"]
             for case_id in ("hid-01", "hid-02", "hid-03")}
+# 清單的通用例值剛好和隱藏輸入相同的地方，題目不改（README「已知限制」）。新的重疊不要往這裡加，改題目或案例。
+KNOWN_OVERLAPS = {
+    ("01-compare-rules", "hid-05", "true"),
+    ("02-date-to-excel", "hid-30", "0.1"),
+    ("06-array-merge", "hid-15", "1.0"),
+    ("06-array-merge", "hid-19", "0.0"),
+    ("06-array-merge", "hid-20", "0.0"),
+    ("06-array-merge", "hid-37", "1.0"),
+    ("07-format-time", "hid-07", "0.30000000000000004"),
+    ("07-format-time", "hid-11", "0.0"),
+    ("10-fraction-format", "hid-13", "2.5"),
+    ("10-fraction-format", "hid-33", "0/0"),
+}
 SHARED = ("go.mod", "types.go", "public_test.go", "internal/harness/codec.go")
 
 
@@ -89,8 +106,10 @@ def leaks(task, texts):
     hidden = cases(ROOT / "hidden" / f"{task}.json")
     secrets = {c[k].encode() for c in hidden for k in ("behavior", "note")} | {b"references/", b"wrong_", b"hid-"}
     public = public_values(task)
-    for fixed in UPSTREAM_TEXT.get(task, ()):
-        texts = {name: text.replace(fixed, b"") for name, text in texts.items()}
+    for name, allowed in UPSTREAM_TEXT.get(task, {}).items():
+        for fixed in allowed:
+            if name in texts:
+                texts = {**texts, name: texts[name].replace(fixed, b"")}
     for value in (p for c in hidden for a in c["args"] for p in parts(a) if comparable(p, public)):
         secrets.add(raw_bytes(value))
         secrets.update(json.dumps(value, ensure_ascii=flag).encode() for flag in (True, False))
@@ -99,6 +118,35 @@ def leaks(task, texts):
         elif value["t"] == "str":  # 寫在 JSON 或程式碼字串裡時會多出跳脫
             secrets.update(json.dumps(value["v"], ensure_ascii=flag)[1:-1].encode() for flag in (True, False))
     return [(name, s) for name, text in texts.items() for s in sorted(secrets) if s in text]
+
+
+def example_values(text):
+    """清單裡的例值：反引號裡的整段、其中引號包住的字串，以及全文的數字。"""
+    values = set()
+    for span in re.findall(r"`([^`]+)`", text):
+        values.add(span)
+        values.update(re.findall(r'"((?:[^"\\]|\\.)*)"', span))
+    values.update(re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\w.])", text))
+    return values
+
+
+def overlaps(task, hidden, examples):
+    """回傳 {(題目, 案例, 值)}。逗號分隔的字串逐項比；浮點數另外按數值比；一兩個字的值到處都是，不比。"""
+    numbers = {}
+    for example in examples:
+        try:
+            numbers[repr(float(example))] = example  # 用 repr 比，-0.0 和 0.0 是不同的值
+        except ValueError:
+            pass
+    found = set()
+    for case in hidden:
+        for value in (p for a in case["args"] for p in parts(a) if p["t"] in ("int", "float", "str")):
+            raw = raw_bytes(value).decode("utf-8", "replace")
+            hits = {v for v in (raw, *(item.strip() for item in raw.split(","))) if len(v) > 2 and v in examples}
+            if value["t"] == "float" and len(raw) > 2 and repr(float(raw)) in numbers:
+                hits.add(raw)
+            found |= {(task, case["id"], hit) for hit in hits}
+    return found
 
 
 class Tasks(unittest.TestCase):
@@ -156,6 +204,32 @@ class Tasks(unittest.TestCase):
         for task in grade.TASKS:
             texts = {name: path.read_bytes() for name, path in visible(task).items()}
             self.assertEqual(leaks(task, texts), [], task)
+
+    def test_hidden_inputs_are_not_checklist_examples(self):
+        """附清單的條件不能在清單裡直接讀到隱藏案例的輸入。"""
+        examples = set()
+        for path in sorted((ROOT / "checklist").glob("php-go-differences*.md")):
+            examples |= example_values(path.read_text(encoding="utf-8"))
+        found = set()
+        for task in grade.TASKS:
+            found |= overlaps(task, cases(ROOT / "hidden" / f"{task}.json"), examples)
+        self.assertEqual(found, KNOWN_OVERLAPS)
+
+    def test_a_planted_checklist_example_is_found(self):
+        examples = example_values('比較 `(int)" 42"` 與 `1.0E+15`。')
+        for value, hit in (({"t": "str", "v": " 42"}, " 42"), ({"t": "str", "v": "9,1.0E+15"}, "1.0E+15"),
+                           ({"t": "float", "v": "1000000000000000.0"}, "1000000000000000.0")):
+            with self.subTest(value["v"]):
+                self.assertEqual(overlaps("t", [{"id": "c", "args": [value]}], examples), {("t", "c", hit)})
+
+    def test_upstream_text_is_only_excused_in_the_files_that_list_it(self):
+        task = "02-date-to-excel"
+        for fixed in UPSTREAM_TEXT[task]["original.php"]:
+            if b"1900" not in fixed or fixed in UPSTREAM_TEXT[task]["task.md"]:
+                continue
+            with self.subTest(fixed):
+                self.assertEqual(leaks(task, {"original.php": fixed}), [])
+                self.assertIn(("task.md", b"1900"), leaks(task, {"task.md": fixed}))
 
     def test_a_planted_leak_is_found(self):
         """把每筆隱藏案例的每個可比對的值，用原樣、JSON 跳脫、帶型別標記三種寫法放進 task.md，都要抓到。"""

@@ -168,12 +168,13 @@ def go_env(work, arch):
     env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "LANG") if k in os.environ}
     env.update(GOFLAGS="-mod=mod", GOPROXY="off", GOTOOLCHAIN="local", GOENV="off", GOWORK="off",
                CGO_ENABLED="0", GOOS="linux", GOARCH=arch)
+    # 編譯快取與暫存檔都放在這次評分的暫存目錄，評完一起刪掉：受測者的程式每份都不同，寫進使用者的
+    # 共用快取只會越積越多，也不讓一份程式留下的東西影響下一次。代價是每次從零編譯標準庫，多幾秒。
+    env.update(GOCACHE=str(Path(work) / "gocache"), TMPDIR=str(work))
     try:
-        cache = subprocess.run(["go", "env", "GOCACHE"], capture_output=True, text=True, check=True,
-                               cwd=work, env=env, timeout=30)
+        subprocess.run(["go", "env", "GOROOT"], capture_output=True, check=True, cwd=work, env=env, timeout=30)
     except (OSError, subprocess.SubprocessError) as error:
         raise GraderError(f"go toolchain is not usable: {error}") from error
-    env["GOCACHE"] = cache.stdout.strip()
     return env
 
 

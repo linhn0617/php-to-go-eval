@@ -867,11 +867,28 @@ class ChecklistVersions(unittest.TestCase):
         self.assertIn("跳過數字前面的空白", changed[0][1])
         self.assertNotIn("跳過", changed[0][0])
 
-    def test_new_conditions_are_not_in_the_old_pairs(self):
+    def test_condition_pairs(self):
         self.assertEqual(run.CONDITION_PAIRS, {"both": ("baseline", "with_checklist"),
-                                               "both_no_cases": ("no_cases", "no_cases_with_checklist")})
+                                               "both_no_cases": ("no_cases", "no_cases_with_checklist"),
+                                               "both_checklists": self.PAIRS[0],
+                                               "both_checklists_no_cases": self.PAIRS[1]})
         for condition in run.CONDITIONS:
             self.assertEqual(run.checklist_of(condition) is not None, "with_checklist" in condition, condition)
+
+
+class ChecklistPairs(Case):
+    """原版與新版清單在同一批裡打亂順序跑。"""
+
+    def test_both_versions_run_in_one_batch(self):
+        for pair in ("both_checklists", "both_checklists_no_cases"):
+            with self.subTest(pair), mock.patch.object(run, "grading", return_value=Batch.graded()):
+                self.assertEqual(self.execute("--condition", pair, "--runs", 4, "--seed", 1), 0, self.output)
+                order = [line.split("__")[1] for line in self.output.splitlines() if line.startswith(TASK)]
+                old, new = run.CONDITION_PAIRS[pair]
+                self.assertEqual(sorted(order), sorted([old, new] * 4))
+                self.assertNotEqual(order, [old] * 4 + [new] * 4)  # 有打亂
+                a, b = (self.record(c)["setup"] for c in (old, new))
+                self.assertEqual({k for k in a if a[k] != b[k]}, {"checklist_sha256"})
 
 
 class Handout(Case):

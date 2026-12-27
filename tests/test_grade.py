@@ -396,6 +396,18 @@ class Attacks(WrappedSolution):
             '"os"\n')
         self.assertEqual(text, "wrote:")
 
+    def test_etc_is_not_writable(self):
+        """/etc 是唯一沒有掛成唯讀的 tmpfs（Docker 要在裡面放檔案），只靠權限 555、非 root、沒有 capability 擋。"""
+        text = self.outcome(
+            """_, stat := os.Stat("/etc")
+		out := fmt.Sprintln(stat, os.WriteFile("/etc/planted", []byte("x"), 0o644),
+			os.Mkdir("/etc/planted.d", 0o755), os.Symlink("/runner", "/etc/planted.link"))
+		// 同一個行程會連續呼叫多次：萬一建得出來就刪掉，每次結果才一樣，紅燈時看得到是寫成功了
+		for _, p := range []string{"/etc/planted", "/etc/planted.d", "/etc/planted.link"} { os.Remove(p) }
+		return out, nil""", '"os"\n')
+        self.assertTrue(text.startswith("<nil> "), text)  # /etc 在，失敗不是因為目錄不存在
+        self.assertEqual(text.count("permission denied"), 3, text)
+
     def test_network(self):
         # 192.0.2.1 是文件專用位址；UDP dial 只查路由，不會真的送出封包。
         text = self.outcome('''interfaces, _ := net.Interfaces()
@@ -543,6 +555,28 @@ class DockerCommand(unittest.TestCase):
             self.assertRegex(mounts[0], r"^type=bind,src=[^,]+/runner,dst=/runner,readonly$")
             self.assertEqual({value.split(":")[0] for flag, value in pairs if flag == "--tmpfs"},
                              {f"/{d}" for d in grade.MASKED})
+
+
+class BuildCache(unittest.TestCase):
+    TASK = "07-format-time"
+
+    def test_each_grading_has_its_own_cache_and_removes_it(self):
+        """不寫使用者的共用 go 快取：快取與暫存檔都在這次的暫存目錄裡，評完整個刪掉。"""
+        seen, real = [], grade.compile_solution
+
+        def spy(task, source, module, binary, env):
+            result = real(task, source, module, binary, env)
+            cache = Path(env["GOCACHE"])
+            seen.append((binary.parent, cache, env["TMPDIR"], cache.is_dir()))
+            return result
+
+        with mock.patch.object(grade, "compile_solution", spy):
+            report = grade.grade(self.TASK, solution(self.TASK, "correct"), answers_dir=FAKE, only=("pub-01",))
+        self.assertTrue(report["solved"])
+        [(work, cache, temporary, used)] = seen
+        self.assertEqual((cache, temporary), (work / "gocache", str(work)))
+        self.assertTrue(used)
+        self.assertFalse(work.exists())
 
 
 class FlakyDocker(unittest.TestCase):

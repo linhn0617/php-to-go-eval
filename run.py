@@ -47,7 +47,10 @@ CHECKLIST_V2 = REPO / "checklist" / "php-go-differences-v2.md"
 
 CONDITIONS = ("baseline", "with_checklist", "no_cases", "no_cases_with_checklist",
               "with_checklist_v2", "no_cases_with_checklist_v2")
-CONDITION_PAIRS = {"both": CONDITIONS[:2], "both_no_cases": CONDITIONS[2:4]}  # 每一對只差在有沒有清單
+# 同一批打亂順序跑的兩兩一對：前兩對只差在有沒有清單，後兩對只差在清單是原版還是新版。
+CONDITION_PAIRS = {"both": CONDITIONS[:2], "both_no_cases": CONDITIONS[2:4],
+                   "both_checklists": (CONDITIONS[1], CONDITIONS[4]),
+                   "both_checklists_no_cases": (CONDITIONS[3], CONDITIONS[5])}
 MODELS = ("sonnet", "haiku", "opus")  # 別名；實際模型以紀錄的 models_seen 為準
 TIMEOUT_SECONDS = 1800
 MAX_RUN_USD = 2.0
@@ -1181,7 +1184,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--task", action="append", required=True, choices=[*grade.TASKS, "all"], help="題號，可重複")
     parser.add_argument("--condition", choices=[*CONDITIONS, *CONDITION_PAIRS], default="baseline",
-                        help="both 是附公開案例的兩種，both_no_cases 是不附的兩種；_v2 是附新版清單，一次跑一種")
+                        help="both 是附公開案例的兩種，both_no_cases 是不附的兩種；_v2 是附新版清單；"
+                             "both_checklists、both_checklists_no_cases 是原版與新版清單各一種")
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--runs", type=int, default=1, help="每題每條件要有幾次；已完成的跳過")
     mode = parser.add_mutually_exclusive_group()
