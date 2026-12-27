@@ -835,6 +835,43 @@ class Records(unittest.TestCase):
             if record["report"]:  # 無效、交件被拒收的沒有評分，照設計沒有這個值
                 self.assertEqual(record["grader_sha256"], run.grader_digest(task, condition), path.name)
             self.assertEqual(record["setup"]["prompt_sha256"], run.digest(run.build_prompt(condition).encode()), path.name)
+            if run.has_checklist(condition):  # 改清單要另存新檔、另列條件，不能動到已經發出去的那一版
+                self.assertEqual(record["setup"]["checklist_sha256"],
+                                 run.digest(run.checklist_of(condition).read_bytes()), path.name)
+
+
+class ChecklistVersions(unittest.TestCase):
+    """新版清單是看過結果才改的，另列條件；和舊版條件只差清單的內容。"""
+
+    PAIRS = (("with_checklist", "with_checklist_v2"), ("no_cases_with_checklist", "no_cases_with_checklist_v2"))
+
+    def test_only_the_checklist_content_differs(self):
+        for old, new in self.PAIRS:
+            with self.subTest(new):
+                before, after = run.task_files(TASK, old), run.task_files(TASK, new)
+                self.assertEqual({n for n in before.keys() | after.keys() if before.get(n) != after.get(n)},
+                                 {run.CHECKLIST.name})
+                self.assertEqual(run.build_prompt(old), run.build_prompt(new))
+                self.assertEqual(run.has_cases(old), run.has_cases(new))
+                a, b = (run.setup_of(TASK, c, {}, "x") for c in (old, new))
+                self.assertEqual({k for k in a if a[k] != b[k]}, {"checklist_sha256"})
+                self.assertEqual(run.task_digest(TASK, old), run.task_digest(TASK, new))
+                self.assertEqual(run.grader_digest(TASK, old), run.grader_digest(TASK, new))
+
+    def test_only_item_11_changed(self):
+        before, after = (p.read_text(encoding="utf-8").splitlines() for p in (run.CHECKLIST, run.CHECKLIST_V2))
+        self.assertEqual(len(before), len(after))
+        changed = [(old, new) for old, new in zip(before, after) if old != new]
+        self.assertEqual(len(changed), 1)
+        self.assertTrue(all(line.startswith("11. ") for line in changed[0]))
+        self.assertIn("跳過數字前面的空白", changed[0][1])
+        self.assertNotIn("跳過", changed[0][0])
+
+    def test_new_conditions_are_not_in_the_old_pairs(self):
+        self.assertEqual(run.CONDITION_PAIRS, {"both": ("baseline", "with_checklist"),
+                                               "both_no_cases": ("no_cases", "no_cases_with_checklist")})
+        for condition in run.CONDITIONS:
+            self.assertEqual(run.checklist_of(condition) is not None, "with_checklist" in condition, condition)
 
 
 class Handout(Case):

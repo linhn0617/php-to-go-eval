@@ -42,9 +42,12 @@ CONFIG_DIR = Path(os.environ.get("CLAUDE_CONFIG_DIR") or HOME / ".claude")
 RUNS = REPO / "runs"
 PRIVATE = REPO / "private" / "runs"  # 原始輸出，不進版控
 CHECKLIST = REPO / "checklist" / "php-go-differences.md"
+# 第 11 條補上「PHP 會跳過數字前面的空白」的版本。看過結果才改的，所以舊版留著當原本的條件，新版另列條件。
+CHECKLIST_V2 = REPO / "checklist" / "php-go-differences-v2.md"
 
-CONDITIONS = ("baseline", "with_checklist", "no_cases", "no_cases_with_checklist")
-CONDITION_PAIRS = {"both": CONDITIONS[:2], "both_no_cases": CONDITIONS[2:]}  # 每一對只差在有沒有清單
+CONDITIONS = ("baseline", "with_checklist", "no_cases", "no_cases_with_checklist",
+              "with_checklist_v2", "no_cases_with_checklist_v2")
+CONDITION_PAIRS = {"both": CONDITIONS[:2], "both_no_cases": CONDITIONS[2:4]}  # 每一對只差在有沒有清單
 MODELS = ("sonnet", "haiku", "opus")  # 別名；實際模型以紀錄的 models_seen 為準
 TIMEOUT_SECONDS = 1800
 MAX_RUN_USD = 2.0
@@ -140,8 +143,15 @@ def new_root():
     return root
 
 
+def checklist_of(condition):
+    """這個條件附的清單檔；不附清單時是 None。新舊版交給受測者時檔名相同，提示詞也相同，只有內容不同。"""
+    if condition.endswith("with_checklist_v2"):
+        return CHECKLIST_V2
+    return CHECKLIST if condition.endswith("with_checklist") else None
+
+
 def has_checklist(condition):
-    return condition.endswith("with_checklist")
+    return checklist_of(condition) is not None
 
 
 def has_cases(condition):
@@ -179,7 +189,7 @@ def task_files(task, condition):
     if not has_cases(condition):
         files = without_cases(files)
     if has_checklist(condition):
-        files[CHECKLIST.name] = CHECKLIST.read_bytes()
+        files[CHECKLIST.name] = checklist_of(condition).read_bytes()
     return files
 
 
@@ -368,7 +378,7 @@ def setup_of(task, condition, launch, cli_version):
     return {
         "prompt_sha256": digest(build_prompt(condition).encode()),
         "task_sha256": task_digest(task, condition),
-        "checklist_sha256": digest(CHECKLIST.read_bytes()) if has_checklist(condition) else None,
+        "checklist_sha256": digest(checklist_of(condition).read_bytes()) if has_checklist(condition) else None,
         "launch_sha256": digest(launch),
         "cli_version": cli_version,
     }
@@ -1171,7 +1181,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--task", action="append", required=True, choices=[*grade.TASKS, "all"], help="題號，可重複")
     parser.add_argument("--condition", choices=[*CONDITIONS, *CONDITION_PAIRS], default="baseline",
-                        help="both 是附公開案例的兩種，both_no_cases 是不附的兩種")
+                        help="both 是附公開案例的兩種，both_no_cases 是不附的兩種；_v2 是附新版清單，一次跑一種")
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--runs", type=int, default=1, help="每題每條件要有幾次；已完成的跳過")
     mode = parser.add_mutually_exclusive_group()

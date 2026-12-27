@@ -32,3 +32,13 @@
 | 25 | php/function.urlencode 、php/function.rawurlencode | pkg/net/url | Go 由作者、PHP 由獨立驗收實跑 |
 
 第 3、5、6、12、23 條（請求間狀態、strpos、物件共用、純量轉字串、HTML 跳脫）由不知道實驗題目的驗收者建議收入。
+
+## 新版清單（`php-go-differences-v2.md`，2026-12-27）
+
+只改第 11 條：補上「PHP 會跳過數字前面的空白」。這是看過作答結果才改的（兩次未通過都錯在這個行為），所以舊版原檔不動、繼續當原本的條件，新版另列條件 `with_checklist_v2`、`no_cases_with_checklist_v2`，交給受測者時檔名與提示詞都和舊版相同。
+
+| 條 | PHP 出處 | Go 出處 | 實跑 |
+|---|---|---|---|
+| 11（新增的部分） | php/language.types.numeric-strings（前導空白的定義；8.0 起允許結尾空白） | pkg/strconv | 兩端：PHP 8.4.29 同一個容器實跑 `" 42"`、`"\t42"`、`"\n42"`、`"\r42"`、`"\v42"`、`"\f42"`、`"42 "`、`" 1.5"` 的 `(int)`、`(float)`、`is_numeric`，結果與條文相同；開頭是 NUL 或不換行空白（U+00A0）時不跳過，得 0。Go 1.27.5 的 `strconv.Atoi`、`ParseFloat` 對 `" 42"`、`"42 "`、`" 1.5"`、`"12abc"` 都回錯誤 |
+
+例值 `" 42"`、`" 1.5"` 刻意不用任何一題的隱藏輸入。
