@@ -292,7 +292,9 @@ class Sandbox:
             "--memory", CONTAINER_MEMORY, "--memory-swap", CONTAINER_MEMORY, "--pids-limit", "64",
             "--cpus", CONTAINER_CPUS,
             "--ulimit", "core=0", "--workdir", "/",
-            *(part for d in MASKED for part in ("--tmpfs", f"/{d}:ro,size=4k,mode=555")),
+            # /etc 不能掛成唯讀：Docker 要在裡面放 hostname、hosts、resolv.conf，OrbStack 2.3.2 起掛唯讀會讓容器起不來。
+            # 權限 555 加上非 root、沒有任何 capability，受測程式一樣寫不進去。
+            *(part for d in MASKED for part in ("--tmpfs", f"/{d}:{'' if d == 'etc' else 'ro,'}size=4k,mode=555")),
             "--mount", f"type=bind,src={binary},dst=/runner,readonly",
             "--entrypoint", "/runner", IMAGE, f"{timeout:g}s",
         ]
