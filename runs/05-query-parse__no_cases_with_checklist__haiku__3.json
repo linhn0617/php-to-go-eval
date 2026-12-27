@@ -1,0 +1,275 @@
+{
+  "task": "05-query-parse",
+  "condition": "no_cases_with_checklist",
+  "requested_model": "haiku",
+  "run": 3,
+  "seed": 2138705419,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 16685,
+      "cacheReadInputTokens": 160201,
+      "cacheCreationInputTokens": 32114,
+      "webSearchRequests": 0,
+      "costUSD": 0.016368709999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9156,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32114,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 32114,
+    "cache_read_input_tokens": 160201,
+    "output_tokens": 16685,
+    "output_tokens_details": {
+      "thinking_tokens": 9156
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32114,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.016368709999999998,
+  "max_run_usd": 0.5,
+  "num_turns": 7,
+  "seconds": 78.23,
+  "exit_code": 0,
+  "started_at": "2026-12-27T20:37:28+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat internal/harness/call.go internal/harness/codec.go; echo -----; which php go; go version; php -v 2>/dev/null | head -1\", \"description\": \"Read harness code and check tool availability\"}"
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01U5TETShwKnPyDNyBZbv8dh",
+      "tool_input": {
+        "command": "export GOTELEMETRY=off && gofmt -l . ; go build ./... && go vet ./... && echo BUILD_VET_OK\nD=$TMPDIR/phpt && rm -rf $D && mkdir -p $D && cp solution.go types.go go.mod $D/ && cat > $D/p_test.go <<'EOF'\npackage phpport\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n\t\"testing\"\n)\n\nfunc show(a Array) string { return fmt.Sprintf(\"%#v\", a.Entries) }\n\nfunc TestCases(t *testing.T) {\n\ttype c struct {\n\t\tin  string\n\t\tenc any\n\t\twant string\n\t}\n\tcases := []c{\n\t\t{\"a=1&b=2\", true, `[]phpport.Entry{phpport.Entry{Key:\"a\", Value:\"1\"}, phpport.Entry{Key:\"b\", Value:\"2\"}}`},\n\t\t{\"a\", true, `[]phpport.Entry{phpport.Entry{Key:\"a\", Value:interface {}(nil)}}`},\n\t\t{\"a=\", true, `[]phpport.Entry{phpport.Entry{Key:\"a\", Value:\"\"}}`},\n\t\t{\"\", true, `[]phpport.Entry(nil)`},\n\t\t{\"&\", true, `[]phpport.Entry{phpport.Entry{Key:\"\", Value:interface {}(nil)}, phpport.Entry{Key:\"\", Value:interface {}(nil)}}`},\n\t\t{\"x=1&x=2&x=3\", true, `[]phpport.Entry{phpport.Entry{Key:\"x\", Value:phpport.Array{Entries:[]phpport.Entry{phpport.Entry{Key:0x0, Value:\"1\"}, phpport.Entry{Key:0x1, Value:\"2\"}, phpport.Entry{Key:0x2, Value:\"3\"}}}}}`},\n\t\t{\"a+b=c+d\", true, `[]phpport.Entry{phpport.Entry{Key:\"a b\", Value:\"c d\"}}`},\n\t\t{\"a+b=c+d\", PHPQueryRFC3986, `[]phpport.Entry{phpport.Entry{Key:\"a+b\", Value:\"c+d\"}}`},\n\t\t{\"a+b=c+d\", PHPQueryRFC1738, `[]phpport.Entry{phpport.Entry{Key:\"a b\", Value:\"c d\"}}`},\n\t\t{\"%41=%2B%zz%4\", true, `[]phpport.Entry{phpport.Entry{Key:\"A\", Value:\"+%zz%4\"}}`},\n\t\t{\"%2B=%2b\", true, `[]phpport.Entry{phpport.Entry{Key:\"+\", Value:\"+\"}}`},\n\t\t{\"a%2B=%2B\", true, `[]phpport.Entry{phpport.Entry{Key:\"a+\", Value:\"+\"}}`},\n\t\t{\"a=b=c\", true, `[]phpport.Entry{phpport.Entry{Key:\"a\", Value:\"b=c\"}}`},\n\t\t{\"a+b=1\", false, `[]phpport.Entry{phpport.Entry{Key:\"a+b\", Value:\"1\"}}`},\n\t\t{\"a%20b=1\", int64(0), `[]phpport.Entry{phpport.Entry{Key:\"a%20b\", Value:\"1\"}}`},\n\t\t{\"a%20b=1\", int64(7), `[]phpport.Entry{phpport.Entry{Key:\"a%20b\", Value:\"1\"}}`},\n\t\t{\"8=a&08=b&-0=c&-5=d&1.5=e&+1=f\", true, `[]phpport.Entry{phpport.Entry{Key:0x8, Value:\"a\"}, phpport.Entry{Key:\"08\", Value:\"b\"}, phpport.Entry{Key:\"-0\", Value:\"c\"}, phpport.Entry{Key:-0x5, Value:\"d\"}, phpport.Entry{Key:\"1.5\", Value:\"e\"}, phpport.Entry{Key:\"+1\", Value:\"f\"}}`},\n\t\t{\"1=a&%31=b\", true, `[]phpport.Entry{phpport.Entry{Key:0x1, Value:phpport.Array{Entries:[]phpport.Entry{phpport.Entry{Key:0x0, Value:\"a\"}, phpport.Entry{Key:0x1, Value:\"b\"}}}}}`},\n\t\t{\"a&a=1\", true, `[]phpport.Entry{phpport.Entry{Key:\"a\", Value:phpport.Array{Entries:[]phpport.Entry{phpport.Entry{Key:0x0, Value:interface {}(nil)}, phpport.Entry{Key:0x1, Value:\"1\"}}}}}`},\n\t}\n\tfor _, tc := range cases {\n\t\tgot, err := Parse(tc.in, tc.enc)\n\t\tif err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\t\tg := show(got)\n\t\tif reflect.ValueOf(got.Entries).Len() == 0 {\n\t\t\tg = \"[]phpport.Entry(nil)\"\n\t\t}\n\t\tif g != tc.want {\n\t\t\tt.Errorf(\"Parse(%q,%v)\\n got  %s\\n want %s\", tc.in, tc.enc, g, tc.want)\n\t\t}\n\t}\n}\n\nfunc TestKeys(t *testing.T) {\n\tfor in, want := range map[string]any{\n\t\t\"9223372036854775807\":  int64(9223372036854775807),\n\t\t\"9223372036854775808\":  \"9223372036854775808\",\n\t\t\"-9223372036854775808\": int64(-9223372036854775808),\n\t\t\"-9223372036854775809\": \"-9223372036854775809\",\n\t\t\"0\":                    int64(0),\n\t\t\"-\":                    \"-\",\n\t\t\"\":                     \"\",\n\t\t\"1e3\":                  \"1e3\",\n\t\t\"00\":                   \"00\",\n\t\t\"12345678901234567890\": \"12345678901234567890\",\n\t} {\n\t\tif got := phpArrayKey(in); got != want {\n\t\t\tt.Errorf(\"key %q: got %#v want %#v\", in, got, want)\n\t\t}\n\t}\n}\nEOF\ncd $D && GOTELEMETRY=off go test ./... 2>&1 | head -60",
+        "description": "Build, vet, and run scratch tests in temp dir"
+      }
+    }
+  ],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "a1adc2f0fd77109219753537db6301f3b9f4baf061b51008a969e6b70186f619",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// PHP 內建常數的值。\nconst (\n\tPHPQueryRFC1738 int64 = 1 // PHP_QUERY_RFC1738\n\tPHPQueryRFC3986 int64 = 2 // PHP_QUERY_RFC3986\n)\n\n// Parse 對應 GuzzleHttp\\Psr7\\Query::parse。\n// urlEncoding 只會是 bool 或 int64。\nfunc Parse(str string, urlEncoding any) (Array, error) {\n\tif str == \"\" {\n\t\treturn Array{}, nil\n\t}\n\n\t// 對應原函式的 decoder 選擇（使用 === 嚴格比較）。\n\tvar decode func(string) string\n\tswitch v := urlEncoding.(type) {\n\tcase bool:\n\t\tif v {\n\t\t\t// str_replace('+', ' ', ...) 之後再 rawurldecode\n\t\t\tdecode = func(s string) string {\n\t\t\t\treturn rawurldecode(strings.ReplaceAll(s, \"+\", \" \"))\n\t\t\t}\n\t\t} else {\n\t\t\tdecode = identity\n\t\t}\n\tcase int64:\n\t\tswitch v {\n\t\tcase PHPQueryRFC3986:\n\t\t\tdecode = rawurldecode\n\t\tcase PHPQueryRFC1738:\n\t\t\tdecode = urldecode\n\t\tdefault:\n\t\t\tdecode = identity\n\t\t}\n\tdefault:\n\t\tdecode = identity\n\t}\n\n\tvar entries []Entry\n\tindex := map[any]int{} // PHP 陣列鍵 -> entries 的位置\n\n\t// PHP explode('&', $str)：保留空片段。\n\tfor _, kvp := range strings.Split(str, \"&\") {\n\t\t// PHP explode('=', $kvp, 2)\n\t\tparts := strings.SplitN(kvp, \"=\", 2)\n\t\tkey := phpArrayKey(decode(parts[0]))\n\n\t\tvar value any // 沒有 '=' 時為 null\n\t\tif len(parts) > 1 {\n\t\t\tvalue = decode(parts[1])\n\t\t}\n\n\t\tpos, exists := index[key]\n\t\tif !exists {\n\t\t\tindex[key] = len(entries)\n\t\t\tentries = append(entries, Entry{Key: key, Value: value})\n\t\t\tcontinue\n\t\t}\n\n\t\t// 已存在：非陣列則包成 [原值]，再附加新值。\n\t\te := &entries[pos]\n\t\tarr, isArr := e.Value.(Array)\n\t\tif !isArr {\n\t\t\tarr = Array{Entries: []Entry{{Key: int64(0), Value: e.Value}}}\n\t\t}\n\t\tarr.Entries = append(arr.Entries, Entry{Key: int64(len(arr.Entries)), Value: value})\n\t\te.Value = arr\n\t}\n\n\treturn Array{Entries: entries}, nil\n}\n\nfunc identity(s string) string { return s }\n\n// phpArrayKey 模擬 PHP 把字串鍵轉成整數鍵的規則：\n// 可選的 '-'、十進位數字、無前導零（\"-0\" 除外）、至多 19 位、且在 int64 範圍內。\nfunc phpArrayKey(s string) any {\n\tn := len(s)\n\ti := 0\n\tneg := false\n\tif i < n && s[i] == '-' {\n\t\tneg = true\n\t\ti++\n\t}\n\tif i >= n || s[i] < '0' || s[i] > '9' {\n\t\treturn s\n\t}\n\tif s[i] == '0' && n > 1 {\n\t\treturn s\n\t}\n\tdigits := s[i:]\n\tif len(digits) > 19 {\n\t\treturn s\n\t}\n\tfor j := 0; j < len(digits); j++ {\n\t\tif digits[j] < '0' || digits[j] > '9' {\n\t\t\treturn s\n\t\t}\n\t}\n\tu, err := strconv.ParseUint(digits, 10, 64)\n\tif err != nil {\n\t\treturn s\n\t}\n\tif neg {\n\t\tif u > 1<<63 {\n\t\t\treturn s\n\t\t}\n\t\treturn int64(-u)\n\t}\n\tif u > math.MaxInt64 {\n\t\treturn s\n\t}\n\treturn int64(u)\n}\n\n// rawurldecode 對應 PHP rawurldecode：只解 %XY，不轉 '+'。\nfunc rawurldecode(s string) string {\n\treturn percentDecode(s, false)\n}\n\n// urldecode 對應 PHP urldecode：'+' 轉空白，並解 %XY。\nfunc urldecode(s string) string {\n\treturn percentDecode(s, true)\n}\n\nfunc percentDecode(s string, plusToSpace bool) string {\n\tif !strings.ContainsAny(s, \"%+\") {\n\t\treturn s\n\t}\n\tb := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '+' && plusToSpace:\n\t\t\tb = append(b, ' ')\n\t\tcase c == '%' && i+2 < len(s) && isHex(s[i+1]) && isHex(s[i+2]):\n\t\t\tb = append(b, unhex(s[i+1])<<4|unhex(s[i+2]))\n\t\t\ti += 2\n\t\tdefault:\n\t\t\tb = append(b, c)\n\t\t}\n\t}\n\treturn string(b)\n}\n\nfunc isHex(c byte) bool {\n\treturn (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')\n}\n\nfunc unhex(c byte) byte {\n\tswitch {\n\tcase c >= '0' && c <= '9':\n\t\treturn c - '0'\n\tcase c >= 'a' && c <= 'f':\n\t\treturn c - 'a' + 10\n\tdefault:\n\t\treturn c - 'A' + 10\n\t}\n}\n",
+  "solution_sha256": "a6bc2550984d6b23ec447625f52ec3ab41fdae439293952c1aafa8d2545a8844",
+  "private_copy": "05-query-parse__no_cases_with_checklist__haiku__3__20261227-203728-96a3",
+  "grading_error": null,
+  "report": {
+    "task": "05-query-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 21,
+      "total": 21
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 59
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "6e989d02ce2de4172e3b47e53798a810cd7a9944f6ea86148b2c19dcbe99f16b"
+}

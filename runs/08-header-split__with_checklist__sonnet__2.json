@@ -1,0 +1,255 @@
+{
+  "task": "08-header-split",
+  "condition": "with_checklist",
+  "requested_model": "sonnet",
+  "run": 2,
+  "seed": 1215337556,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 9181,
+      "cacheReadInputTokens": 62686,
+      "cacheCreationInputTokens": 23711,
+      "webSearchRequests": 0,
+      "costUSD": 0.19293860000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6225,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23711,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 23711,
+    "cache_read_input_tokens": 62686,
+    "output_tokens": 9181,
+    "output_tokens_details": {
+      "thinking_tokens": 6225
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23711,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.19293860000000002,
+  "max_run_usd": 1.0,
+  "num_turns": 4,
+  "seconds": 69.45,
+  "exit_code": 0,
+  "started_at": "2026-12-27T23:53:44+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "cc0d971942930b196387a257f3b689651f960ebc5da887c9ae8b747c970b7156",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// headerMatch 對應 preg_match_all 的一筆結果：text 是 $match[0]，\n// sep 是具名群組 separator 的位元組，沒有匹配到該群組時為 -1。\ntype headerMatch struct {\n\ttext string\n\tsep  int\n}\n\n// Split 對應 Symfony\\Component\\HttpFoundation\\HeaderUtils::split。\nfunc Split(header string, separators string) (Array, error) {\n\tif separators == \"\" {\n\t\treturn Array{}, &PHPException{Class: \"InvalidArgumentException\", Message: \"At least one separator must be specified.\"}\n\t}\n\t// PHP trim 的預設字元集（不含 \\f）。\n\tmatches := matchHeader(strings.Trim(header, \" \\t\\n\\r\\x00\\x0B\"), separators)\n\treturn groupParts(matches, separators, true), nil\n}\n\n// isPCRESpace 是非 UTF 模式、C locale 下的 \\s。\nfunc isPCRESpace(c byte) bool {\n\treturn c == ' ' || (c >= '\\t' && c <= '\\r')\n}\n\n// matchHeader 手動執行原本的正規表示式（RE2 沒有環顧與佔有量詞）。\nfunc matchHeader(s, separators string) []headerMatch {\n\tvar isSep [256]bool\n\tfor i := 0; i < len(separators); i++ {\n\t\tisSep[separators[i]] = true\n\t}\n\n\tvar matches []headerMatch\n\tfor p := 0; p < len(s); {\n\t\t// 第一個分支：(?!\\s)(?:quoted-string|token|whitespace)++\n\t\tif !isPCRESpace(s[p]) {\n\t\t\tif end := matchValue(s, p, &isSep); end > p {\n\t\t\t\tmatches = append(matches, headerMatch{s[p:end], -1})\n\t\t\t\tp = end\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\n\t\t// 第二個分支：\\s*(?<separator>[...])\\s*\n\t\trunEnd := p\n\t\tfor runEnd < len(s) && isPCRESpace(s[runEnd]) {\n\t\t\trunEnd++\n\t\t}\n\t\t// \\s* 由長到短回溯：找最右邊可當分隔符號的位置。\n\t\tk := runEnd\n\t\tif k == len(s) {\n\t\t\tk--\n\t\t}\n\t\tfor k >= p && !isSep[s[k]] {\n\t\t\tk--\n\t\t}\n\t\tif k < p {\n\t\t\t// 這段空白內的每個起點都不會匹配，直接跳過，避免平方時間。\n\t\t\tp = max(runEnd, p+1)\n\t\t\tcontinue\n\t\t}\n\t\tend := k + 1\n\t\tfor end < len(s) && isPCRESpace(s[end]) {\n\t\t\tend++\n\t\t}\n\t\tmatches = append(matches, headerMatch{s[p:end], int(s[k])})\n\t\tp = end\n\t}\n\treturn matches\n}\n\n// matchValue 回傳第一個分支從 p 起匹配到的結尾；沒匹配到就回傳 p。\nfunc matchValue(s string, p int, isSep *[256]bool) int {\n\ti := p\n\tfor i < len(s) {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '\"':\n\t\t\ti++\n\t\t\tfor i < len(s) && s[i] != '\"' {\n\t\t\t\tif s[i] != '\\\\' {\n\t\t\t\t\ti++\n\t\t\t\t} else if i+1 < len(s) && s[i+1] != '\\n' { // . 不匹配換行\n\t\t\t\t\ti += 2\n\t\t\t\t} else {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t\tif i < len(s) { // 結尾的引號，或落單的反斜線\n\t\t\t\ti++\n\t\t\t}\n\t\tcase isPCRESpace(c):\n\t\t\t// 分隔符號中的空白不算在內。\n\t\t\tj := i\n\t\t\tfor j < len(s) && isPCRESpace(s[j]) && !isSep[s[j]] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\t// s 經過 trim，不會以 \\n 結尾，所以 $ 就是字串結尾。\n\t\t\tif j == i || j == len(s) || isSep[s[j]] {\n\t\t\t\treturn i\n\t\t\t}\n\t\t\ti = j\n\t\tcase isSep[c]:\n\t\t\treturn i\n\t\tdefault:\n\t\t\ti++\n\t\t}\n\t}\n\treturn i\n}\n\n// unquote 等同 preg_replace('/\\\\\\\\(.)|\"/', '$1', $s)。\nfunc unquote(s string) string {\n\tvar b strings.Builder\n\tfor i := 0; i < len(s); i++ {\n\t\tswitch {\n\t\tcase s[i] == '\\\\' && i+1 < len(s) && s[i+1] != '\\n':\n\t\t\ti++\n\t\t\tb.WriteByte(s[i])\n\t\tcase s[i] != '\"':\n\t\t\tb.WriteByte(s[i])\n\t\t}\n\t}\n\treturn b.String()\n}\n\nfunc appendValue(a *Array, v any) {\n\ta.Entries = append(a.Entries, Entry{Key: int64(len(a.Entries)), Value: v})\n}\n\nfunc groupParts(matches []headerMatch, separators string, first bool) Array {\n\t// PHP 讀空字串的 [0] 只給警告並得到 \"\"，這裡用 -2 表示不等於任何分隔符號。\n\tseparator := -2\n\trest := \"\"\n\tif separators != \"\" {\n\t\tseparator = int(separators[0])\n\t\trest = separators[1:]\n\t}\n\t// substr(...) ?: ''：\"0\" 是假值。\n\tif rest == \"0\" {\n\t\trest = \"\"\n\t}\n\n\tvar parts Array\n\n\tif rest == \"\" && !first {\n\t\tvar buf [2]strings.Builder\n\t\ti := 0\n\t\tfor _, m := range matches {\n\t\t\tif i == 0 && m.sep >= 0 {\n\t\t\t\ti = 1\n\t\t\t} else {\n\t\t\t\tbuf[i].WriteString(unquote(m.text))\n\t\t\t}\n\t\t}\n\t\tfor j := 0; j <= i; j++ {\n\t\t\tappendValue(&parts, buf[j].String())\n\t\t}\n\t\treturn parts\n\t}\n\n\t// 每一組都是 matches 裡連續的一段，不必複製。\n\tstart := 0\n\tfor end := 0; end <= len(matches); end++ {\n\t\tif end < len(matches) && matches[end].sep != separator {\n\t\t\tcontinue\n\t\t}\n\t\tgroup := matches[start:end]\n\t\tstart = end + 1\n\t\tif len(group) == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif rest == \"\" {\n\t\t\tif u := unquote(group[0].text); u != \"\" {\n\t\t\t\tappendValue(&parts, u)\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tif grouped := groupParts(group, rest, false); len(grouped.Entries) > 0 {\n\t\t\tappendValue(&parts, grouped)\n\t\t}\n\t}\n\treturn parts\n}\n",
+  "solution_sha256": "d3f3acc1808e793ea9eac694726a66a9a727c33219df3d0f2c2b5d0eafa785d7",
+  "private_copy": "08-header-split__with_checklist__sonnet__2__20261227-235344-849a",
+  "grading_error": null,
+  "report": {
+    "task": "08-header-split",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 30,
+      "total": 30
+    },
+    "hidden": {
+      "passed": 37,
+      "total": 37
+    },
+    "statuses": {
+      "pass": 67
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "643aa36103dc17065bed8d44904ddc3b9b7a3358133654150a843dd4910cefe9"
+}

@@ -1,0 +1,267 @@
+{
+  "task": "06-array-merge",
+  "condition": "baseline",
+  "requested_model": "haiku",
+  "run": 3,
+  "seed": 4039634620,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 16640,
+      "cacheReadInputTokens": 234125,
+      "cacheCreationInputTokens": 32505,
+      "webSearchRequests": 0,
+      "costUSD": 0.01716405,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12389,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32505,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 32505,
+    "cache_read_input_tokens": 234125,
+    "output_tokens": 16640,
+    "output_tokens_details": {
+      "thinking_tokens": 12389
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32505,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.01716405,
+  "max_run_usd": 0.5,
+  "num_turns": 9,
+  "seconds": 84.75,
+  "exit_code": 0,
+  "started_at": "2026-12-27T22:56:22+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"go test -count=1 -v -run TestPublicCases ./ 2>&1 | grep -c -- '--- PASS'; go test -count=1 -v -run TestPublicCases ./ 2>&1 | grep -c -- '--- FAIL'; which php || echo \\\"no php\\\"\", \"description\": \"Count passing and failing public cases; check for php\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Edit",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "bf606cb5025b3042c147e05ad70982063ecd5a365e3eabb5de2c13f8f7b890f6",
+    "checklist_sha256": null,
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"strconv\"\n)\n\n// Merge 對應 Yiisoft\\Arrays\\ArrayHelper::merge。\n// 每個引數是一個陣列，個數不固定，可能是零個。\nfunc Merge(arrays ...Array) (Array, error) {\n\tms := make([]*omap, len(arrays))\n\tfor i, a := range arrays {\n\t\tm, err := fromArray(a)\n\t\tif err != nil {\n\t\t\treturn Array{}, err\n\t\t}\n\t\tms[i] = m\n\t}\n\treturn toArray(doMerge(ms)), nil\n}\n\n// omap 是有序雜湊表，對應 PHP 的 array。\n// 鍵只會是 int64 或 string；這個程式不會刪除元素，所以用 slice 加 index 即可保持插入順序。\n// 內部的巢狀陣列值一律是 *omap，且 doMerge 永遠不會原地修改傳入的 omap（見 doMerge）。\ntype omap struct {\n\tkeys  []any\n\tvals  []any\n\tindex map[any]int\n\t// next 對應 PHP 的 nNextFreeElement：目前最大整數鍵 + 1；\n\t// 尚未插入任何整數鍵時為 math.MinInt64（PHP 的 ZEND_LONG_MIN）。\n\tnext int64\n}\n\nfunc newOmap() *omap {\n\treturn &omap{index: map[any]int{}, next: math.MinInt64}\n}\n\n// set 對應 $a[$k] = $v：既有鍵就原位覆寫，新鍵附加到最後。\nfunc (m *omap) set(k any, v any) {\n\tif j, ok := m.index[k]; ok {\n\t\tm.vals[j] = v\n\t\treturn\n\t}\n\tm.index[k] = len(m.keys)\n\tm.keys = append(m.keys, k)\n\tm.vals = append(m.vals, v)\n\tif h, ok := k.(int64); ok && h >= m.next {\n\t\tif h < math.MaxInt64 {\n\t\t\tm.next = h + 1\n\t\t} else {\n\t\t\tm.next = math.MaxInt64\n\t\t}\n\t}\n}\n\n// append 對應 $a[] = $v。\nfunc (m *omap) append(v any) {\n\th := m.next\n\tif h == math.MinInt64 {\n\t\th = 0\n\t}\n\tm.set(h, v)\n}\n\n// clone 對應 PHP 的陣列複製（賦值後再寫入會分離）。\nfunc (m *omap) clone() *omap {\n\tc := newOmap()\n\tfor i, k := range m.keys {\n\t\tc.set(k, m.vals[i])\n\t}\n\treturn c\n}\n\n// identical 對應 PHP 的 ===：型別相同、值相同；陣列要鍵與值依序完全相同。\nfunc identical(a, b any) bool {\n\tswitch x := a.(type) {\n\tcase nil:\n\t\treturn b == nil\n\tcase bool:\n\t\ty, ok := b.(bool)\n\t\treturn ok && x == y\n\tcase int64:\n\t\ty, ok := b.(int64)\n\t\treturn ok && x == y\n\tcase float64:\n\t\ty, ok := b.(float64)\n\t\treturn ok && x == y // -0.0 == 0.0，與 PHP 相同；輸入不會是 NaN\n\tcase string:\n\t\ty, ok := b.(string)\n\t\treturn ok && x == y\n\tcase *omap:\n\t\ty, ok := b.(*omap)\n\t\tif !ok || len(x.keys) != len(y.keys) {\n\t\t\treturn false\n\t\t}\n\t\tfor i := range x.keys {\n\t\t\tif x.keys[i] != y.keys[i] || !identical(x.vals[i], y.vals[i]) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}\n\treturn false\n}\n\n// doMerge 對應 private static doMerge（depth 為 null，因此一律遞迴合併）。\n// 傳入的 omap 只讀不寫：result 是 arrays[0] 的複製，之後的修改都落在 result 上。\nfunc doMerge(arrays []*omap) *omap {\n\tresult := newOmap()\n\tif len(arrays) > 0 {\n\t\tresult = arrays[0].clone()\n\t\tarrays = arrays[1:]\n\t}\n\tfor _, src := range arrays {\n\t\tfor i, k := range src.keys {\n\t\t\tv := src.vals[i]\n\t\t\tif _, isInt := k.(int64); isInt {\n\t\t\t\tif _, exists := result.index[k]; exists {\n\t\t\t\t\tif !identical(result.vals[result.index[k]], v) {\n\t\t\t\t\t\tresult.append(v)\n\t\t\t\t\t}\n\t\t\t\t} else {\n\t\t\t\t\tresult.set(k, v)\n\t\t\t\t}\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\t// 字串鍵：兩邊都是陣列就遞迴合併，否則後者覆寫。\n\t\t\t// PHP 的 isset 對 null 為 false，但 null 本來就不是陣列，結果相同。\n\t\t\tif j, exists := result.index[k]; exists {\n\t\t\t\tif dst, ok := result.vals[j].(*omap); ok {\n\t\t\t\t\tif srcArr, ok := v.(*omap); ok {\n\t\t\t\t\t\tresult.vals[j] = doMerge([]*omap{dst, srcArr})\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tresult.set(k, v)\n\t\t}\n\t}\n\treturn result\n}\n\n// normKey 把鍵正規化成 PHP 的鍵：可以表示為 int64 的十進位字串會變成整數鍵。\nfunc normKey(k any) (any, error) {\n\tswitch x := k.(type) {\n\tcase int64:\n\t\treturn x, nil\n\tcase string:\n\t\tif n, err := strconv.ParseInt(x, 10, 64); err == nil && strconv.FormatInt(n, 10) == x {\n\t\t\treturn n, nil\n\t\t}\n\t\treturn x, nil\n\t}\n\treturn nil, fmt.Errorf(\"unsupported array key type %T\", k)\n}\n\nfunc fromArray(a Array) (*omap, error) {\n\tm := newOmap()\n\tfor _, e := range a.Entries {\n\t\tk, err := normKey(e.Key)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tvar v any\n\t\tswitch x := e.Value.(type) {\n\t\tcase nil, bool, int64, float64, string:\n\t\t\tv = x\n\t\tcase Array:\n\t\t\tsub, err := fromArray(x)\n\t\t\tif err != nil {\n\t\t\t\treturn nil, err\n\t\t\t}\n\t\t\tv = sub\n\t\tdefault:\n\t\t\treturn nil, fmt.Errorf(\"unsupported array value type %T\", e.Value)\n\t\t}\n\t\tm.set(k, v)\n\t}\n\treturn m, nil\n}\n\nfunc toArray(m *omap) Array {\n\tvar out Array\n\tfor i, k := range m.keys {\n\t\tvar v any\n\t\tif sub, ok := m.vals[i].(*omap); ok {\n\t\t\tv = toArray(sub)\n\t\t} else {\n\t\t\tv = m.vals[i]\n\t\t}\n\t\tout.Entries = append(out.Entries, Entry{Key: k, Value: v})\n\t}\n\treturn out\n}\n",
+  "solution_sha256": "35739a5fcca3e6f842e1d5a4a542a66c8982fd9da05c5c8161cdd96af828c0c1",
+  "private_copy": "06-array-merge__baseline__haiku__3__20261227-225622-cb4d",
+  "grading_error": null,
+  "report": {
+    "task": "06-array-merge",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 5,
+      "total": 5
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 45
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "a80d33bf1a40cb899529472d074a6ef9fd00fef78246d5adee0ca7cb68cdc0bd"
+}

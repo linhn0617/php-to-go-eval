@@ -1,0 +1,256 @@
+{
+  "task": "07-format-time",
+  "condition": "baseline",
+  "requested_model": "haiku",
+  "run": 3,
+  "seed": 4039634620,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 20884,
+      "cacheReadInputTokens": 136418,
+      "cacheCreationInputTokens": 35430,
+      "webSearchRequests": 0,
+      "costUSD": 0.01889338,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 17426,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 35430,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 35430,
+    "cache_read_input_tokens": 136418,
+    "output_tokens": 20884,
+    "output_tokens_details": {
+      "thinking_tokens": 17426
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35430,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.01889338,
+  "max_run_usd": 0.5,
+  "num_turns": 6,
+  "seconds": 98.39,
+  "exit_code": 0,
+  "started_at": "2026-12-27T23:21:34+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "12597277847c6fccc4e94f8c51ef2a8354240b7b60a37971a3e4e91fb63ca79a",
+    "checklist_sha256": null,
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// FormatTime 對應 Symfony\\Component\\Console\\Helper\\Helper::formatTime。\n// secs 只會是 int64（PHP int）或 float64（PHP float）。\nfunc FormatTime(secs any, precision int64) (string, error) {\n\tvar ms int64\n\tswitch v := secs.(type) {\n\tcase int64:\n\t\tms = v * 1000\n\tcase float64:\n\t\t// PHP 的 (int) 截斷小數部分；題目保證不會超出 int64 範圍。\n\t\tms = int64(v * 1000)\n\tdefault:\n\t\treturn \"\", &PHPException{Class: \"TypeError\", Message: \"formatTime(): Argument #1 ($secs) must be of type int|float\"}\n\t}\n\n\tif ms == 0 {\n\t\treturn \"< 1 ms\", nil\n\t}\n\n\ttype piece struct {\n\t\tidx  int64\n\t\ttext string\n\t}\n\tvar times []piece // 依插入順序（即 idx 遞增）排列，與 PHP 陣列相同\n\n\tfor i := int64(0); i < int64(len(timeFormats)); i++ {\n\t\tvar milliSeconds int64\n\t\tif i+1 < int64(len(timeFormats)) {\n\t\t\tmilliSeconds = ms % timeFormats[i+1].ms\n\t\t} else {\n\t\t\tmilliSeconds = ms\n\t\t}\n\n\t\t// unset($times[$index - $precision])。整數減法溢位時 PHP 會變成 float 鍵，\n\t\t// 而超出 int 範圍的 float 鍵轉換後不會落在 0..4，所以這裡直接略過。\n\t\tif k, ok := phpSubKey(i, precision); ok {\n\t\t\tfor j := range times {\n\t\t\t\tif times[j].idx == k {\n\t\t\t\t\ttimes = append(times[:j], times[j+1:]...)\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif milliSeconds == 0 {\n\t\t\tcontinue\n\t\t}\n\n\t\ttext := phpDivide(milliSeconds, timeFormats[i].ms) + \" \" + timeFormats[i].name\n\t\ttimes = append(times, piece{idx: i, text: text})\n\n\t\tif ms == milliSeconds {\n\t\t\tbreak\n\t\t}\n\t\tms -= milliSeconds\n\t}\n\n\t// implode(', ', array_reverse($times))\n\tparts := make([]string, 0, len(times))\n\tfor j := len(times) - 1; j >= 0; j-- {\n\t\tparts = append(parts, times[j].text)\n\t}\n\treturn strings.Join(parts, \", \"), nil\n}\n\ntype timeFormat struct {\n\tms   int64\n\tname string\n}\n\n// static $timeFormats\nvar timeFormats = [...]timeFormat{\n\t{1, \"ms\"},\n\t{1000, \"s\"},\n\t{60000, \"min\"},\n\t{3600000, \"h\"},\n\t{86400000, \"d\"},\n}\n\n// phpSubKey 計算 $index - $precision 作為陣列鍵。\n// 不溢位時回傳 (結果, true)；溢位時 PHP 得到超出 int64 範圍的 float，\n// 轉成鍵後不會是 0..4 的任何值，回傳 false。\nfunc phpSubKey(index, precision int64) (int64, bool) {\n\tif precision < index-math.MaxInt64 {\n\t\treturn 0, false\n\t}\n\treturn index - precision, true\n}\n\n// phpDivide 對應 PHP 的 $a / $b 再用字串連接：整除時為整數，否則為 float。\nfunc phpDivide(a, b int64) string {\n\tif b != 0 && a%b == 0 {\n\t\treturn strconv.FormatInt(a/b, 10)\n\t}\n\treturn phpFloatString(float64(a) / float64(b))\n}\n\n// phpFloatString 對應 PHP 8 的 float 轉字串（precision=14，等同 %.14G 且 PHP 格式）。\nfunc phpFloatString(f float64) string {\n\tif math.IsNaN(f) {\n\t\treturn \"NAN\"\n\t}\n\tif math.IsInf(f, 1) {\n\t\treturn \"INF\"\n\t}\n\tif math.IsInf(f, -1) {\n\t\treturn \"-INF\"\n\t}\n\tif f == 0 {\n\t\tif math.Signbit(f) {\n\t\t\treturn \"-0\"\n\t\t}\n\t\treturn \"0\"\n\t}\n\n\tvar b strings.Builder\n\tif f < 0 {\n\t\tb.WriteByte('-')\n\t\tf = -f\n\t}\n\n\t// 取 14 位有效數字（正確捨入），去掉尾端的 0。\n\ts := strconv.FormatFloat(f, 'e', 13, 64)\n\tmant, expStr, _ := strings.Cut(s, \"e\")\n\texp, _ := strconv.Atoi(expStr)\n\tdigits := strings.TrimRight(strings.Replace(mant, \".\", \"\", 1), \"0\")\n\tif digits == \"\" {\n\t\tdigits = \"0\"\n\t}\n\tdecpt := exp + 1 // 小數點在 digits 之後的位置（與 zend_dtoa 相同）\n\n\tif (decpt < 0 && decpt < -3) || (decpt >= 0 && decpt > 14) {\n\t\t// 指數格式，例如 1.0E-5、1.0E+14\n\t\tb.WriteByte(digits[0])\n\t\tb.WriteByte('.')\n\t\tif len(digits) > 1 {\n\t\t\tb.WriteString(digits[1:])\n\t\t} else {\n\t\t\tb.WriteByte('0')\n\t\t}\n\t\te := decpt - 1\n\t\tb.WriteByte('E')\n\t\tif e < 0 {\n\t\t\tb.WriteByte('-')\n\t\t\te = -e\n\t\t} else {\n\t\t\tb.WriteByte('+')\n\t\t}\n\t\tb.WriteString(strconv.Itoa(e))\n\t\treturn b.String()\n\t}\n\n\tswitch {\n\tcase decpt <= 0:\n\t\tb.WriteString(\"0.\")\n\t\tb.WriteString(strings.Repeat(\"0\", -decpt))\n\t\tb.WriteString(digits)\n\tcase len(digits) <= decpt:\n\t\tb.WriteString(digits)\n\t\tb.WriteString(strings.Repeat(\"0\", decpt-len(digits)))\n\tdefault:\n\t\tb.WriteString(digits[:decpt])\n\t\tb.WriteByte('.')\n\t\tb.WriteString(digits[decpt:])\n\t}\n\treturn b.String()\n}\n",
+  "solution_sha256": "39926657513e7914bc224094d8efdd68f06a4def2224b6d44198feff990f5e02",
+  "private_copy": "07-format-time__baseline__haiku__3__20261227-232134-aca9",
+  "grading_error": null,
+  "report": {
+    "task": "07-format-time",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 28,
+      "total": 28
+    },
+    "hidden": {
+      "passed": 35,
+      "total": 35
+    },
+    "statuses": {
+      "pass": 63
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "b6243497f7c6e3a2eca380e105236f5ffde7a03cc8119d0a7c8d20058df54e04"
+}

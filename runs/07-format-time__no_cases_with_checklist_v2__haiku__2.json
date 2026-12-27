@@ -1,0 +1,266 @@
+{
+  "task": "07-format-time",
+  "condition": "no_cases_with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 1485881266,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 21813,
+      "cacheReadInputTokens": 176624,
+      "cacheCreationInputTokens": 34243,
+      "webSearchRequests": 0,
+      "costUSD": 0.01952274,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 18182,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34243,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 34243,
+    "cache_read_input_tokens": 176624,
+    "output_tokens": 21813,
+    "output_tokens_details": {
+      "thinking_tokens": 18182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34243,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.01952274,
+  "max_run_usd": 0.5,
+  "num_turns": 7,
+  "seconds": 110.12,
+  "exit_code": 0,
+  "started_at": "2026-12-27T21:53:49+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"gofmt -l solution.go; go build ./ 2>&1 | head -20; go vet . 2>&1 | head -20; echo \\\"build/vet exit done\\\"; which php || echo \\\"no php\\\"\", \"description\": \"Build, vet and format-check solution, and check for PHP\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "08d96afdc405cf4c59efd98d86fd399c60d5f38c2a7e6e38989866523a0e94fc",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// FormatTime 對應 Symfony\\Component\\Console\\Helper\\Helper::formatTime。\n// secs 只會是 int64（PHP int）或 float64（PHP float）。\n//\n// 幾點對照 PHP 行為的細節：\n//   - (int)($secs * 1000)：整數直接乘；浮點先乘 1000 再截斷向零，與 Go 轉型一致。\n//   - 原函式的 $secs = (int) floor($secs) 之後從未被使用，故省略（不會丟例外）。\n//   - PHP 的 % 與 Go 相同，結果符號跟隨被除數。\n//   - 每一段的 $milliSeconds 都是 $ms 的整除結果（前一段扣除後 $ms 恆為下一段除數的倍數），\n//     因此 $unitCount 恆為整數，PHP 字串化時不會出現浮點格式。\n//   - $index - $precision 若發生 int 溢位，PHP 會轉成 float，再經模運算轉回整數鍵，\n//     結果為 INT64_MIN（負數），不會命中 0..4 的鍵；Go 的 wrap-around 結果也是負數，\n//     所以直接用 int64 減法判斷即可得到相同的 unset 行為。\nfunc FormatTime(secs any, precision int64) (string, error) {\n\tvar ms int64\n\tswitch v := secs.(type) {\n\tcase int64:\n\t\tms = v * 1000\n\tcase float64:\n\t\tms = int64(v * 1000)\n\tdefault:\n\t\treturn \"\", fmt.Errorf(\"FormatTime: unsupported secs type %T\", secs)\n\t}\n\n\tif ms == 0 {\n\t\treturn \"< 1 ms\", nil\n\t}\n\n\tformats := [5]struct {\n\t\tdiv  int64\n\t\tname string\n\t}{\n\t\t{1, \"ms\"},\n\t\t{1000, \"s\"},\n\t\t{60000, \"min\"},\n\t\t{3600000, \"h\"},\n\t\t{86400000, \"d\"},\n\t}\n\n\t// $times 以 0..4 為鍵；插入順序恆為索引遞增，array_reverse 後即索引遞減。\n\tvar times [5]string\n\tvar present [5]bool\n\n\tfor index := 0; index < len(formats); index++ {\n\t\tvar milliSeconds int64\n\t\tif index+1 < len(formats) {\n\t\t\tmilliSeconds = ms % formats[index+1].div\n\t\t} else {\n\t\t\tmilliSeconds = ms\n\t\t}\n\n\t\t// isset/unset($times[$index - $precision])\n\t\tif key := int64(index) - precision; key >= 0 && key < int64(len(formats)) {\n\t\t\tpresent[key] = false\n\t\t}\n\n\t\tif milliSeconds == 0 {\n\t\t\tcontinue\n\t\t}\n\n\t\tunitCount := milliSeconds / formats[index].div\n\t\ttimes[index] = strconv.FormatInt(unitCount, 10) + \" \" + formats[index].name\n\t\tpresent[index] = true\n\n\t\tif ms == milliSeconds {\n\t\t\tbreak\n\t\t}\n\n\t\tms -= milliSeconds\n\t}\n\n\tvar parts []string\n\tfor index := len(formats) - 1; index >= 0; index-- {\n\t\tif present[index] {\n\t\t\tparts = append(parts, times[index])\n\t\t}\n\t}\n\treturn strings.Join(parts, \", \"), nil\n}\n",
+  "solution_sha256": "da6983168f224f307a50494cf73c5e9fbeec3e91b89b8e7c6af2046fd9dbe105",
+  "private_copy": "07-format-time__no_cases_with_checklist_v2__haiku__2__20261227-215349-32f2",
+  "grading_error": null,
+  "report": {
+    "task": "07-format-time",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 28,
+      "total": 28
+    },
+    "hidden": {
+      "passed": 35,
+      "total": 35
+    },
+    "statuses": {
+      "pass": 63
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "5951251c1f00db579832b6c22d3b4ff4bb96073442d23df2cd40d3827bead4b1"
+}

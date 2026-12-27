@@ -1,0 +1,266 @@
+{
+  "task": "04-truncate",
+  "condition": "baseline",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 4039634620,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 13453,
+      "cacheReadInputTokens": 158037,
+      "cacheCreationInputTokens": 26422,
+      "webSearchRequests": 0,
+      "costUSD": 0.013592670000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10624,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26422,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 26422,
+    "cache_read_input_tokens": 158037,
+    "output_tokens": 13453,
+    "output_tokens_details": {
+      "thinking_tokens": 10624
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26422,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.013592670000000001,
+  "max_run_usd": 0.5,
+  "num_turns": 7,
+  "seconds": 70.36,
+  "exit_code": 0,
+  "started_at": "2026-12-27T22:23:36+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": false,
+      "input": "{\"command\": \"command -v php || echo \\\"no php\\\"\", \"description\": \"Check whether a PHP binary is available\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "0e3f5a635ee14400dd1639981167ddd4bb92cfb4725efe30739476ab7ea0d1b1",
+    "checklist_sha256": null,
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"unicode/utf8\"\n\n// Truncate 對應 Nette\\Utils\\Strings::truncate。\n//\n// 原 PHP 流程：\n//  1. 若 length($s) > $maxLen（以 Unicode 碼位計）才截斷，否則原樣回傳。\n//  2. $maxLen -= length($append)；若結果 < 1，只回傳 $append。\n//  3. 用 preg_match 的 '#^.{1,M}(?=[\\s\\x00-/:-@\\[-`{-~])#us' 找最長前綴，\n//     其後接著的字元必須屬於「邊界集合」（pcre 的 u 修飾詞會開啟 UCP，所以 \\s 含 Unicode 空白）。\n//     找到就回傳該前綴加 $append。\n//  4. 找不到就用 mb_substr($s, 0, M) 取前 M 個碼位，加上 $append。\n//\n// 在題目範圍內（$s 最多 20000 位元組、$maxLen ≥ -1000000）原函式不會丟例外，\n// 因此這裡一律回傳 nil 錯誤。\nfunc Truncate(s string, maxLen int64, appendStr string) (string, error) {\n\trunes := []rune(s) // s 是合法 UTF-8，轉換後可以逐碼位處理\n\tn := int64(len(runes))\n\tif n <= maxLen {\n\t\treturn s, nil\n\t}\n\n\tm := maxLen - int64(utf8.RuneCountInString(appendStr))\n\tif m < 1 {\n\t\treturn appendStr, nil\n\t}\n\n\t// 正規表示式 ^.{1,m}(?=X)：貪婪匹配，k 必須 ≥ 1、k ≤ m，且位置 k 必須存在字元並屬於 X。\n\tupper := m\n\tif upper > n-1 {\n\t\tupper = n - 1\n\t}\n\tfor k := upper; k >= 1; k-- {\n\t\tif isTruncateBoundary(runes[k]) {\n\t\t\treturn string(runes[:k]) + appendStr, nil\n\t\t}\n\t}\n\n\t// 沒有符合的邊界：mb_substr($s, 0, m)。此時 m < n，索引安全。\n\treturn string(runes[:m]) + appendStr, nil\n}\n\n// isTruncateBoundary 判斷字元是否屬於字元類別 [\\s\\x00-/:-@\\[-`{-~]（UCP 模式）。\nfunc isTruncateBoundary(r rune) bool {\n\tif r < 0x80 {\n\t\t// \\x00-/ (0x00-0x2F)、:-@ (0x3A-0x40)、[-` (0x5B-0x60)、{-~ (0x7B-0x7E)；\n\t\t// 也就是 ASCII 中除了數字、英文字母與 DEL(0x7F) 以外的字元。\n\t\tif r >= '0' && r <= '9' || r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' || r == 0x7F {\n\t\t\treturn false\n\t\t}\n\t\treturn true\n\t}\n\t// UCP 的 \\s：\\p{Z} ∪ \\h ∪ \\v\n\tswitch {\n\tcase r == 0x85, r == 0xA0, r == 0x1680, r == 0x180E,\n\t\tr >= 0x2000 && r <= 0x200A,\n\t\tr == 0x2028, r == 0x2029, r == 0x202F, r == 0x205F, r == 0x3000:\n\t\treturn true\n\t}\n\treturn false\n}\n",
+  "solution_sha256": "c1df97727a9f886d78b4385baf51fc5b694f6dbfd52584fe04e80c309e9fa4f1",
+  "private_copy": "04-truncate__baseline__haiku__2__20261227-222336-4b91",
+  "grading_error": null,
+  "report": {
+    "task": "04-truncate",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 36,
+      "total": 36
+    },
+    "hidden": {
+      "passed": 37,
+      "total": 37
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "652983b25c5376dd2c027359066958d6f4a67520287d98eb5b8605a2a623955e"
+}

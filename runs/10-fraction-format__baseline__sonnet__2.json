@@ -1,0 +1,255 @@
+{
+  "task": "10-fraction-format",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 2,
+  "seed": 1215337556,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 11532,
+      "cacheReadInputTokens": 58828,
+      "cacheCreationInputTokens": 26046,
+      "webSearchRequests": 0,
+      "costUSD": 0.2254028,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7121,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26046,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26046,
+    "cache_read_input_tokens": 58828,
+    "output_tokens": 11532,
+    "output_tokens_details": {
+      "thinking_tokens": 7121
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26046,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.2254028,
+  "max_run_usd": 1.0,
+  "num_turns": 4,
+  "seconds": 81.09,
+  "exit_code": 0,
+  "started_at": "2026-12-27T23:55:44+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "b73f2c6d598f3682fda3b7f13f1540977bbe4c7870339a85450914e189d23a13",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"regexp\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nvar (\n\tnumeratorRe   = regexp.MustCompile(`[#0]+/`)\n\tdenominatorRe = regexp.MustCompile(`/[#0]+`)\n\tfloatPrefixRe = regexp.MustCompile(`^[ \\t\\n\\r\\x0B\\x0C]*([+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)`)\n)\n\n// Format 對應 PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat\\FractionFormatter::format。\n// value 只會是 nil、bool、int64、float64 或 string。\nfunc Format(value any, format string) (string, error) {\n\tshowZeroNumerator := strings.Contains(format, \"0/\")\n\tformat = numeratorRe.ReplaceAllLiteralString(format, \"?/\")\n\tformat = denominatorRe.ReplaceAllLiteralString(format, \"/?\")\n\tformat = strings.NewReplacer(`\"`, \"\", \"*\", \"\").Replace(format)\n\n\tv := toFloat(value)\n\tabsValue := math.Abs(v)\n\tsign := \"\"\n\tif v < 0 {\n\t\tsign = \"-\"\n\t}\n\tintegerPart := math.Floor(absValue)\n\n\tformatIntegerPart, denominatorPart := matchFraction(format)\n\tfixed := denominatorPart[0] != '?'\n\tvar fixedDivisor int64\n\tif fixed {\n\t\t// 超出範圍時取上限；無限大時為 0。\n\t\td, _ := strconv.ParseFloat(denominatorPart, 64)\n\t\tn, err := strconv.ParseInt(denominatorPart, 10, 64)\n\t\tif err != nil && math.IsInf(d, 0) {\n\t\t\tn = 0\n\t\t}\n\t\tfixedDivisor = n\n\t}\n\tisVulgar := !strings.Contains(formatIntegerPart, \"0\") &&\n\t\t!strings.Contains(formatIntegerPart, \"#\") &&\n\t\t!strings.HasPrefix(formatIntegerPart, \"? ?\")\n\n\tfraction := absValue - integerPart\n\tvar part, divisor int64\n\tswitch {\n\tcase fraction == 0:\n\t\tif !isVulgar && !showZeroNumerator {\n\t\t\treturn sign + floatString(integerPart), nil\n\t\t}\n\t\tpart, divisor = 0, 1\n\t\tif fixed {\n\t\t\tdivisor = fixedDivisor\n\t\t}\n\tcase fixed:\n\t\tpart, divisor = toInt(math.Round(fraction*float64(fixedDivisor))), fixedDivisor\n\tdefault:\n\t\tmaxDenominator := int64(math.MaxInt64)\n\t\tif len(denominatorPart) < 19 {\n\t\t\tmaxDenominator = 1\n\t\t\tfor range len(denominatorPart) {\n\t\t\t\tmaxDenominator *= 10\n\t\t\t}\n\t\t\tmaxDenominator--\n\t\t}\n\t\tvar err error\n\t\tpart, divisor, err = closestFraction(fraction, maxDenominator)\n\t\tif err != nil {\n\t\t\treturn \"\", err\n\t\t}\n\t}\n\n\ttail := strconv.FormatInt(part, 10) + \"/\" + strconv.FormatInt(divisor, 10)\n\twhole := floatString(integerPart)\n\tswitch {\n\tcase strings.Contains(formatIntegerPart, \"0\"):\n\t\treturn sign + whole + \" \" + tail, nil\n\tcase strings.Contains(formatIntegerPart, \"#\"):\n\t\tif integerPart == 0 {\n\t\t\treturn sign + tail, nil\n\t\t}\n\t\treturn sign + whole + \" \" + tail, nil\n\tcase strings.HasPrefix(formatIntegerPart, \"? ?\"):\n\t\tif integerPart == 0 {\n\t\t\twhole = \"\"\n\t\t}\n\t\treturn sign + whole + \" \" + tail, nil\n\t}\n\n\ttotal := float64(part) + float64(integerPart*float64(divisor))\n\treturn sign + floatString(total) + \"/\" + strconv.FormatInt(divisor, 10), nil\n}\n\n// matchFraction 等同 preg_match('/(#?.*\\?)\\/(\\?+|\\d+)/')：取第一個有符合處的行，\n// 在該行內由貪婪的 .* 決定最後一個 \"?/\"。沒有符合時回傳預設值。\nfunc matchFraction(format string) (string, string) {\n\tisDigit := func(c byte) bool { return c >= '0' && c <= '9' }\n\tfor _, line := range strings.Split(format, \"\\n\") {\n\t\tfor k := len(line) - 3; k >= 0; k-- {\n\t\t\tif line[k] != '?' || line[k+1] != '/' {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tstart := k + 2\n\t\t\tend := start\n\t\t\tif line[start] == '?' {\n\t\t\t\tfor end < len(line) && line[end] == '?' {\n\t\t\t\t\tend++\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tfor end < len(line) && isDigit(line[end]) {\n\t\t\t\t\tend++\n\t\t\t\t}\n\t\t\t}\n\t\t\tif end > start {\n\t\t\t\treturn line[:k+1], line[start:end]\n\t\t\t}\n\t\t}\n\t}\n\treturn \"0\", \"?\"\n}\n\nfunc toFloat(value any) float64 {\n\tswitch x := value.(type) {\n\tcase bool:\n\t\tif x {\n\t\t\treturn 1\n\t\t}\n\tcase int64:\n\t\treturn float64(x)\n\tcase float64:\n\t\treturn x\n\tcase string:\n\t\tif m := floatPrefixRe.FindStringSubmatch(x); m != nil {\n\t\t\tf, _ := strconv.ParseFloat(m[1], 64) // 溢位時得到 ±Inf\n\t\t\treturn f\n\t\t}\n\t}\n\treturn 0\n}\n\n// toInt 等同 PHP 的 (int) $float：NaN 與無限大為 0，超出範圍時取模。\nfunc toInt(f float64) int64 {\n\tif math.IsNaN(f) || math.IsInf(f, 0) {\n\t\treturn 0\n\t}\n\tif f >= math.MinInt64 && f < math.MaxInt64 {\n\t\treturn int64(f)\n\t}\n\tconst two64 = 18446744073709551616.0\n\tm := math.Mod(f, two64)\n\tif m < 0 {\n\t\tm += two64\n\t}\n\treturn int64(uint64(m))\n}\n\n// floatString 等同 precision=14 時 PHP 把 float 轉成字串。\nfunc floatString(f float64) string {\n\tswitch {\n\tcase math.IsNaN(f):\n\t\treturn \"NAN\"\n\tcase math.IsInf(f, 1):\n\t\treturn \"INF\"\n\tcase math.IsInf(f, -1):\n\t\treturn \"-INF\"\n\tcase f == 0:\n\t\tif math.Signbit(f) {\n\t\t\treturn \"-0\"\n\t\t}\n\t\treturn \"0\"\n\t}\n\ts := strconv.FormatFloat(f, 'e', 13, 64)\n\tsign := \"\"\n\tif s[0] == '-' {\n\t\tsign, s = \"-\", s[1:]\n\t}\n\tmantissa, expText, _ := strings.Cut(s, \"e\")\n\texp, _ := strconv.Atoi(expText)\n\tdigits := strings.TrimRight(strings.Replace(mantissa, \".\", \"\", 1), \"0\")\n\tpoint := exp + 1\n\tif point > 14 || point < -3 {\n\t\trest := digits[1:]\n\t\tif rest == \"\" {\n\t\t\trest = \"0\"\n\t\t}\n\t\te := strconv.Itoa(exp)\n\t\tif exp >= 0 {\n\t\t\te = \"+\" + e\n\t\t}\n\t\treturn sign + digits[:1] + \".\" + rest + \"E\" + e\n\t}\n\tif point <= 0 {\n\t\treturn sign + \"0.\" + strings.Repeat(\"0\", -point) + digits\n\t}\n\tif len(digits) <= point {\n\t\treturn sign + digits + strings.Repeat(\"0\", point-len(digits))\n\t}\n\treturn sign + digits[:point] + \".\" + digits[point:]\n}\n\n// divide 等同 PHP 的 int / int：整除時先做整數除法，否則做浮點除法。\nfunc divide(a, b int64) float64 {\n\tif !(a == math.MinInt64 && b == -1) && a%b == 0 {\n\t\treturn float64(a / b)\n\t}\n\treturn float64(a) / float64(b)\n}\n\nfunc closestFraction(fraction float64, maxDenominator int64) (int64, int64, error) {\n\tvar p0, q0, p1, q1 int64 = 0, 1, 1, 0\n\tnumerator, denominator := fraction, 1.0\n\n\tfor range 64 {\n\t\tcoefficient := toInt(math.Floor(numerator / denominator))\n\t\tnextDenominator := q0 + coefficient*q1\n\t\tif nextDenominator > maxDenominator {\n\t\t\tbreak\n\t\t}\n\t\tp0, q0, p1, q1 = p1, q1, p0+coefficient*p1, nextDenominator\n\t\t// float64() 轉型避免編譯器合併成 FMA。\n\t\tnumerator, denominator = denominator, numerator-float64(float64(coefficient)*denominator)\n\t\tif math.Abs(denominator) < 1.0e-12 {\n\t\t\tbreak\n\t\t}\n\t}\n\n\tif q1 == 0 {\n\t\treturn 0, 0, &PHPException{Class: \"DivisionByZeroError\", Message: \"Division by zero\"}\n\t}\n\tcoefficient := toInt(math.Floor(divide(maxDenominator-q0, q1)))\n\tcandidateNumerator := p0 + coefficient*p1\n\tcandidateDenominator := q0 + coefficient*q1\n\tif candidateDenominator == 0 {\n\t\treturn 0, 0, &PHPException{Class: \"DivisionByZeroError\", Message: \"Division by zero\"}\n\t}\n\tcandidateError := math.Abs(fraction - divide(candidateNumerator, candidateDenominator))\n\tconvergentError := math.Abs(fraction - divide(p1, q1))\n\n\tif candidateError <= convergentError {\n\t\treturn candidateNumerator, candidateDenominator, nil\n\t}\n\treturn p1, q1, nil\n}\n",
+  "solution_sha256": "c93b7b3f54590e026e526d60059afc5a647362d922738613fec92fdcb5dfc563",
+  "private_copy": "10-fraction-format__baseline__sonnet__2__20261227-235544-4139",
+  "grading_error": null,
+  "report": {
+    "task": "10-fraction-format",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 42,
+      "total": 42
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 82
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "74da76278f5a7f2325427530f545c0a01d90983d7469219dffbb12ca45808d5a"
+}

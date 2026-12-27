@@ -1,0 +1,257 @@
+{
+  "task": "06-array-merge",
+  "condition": "with_checklist",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 4039634620,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 12308,
+      "cacheReadInputTokens": 205478,
+      "cacheCreationInputTokens": 31864,
+      "webSearchRequests": 0,
+      "costUSD": 0.014583180000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8958,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31864,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 31864,
+    "cache_read_input_tokens": 205478,
+    "output_tokens": 12308,
+    "output_tokens_details": {
+      "thinking_tokens": 8958
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31864,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.014583180000000001,
+  "max_run_usd": 0.5,
+  "num_turns": 8,
+  "seconds": 70.29,
+  "exit_code": 0,
+  "started_at": "2026-12-27T22:41:48+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Edit",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "bf606cb5025b3042c147e05ad70982063ecd5a365e3eabb5de2c13f8f7b890f6",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"math\"\n\n// Merge 對應 Yiisoft\\Arrays\\ArrayHelper::merge。\n// 每個引數是一個陣列，個數不固定，可能是零個。\nfunc Merge(arrays ...Array) (Array, error) {\n\treturn doMerge(arrays), nil\n}\n\n// ordMap 模擬 PHP 的有序陣列：保留插入順序，並追蹤 nNextFreeElement。\ntype ordMap struct {\n\tkeys    []any\n\tvals    []any\n\tidx     map[any]int\n\tnext    int64 // 下一個自動索引（對應 nNextFreeElement）\n\thasNext bool  // 還沒有任何整數鍵時為 false（對應 ZEND_LONG_MIN）\n}\n\nfunc newOrdMap(entries []Entry) *ordMap {\n\tm := &ordMap{idx: make(map[any]int, len(entries))}\n\tfor _, e := range entries {\n\t\tm.set(e.Key, e.Value)\n\t}\n\treturn m\n}\n\nfunc (m *ordMap) get(key any) (any, bool) {\n\ti, ok := m.idx[key]\n\tif !ok {\n\t\treturn nil, false\n\t}\n\treturn m.vals[i], true\n}\n\n// set 對應 $m[$key] = $value。\nfunc (m *ordMap) set(key any, value any) {\n\tif i, ok := m.idx[key]; ok {\n\t\tm.vals[i] = value\n\t\treturn\n\t}\n\tm.idx[key] = len(m.keys)\n\tm.keys = append(m.keys, key)\n\tm.vals = append(m.vals, value)\n\tif k, isInt := key.(int64); isInt {\n\t\tif !m.hasNext || k >= m.next {\n\t\t\tm.next = k + 1\n\t\t\tm.hasNext = true\n\t\t}\n\t}\n}\n\n// append 對應 $m[] = $value。\nfunc (m *ordMap) append(value any) {\n\tvar h int64\n\tif m.hasNext {\n\t\th = m.next\n\t}\n\tm.set(h, value)\n}\n\nfunc (m *ordMap) toArray() Array {\n\tentries := make([]Entry, len(m.keys))\n\tfor i := range m.keys {\n\t\tentries[i] = Entry{Key: m.keys[i], Value: m.vals[i]}\n\t}\n\treturn Array{Entries: entries}\n}\n\n// doMerge 對應 doMerge($arrays, null, 0)。depth 為 null，因此不限深度。\nfunc doMerge(arrays []Array) Array {\n\tif len(arrays) == 0 {\n\t\t// array_shift 得到 null，?: [] 得到空陣列，沒有其他引數要合併。\n\t\treturn Array{}\n\t}\n\t// array_shift(...) ?: [] —— 第一個陣列原樣作為結果的起點。\n\tresult := newOrdMap(arrays[0].Entries)\n\tfor _, arr := range arrays[1:] {\n\t\tfor _, e := range arr.Entries {\n\t\t\tkey, value := e.Key, e.Value\n\t\t\told, exists := result.get(key)\n\t\t\tif _, isInt := key.(int64); isInt {\n\t\t\t\tif exists {\n\t\t\t\t\tif !phpIdentical(old, value) {\n\t\t\t\t\t\tresult.append(value)\n\t\t\t\t\t}\n\t\t\t\t} else {\n\t\t\t\t\tresult.set(key, value)\n\t\t\t\t}\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\t// 字串鍵：isset（存在且非 null）、且兩邊都是陣列時遞迴合併。\n\t\t\tif exists && old != nil {\n\t\t\t\toldArr, oldIsArr := old.(Array)\n\t\t\t\tnewArr, newIsArr := value.(Array)\n\t\t\t\tif oldIsArr && newIsArr {\n\t\t\t\t\tresult.set(key, doMerge([]Array{oldArr, newArr}))\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t}\n\t\t\tresult.set(key, value)\n\t\t}\n\t}\n\treturn result.toArray()\n}\n\n// phpIdentical 對應 PHP 的 ===。\nfunc phpIdentical(a, b any) bool {\n\tswitch x := a.(type) {\n\tcase nil:\n\t\treturn b == nil\n\tcase bool:\n\t\ty, ok := b.(bool)\n\t\treturn ok && x == y\n\tcase int64:\n\t\ty, ok := b.(int64)\n\t\treturn ok && x == y\n\tcase float64:\n\t\ty, ok := b.(float64)\n\t\treturn ok && x == y && !math.IsNaN(y)\n\tcase string:\n\t\ty, ok := b.(string)\n\t\treturn ok && x == y\n\tcase Array:\n\t\ty, ok := b.(Array)\n\t\tif !ok || len(x.Entries) != len(y.Entries) {\n\t\t\treturn false\n\t\t}\n\t\tfor i := range x.Entries {\n\t\t\tif x.Entries[i].Key != y.Entries[i].Key {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif !phpIdentical(x.Entries[i].Value, y.Entries[i].Value) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}\n\treturn false\n}\n",
+  "solution_sha256": "25e163718d61a7c5bfd1ea705d9df7afe5337ee7687d96832c049f86decfc92c",
+  "private_copy": "06-array-merge__with_checklist__haiku__2__20261227-224148-9985",
+  "grading_error": null,
+  "report": {
+    "task": "06-array-merge",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 5,
+      "total": 5
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 45
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "a80d33bf1a40cb899529472d074a6ef9fd00fef78246d5adee0ca7cb68cdc0bd"
+}

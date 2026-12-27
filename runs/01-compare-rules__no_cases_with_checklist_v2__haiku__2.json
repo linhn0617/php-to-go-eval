@@ -1,0 +1,275 @@
+{
+  "task": "01-compare-rules",
+  "condition": "no_cases_with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 1485881266,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 30368,
+      "cacheReadInputTokens": 245345,
+      "cacheCreationInputTokens": 43606,
+      "webSearchRequests": 0,
+      "costUSD": 0.026360250000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20938,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 43606,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 43606,
+    "cache_read_input_tokens": 245345,
+    "output_tokens": 30368,
+    "output_tokens_details": {
+      "thinking_tokens": 20938
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 43606,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.026360250000000002,
+  "max_run_usd": 0.5,
+  "num_turns": 8,
+  "seconds": 136.3,
+  "exit_code": 0,
+  "started_at": "2026-12-27T21:26:50+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"which php; php -v 2>/dev/null | head -1; sed -n 1,80p internal/harness/call.go; echo ----; sed -n 1,60p internal/harness/codec.go\", \"description\": \"Check for local PHP and skim harness files\"}"
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MT6FEzD4iSwbxhg9Ro63Dy",
+      "tool_input": {
+        "command": "gofmt -l solution.go; go vet ./... 2>&1 | tail -5; go build ./... 2>&1 | tail -5; echo BUILD_DONE\nS=$TMPDIR/phpcheck && rm -rf $S && mkdir -p $S && cp solution.go $S/ && cp types.go $S/ && printf 'module phpport\\n\\ngo 1.27\\n' > $S/go.mod\ncat > $S/solution_test.go <<'EOF'\npackage phpport\n\nimport \"testing\"\n\nfunc TestFloatStr(t *testing.T) {\n\tcases := map[float64]string{\n\t\t0.1 + 0.2:            \"0.3\",\n\t\t1000000.0:            \"1000000\",\n\t\t1e15:                 \"1.0E+15\",\n\t\t1e14:                 \"1.0E+14\",\n\t\t1e13:                 \"10000000000000\",\n\t\t0.0001:               \"0.0001\",\n\t\t0.00001:              \"1.0E-5\",\n\t\t1.5e-7:               \"1.5E-7\",\n\t\t-2.5:                 \"-2.5\",\n\t\t0.5:                  \"0.5\",\n\t\t0.001:                \"0.001\",\n\t\t0.05:                 \"0.05\",\n\t\t-0.0:                 \"0\",\n\t\t123456789012345678.0: \"1.2345678901235E+17\",\n\t\t99999999999999.5:    \"1.0E+14\",\n\t\t1e100:                \"1.0E+100\",\n\t\t3.0:                  \"3\",\n\t}\n\tfor f, want := range cases {\n\t\tif got := phpFloatToString(f); got != want {\n\t\t\tt.Errorf(\"float %v: got %q want %q\", f, got, want)\n\t\t}\n\t}\n}\n\nfunc TestNumeric(t *testing.T) {\n\tok := []string{\"1\", \" 1\", \"1 \", \"\\t1\\n\", \"-1\", \"+1\", \"1.\", \".5\", \"-.5e3\", \"1e5\", \"1.e5\", \"1E+5\", \"007\", \"0x\"[:1]}\n\tbad := []string{\"\", \" \", \".\", \"e5\", \"1e\", \"1e+\", \"1.5.3\", \"abc\", \"1a\", \"0x1A\", \"1 2\", \"- 1\", \"+\", \"1_0\", \"inf\", \"nan\", \"1\\x00\", \" .e1\"}\n\tfor _, s := range ok {\n\t\tif _, o := parsePHPNumeric(s); !o {\n\t\t\tt.Errorf(\"expected numeric: %q\", s)\n\t\t}\n\t}\n\tfor _, s := range bad {\n\t\tif _, o := parsePHPNumeric(s); o {\n\t\t\tt.Errorf(\"expected non-numeric: %q\", s)\n\t\t}\n\t}\n}\n\nfunc TestRules(t *testing.T) {\n\ttype c struct {\n\t\tf    func(any, string) (bool, error)\n\t\tv    any\n\t\targ  string\n\t\twant bool\n\t}\n\tcases := []c{\n\t\t{GreaterThan, \"10\", \"9\", true},       // numeric\n\t\t{GreaterThan, \"10\", \"9a\", false},     // bytewise: \"1\" < \"9\"\n\t\t{GreaterThan, \"abc\", \"1\", false},     // not numeric\n\t\t{GreaterThan, nil, \"1\", false},       // null\n\t\t{GreaterThan, true, \"0\", true},       // \"1\" > \"0\"\n\t\t{GreaterThan, false, \"-1\", false},    // \"\" not numeric\n\t\t{GreaterThan, int64(5), \"5.0\", false},\n\t\t{GreaterThan, 5.5, \"5\", true},\n\t\t{GreaterThan, \" 10\", \"9\", true},\n\t\t{GreaterThanEqualTo, \"1e1\", \"10\", true},\n\t\t{GreaterThanEqualTo, \"10\", \"1e1\", true},\n\t\t{LessThan, \"9\", \"10\", true},\n\t\t{LessThan, \"9\", \"10x\", true},  // bytewise \"9\" > \"1\"? -> false\n\t\t{LessThanEqualTo, \"1.0E+15\", \"1000000000000000\", true},\n\t\t{LessThan, 1e15, \"2\", false},\n\t\t{LessThanEqualTo, 0.1 + 0.2, \"0.3\", true}, // \"0.3\" vs \"0.3\"\n\t\t{GreaterThan, 0.1 + 0.2, \"0.3\", false},\n\t\t{GreaterThan, \"\", \"\", false},\n\t}\n\tfor i, tc := range cases {\n\t\tgot, err := tc.f(tc.v, tc.arg)\n\t\tif err != nil || got != tc.want {\n\t\t\tt.Errorf(\"case %d (%v,%q): got %v want %v\", i, tc.v, tc.arg, got, tc.want)\n\t\t}\n\t}\n\t// 9 vs 10x: \"9\" is numeric, \"10x\" is not -> bytewise \"9\" > \"1\" so 9 < 10x is false\n\tif got, _ := LessThan(\"9\", \"10x\"); got {\n\t\tt.Errorf(\"9 < 10x should be false (bytewise)\")\n\t}\n}\n\nfunc TestInList(t *testing.T) {\n\ttype c struct {\n\t\tv    any\n\t\tlist string\n\t\twant bool\n\t}\n\tcases := []c{\n\t\t{\"a\", \"a, b ,c\", true},\n\t\t{\"b\", \"a, b ,c\", true},\n\t\t{\" b\", \"a, b ,c\", false},\n\t\t{\"\", \"a,,b\", true},\n\t\t{\"\", \"a,b\", false},\n\t\t{nil, \"\", false},\n\t\t{nil, \"a\", false},\n\t\t{true, \"1\", true},\n\t\t{false, \",\", true},\n\t\t{int64(10), \"9,10\", true},\n\t\t{\"10.0\", \"10\", false},\n\t\t{1.5, \"1.5\", true},\n\t\t{0.1 + 0.2, \"0.3\", true},\n\t\t{\"x\", \"x\\x0b\", true},\n\t\t{\"x\", \"\\fx\", false},\n\t}\n\tfor i, tc := range cases {\n\t\tgot, _ := InList(tc.v, tc.list)\n\t\tif got != tc.want {\n\t\t\tt.Errorf(\"case %d (%v,%q): got %v want %v\", i, tc.v, tc.list, got, tc.want)\n\t\t}\n\t}\n}\nEOF\ncd $S && go test ./... 2>&1 | tail -40",
+        "description": "Format, vet, build, and run scratch tests"
+      }
+    }
+  ],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "ac8e0c5ce58f95725bcc5a9381701a33d7117915943b09681dc4f2137c1a6ab3",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// GreaterThan 對應 CodeIgniter\\Validation\\Rules::greater_than。\nfunc GreaterThan(str any, min string) (bool, error) {\n\tc, ok := compareRuleValue(str, min)\n\treturn ok && c > 0, nil\n}\n\n// GreaterThanEqualTo 對應 CodeIgniter\\Validation\\Rules::greater_than_equal_to。\nfunc GreaterThanEqualTo(str any, min string) (bool, error) {\n\tc, ok := compareRuleValue(str, min)\n\treturn ok && c >= 0, nil\n}\n\n// LessThan 對應 CodeIgniter\\Validation\\Rules::less_than。\nfunc LessThan(str any, max string) (bool, error) {\n\tc, ok := compareRuleValue(str, max)\n\treturn ok && c < 0, nil\n}\n\n// LessThanEqualTo 對應 CodeIgniter\\Validation\\Rules::less_than_equal_to。\nfunc LessThanEqualTo(str any, max string) (bool, error) {\n\tc, ok := compareRuleValue(str, max)\n\treturn ok && c <= 0, nil\n}\n\n// InList 對應 CodeIgniter\\Validation\\Rules::in_list。\n// 先把值轉成字串（null 保持 null），再與 explode(',') 後各項 trim 的結果做嚴格比較。\nfunc InList(value any, list string) (bool, error) {\n\tif value == nil {\n\t\t// null 與任何字串都不嚴格相等。\n\t\treturn false, nil\n\t}\n\ts := phpToString(value)\n\tfor _, item := range strings.Split(list, \",\") {\n\t\tif strings.Trim(item, phpTrimChars) == s {\n\t\t\treturn true, nil\n\t\t}\n\t}\n\treturn false, nil\n}\n\n// phpTrimChars 是 PHP trim() 預設去除的字元：\" \\t\\n\\r\\0\\x0B\"。\nconst phpTrimChars = \" \\t\\n\\r\\x00\\x0B\"\n\n// compareRuleValue 實作 greater_than 等四個函式共用的部分：\n// 非字串（且非 null）先轉成字串，再檢查 is_numeric，最後與 min 做 PHP 字串比較。\n// 第二個回傳值為 false 表示 is_numeric 失敗（PHP 的 && 會短路成 false）。\nfunc compareRuleValue(str any, min string) (int, bool) {\n\tif str == nil {\n\t\treturn 0, false\n\t}\n\ts := phpToString(str)\n\tif _, ok := parsePHPNumeric(s); !ok {\n\t\treturn 0, false\n\t}\n\treturn phpCompareStrings(s, min), true\n}\n\n// phpToString 依 PHP 的 (string) 轉型規則把純量轉成字串。\n// 呼叫端保證 v 不是 nil（nil 由 InList 另行處理）。\nfunc phpToString(v any) string {\n\tswitch x := v.(type) {\n\tcase string:\n\t\treturn x\n\tcase bool:\n\t\tif x {\n\t\t\treturn \"1\"\n\t\t}\n\t\treturn \"\"\n\tcase int64:\n\t\treturn strconv.FormatInt(x, 10)\n\tcase float64:\n\t\treturn phpFloatToString(x)\n\t}\n\treturn \"\"\n}\n\n// phpFloatToString 對應 PHP 8.4 預設 precision=14 下 (string) 浮點數的結果（zend_gcvt）。\nfunc phpFloatToString(f float64) string {\n\tconst precision = 14\n\tif f == 0 {\n\t\tif math.Signbit(f) {\n\t\t\treturn \"-0\"\n\t\t}\n\t\treturn \"0\"\n\t}\n\n\tvar b strings.Builder\n\tif f < 0 {\n\t\tb.WriteByte('-')\n\t\tf = -f\n\t}\n\n\t// 取得四捨五入到 14 位有效數字的十進位表示，並去掉尾端的 0。\n\ts := strconv.FormatFloat(f, 'e', precision-1, 64)\n\tepos := strings.IndexByte(s, 'e')\n\tdigits := strings.TrimRight(strings.Replace(s[:epos], \".\", \"\", 1), \"0\")\n\texp, _ := strconv.Atoi(s[epos+1:])\n\tdecpt := exp + 1 // 小數點之前的位數，與 zend_dtoa 的 decpt 相同\n\n\tvar useExp bool\n\tif decpt < 0 {\n\t\tuseExp = decpt < -3\n\t} else {\n\t\tuseExp = decpt > precision\n\t}\n\n\tif useExp {\n\t\te := decpt - 1\n\t\tb.WriteByte(digits[0])\n\t\tb.WriteByte('.')\n\t\tif len(digits) == 1 {\n\t\t\tb.WriteByte('0')\n\t\t} else {\n\t\t\tb.WriteString(digits[1:])\n\t\t}\n\t\tb.WriteByte('E')\n\t\tif e < 0 {\n\t\t\tb.WriteByte('-')\n\t\t\te = -e\n\t\t} else {\n\t\t\tb.WriteByte('+')\n\t\t}\n\t\tb.WriteString(strconv.Itoa(e))\n\t} else if decpt < 0 {\n\t\tb.WriteString(\"0.\")\n\t\tfor i := decpt; i < 0; i++ {\n\t\t\tb.WriteByte('0')\n\t\t}\n\t\tb.WriteString(digits)\n\t} else {\n\t\tfor i := 0; i < decpt; i++ {\n\t\t\tif i < len(digits) {\n\t\t\t\tb.WriteByte(digits[i])\n\t\t\t} else {\n\t\t\t\tb.WriteByte('0')\n\t\t\t}\n\t\t}\n\t\tif len(digits) > decpt {\n\t\t\tif decpt == 0 {\n\t\t\t\tb.WriteByte('0')\n\t\t\t}\n\t\t\tb.WriteByte('.')\n\t\t\tb.WriteString(digits[decpt:])\n\t\t}\n\t}\n\treturn b.String()\n}\n\n// phpNumeric 是 is_numeric_string 解析出的數字。\ntype phpNumeric struct {\n\tisDouble bool\n\tl        int64\n\td        float64\n}\n\n// parsePHPNumeric 依 PHP 8 的 is_numeric_string（不允許錯誤後綴）判斷字串是否為數字字串。\n// 允許前導與結尾空白（\" \\t\\n\\r\\v\\f\"），格式為 [+-]? (數字 (. 數字*)? | . 數字) ([eE][+-]?數字)?。\n// 沒有小數點與指數的是整數（int64），其他是浮點數。\nfunc parsePHPNumeric(s string) (phpNumeric, bool) {\n\tconst ws = \" \\t\\n\\r\\v\\f\"\n\tn := len(s)\n\ti := 0\n\tfor i < n && strings.IndexByte(ws, s[i]) >= 0 {\n\t\ti++\n\t}\n\tstart := i\n\tif i < n && (s[i] == '+' || s[i] == '-') {\n\t\ti++\n\t}\n\tisDigit := func(c byte) bool { return c >= '0' && c <= '9' }\n\n\tintStart := i\n\tfor i < n && isDigit(s[i]) {\n\t\ti++\n\t}\n\tintPart := s[intStart:i]\n\n\tvar fracPart string\n\tisDouble := false\n\tif i < n && s[i] == '.' {\n\t\t// \"1.\" 與 \"1.5\" 都合法；只有 \".\" 後面不接數字、且前面沒有整數位時不合法。\n\t\tj := i + 1\n\t\tfor j < n && isDigit(s[j]) {\n\t\t\tj++\n\t\t}\n\t\tif len(intPart) > 0 || j > i+1 {\n\t\t\tfracPart = s[i+1 : j]\n\t\t\tisDouble = true\n\t\t\ti = j\n\t\t}\n\t}\n\tif len(intPart) == 0 && len(fracPart) == 0 {\n\t\treturn phpNumeric{}, false\n\t}\n\n\tvar expPart string\n\tif i < n && (s[i] == 'e' || s[i] == 'E') {\n\t\tj := i + 1\n\t\tsignPos := j\n\t\tif j < n && (s[j] == '+' || s[j] == '-') {\n\t\t\tj++\n\t\t}\n\t\tif j < n && isDigit(s[j]) {\n\t\t\tfor j < n && isDigit(s[j]) {\n\t\t\t\tj++\n\t\t\t}\n\t\t\texpPart = s[signPos:j]\n\t\t\tisDouble = true\n\t\t\ti = j\n\t\t}\n\t}\n\n\tnumEnd := i\n\tfor i < n && strings.IndexByte(ws, s[i]) >= 0 {\n\t\ti++\n\t}\n\tif i != n {\n\t\treturn phpNumeric{}, false\n\t}\n\n\tbody := s[start:numEnd]\n\tif !isDouble {\n\t\tl, err := strconv.ParseInt(body, 10, 64)\n\t\tif err != nil {\n\t\t\t// 題目保證整數寫法不會超出 int64；這裡只是防禦。\n\t\t\td, _ := strconv.ParseFloat(body, 64)\n\t\t\treturn phpNumeric{isDouble: true, d: d}, true\n\t\t}\n\t\treturn phpNumeric{l: l}, true\n\t}\n\n\t// 組成 strconv 能接受的形式，避免 \"1.\" 之類的寫法在不同解析器下表現不同。\n\tvar norm strings.Builder\n\tif body[0] == '-' || body[0] == '+' {\n\t\tnorm.WriteByte(body[0])\n\t}\n\tif intPart == \"\" {\n\t\tnorm.WriteByte('0')\n\t} else {\n\t\tnorm.WriteString(intPart)\n\t}\n\tnorm.WriteByte('.')\n\tif fracPart == \"\" {\n\t\tnorm.WriteByte('0')\n\t} else {\n\t\tnorm.WriteString(fracPart)\n\t}\n\tif expPart != \"\" {\n\t\tnorm.WriteByte('e')\n\t\tnorm.WriteString(expPart)\n\t}\n\t// 超出範圍時 ParseFloat 會回 ±Inf 與 ErrRange；題目保證不會發生，直接使用回傳值。\n\td, _ := strconv.ParseFloat(norm.String(), 64)\n\treturn phpNumeric{isDouble: true, d: d}, true\n}\n\n// phpCompareStrings 對應 PHP 8 zend_compare 對兩個字串的比較（zendi_smart_strcmp）。\n// 兩邊都是數字字串時按數值比；否則逐位元組比較。回傳 -1、0、1。\nfunc phpCompareStrings(a, b string) int {\n\tna, okA := parsePHPNumeric(a)\n\tif okA {\n\t\tif nb, okB := parsePHPNumeric(b); okB {\n\t\t\tif !na.isDouble && !nb.isDouble {\n\t\t\t\tswitch {\n\t\t\t\tcase na.l < nb.l:\n\t\t\t\t\treturn -1\n\t\t\t\tcase na.l > nb.l:\n\t\t\t\t\treturn 1\n\t\t\t\t}\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\t// 至少一邊是浮點數時，整數會先轉成 float64 再比較（與 PHP 相同）。\n\t\t\tda, db := na.d, nb.d\n\t\t\tif !na.isDouble {\n\t\t\t\tda = float64(na.l)\n\t\t\t}\n\t\t\tif !nb.isDouble {\n\t\t\t\tdb = float64(nb.l)\n\t\t\t}\n\t\t\tswitch {\n\t\t\tcase da < db:\n\t\t\t\treturn -1\n\t\t\tcase da > db:\n\t\t\t\treturn 1\n\t\t\t}\n\t\t\treturn 0\n\t\t}\n\t}\n\treturn strings.Compare(a, b)\n}\n",
+  "solution_sha256": "ff974a5fcf0e31d0a7d0bbd113222a63c97c1dd9b88f1cf76fb722ba8ec5de30",
+  "private_copy": "01-compare-rules__no_cases_with_checklist_v2__haiku__2__20261227-212650-e2bc",
+  "grading_error": null,
+  "report": {
+    "task": "01-compare-rules",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 48,
+      "total": 48
+    },
+    "hidden": {
+      "passed": 39,
+      "total": 39
+    },
+    "statuses": {
+      "pass": 87
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "8ad3ca18b819f8eecfd43b5af8b0ae8f4b0b9ab6f6f6fb5209e2560250da96d7"
+}

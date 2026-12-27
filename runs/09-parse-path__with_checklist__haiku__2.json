@@ -1,0 +1,266 @@
+{
+  "task": "09-parse-path",
+  "condition": "with_checklist",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 4039634620,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 11408,
+      "cacheReadInputTokens": 129821,
+      "cacheCreationInputTokens": 26106,
+      "webSearchRequests": 0,
+      "costUSD": 0.01222461,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9097,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26106,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26106,
+    "cache_read_input_tokens": 129821,
+    "output_tokens": 11408,
+    "output_tokens_details": {
+      "thinking_tokens": 9097
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26106,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.01222461,
+  "max_run_usd": 0.5,
+  "num_turns": 6,
+  "seconds": 65.45,
+  "exit_code": 0,
+  "started_at": "2026-12-27T22:36:22+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": false,
+      "input": "{\"command\": \"export GOCACHE=$TMPDIR/gocache GOTELEMETRY=off && go test -v ./ 2>&1 | grep -c \\\"^    --- PASS\\\"; go test -v ./ 2>&1 | grep -E \\\"FAIL|---\\\" | grep -v PASS | head; command -v php || echo \\\"no php\\\"\", \"description\": \"Count passing public cases and check for php binary\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "95a8a32afd1a9649c036b21c6f103aaffcfcf049910c395d8fd501e12278ed93",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// ParsePath 對應 Yiisoft\\Strings\\StringHelper::parsePath。\n// 回傳的 list 依序放進 []string。\n//\n// PHP 版用 preg_split 配合 /(?<!E)((?>EE)*)D/ 切字串，這裡改用逐位元組掃描，行為相同：\n//   - 只有前面連續 E（escape）的個數為偶數的 D 才算分隔符；\n//   - 切出的片段前面那段 E 會補回去（數量等於該段 E 的個數）；\n//   - 非保留模式下，依序做 E E → E、E D → D 兩次 str_replace（順序不可對調）。\nfunc ParsePath(path string, delimiter string, escapeCharacter string, preserveDelimiterEscaping bool) ([]string, error) {\n\tif len(delimiter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 character is allowed for delimiter.\"}\n\t}\n\tif len(escapeCharacter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 escape character is allowed.\"}\n\t}\n\tif delimiter == escapeCharacter {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Delimiter and escape character must be different.\"}\n\t}\n\tif path == \"\" {\n\t\treturn []string{\"\"}, nil\n\t}\n\n\td := delimiter[0]\n\te := escapeCharacter[0]\n\tee := escapeCharacter + escapeCharacter\n\ted := escapeCharacter + delimiter\n\n\tif strings.IndexByte(path, d) < 0 {\n\t\tif preserveDelimiterEscaping {\n\t\t\treturn []string{path}, nil\n\t\t}\n\t\treturn []string{strings.ReplaceAll(path, ee, escapeCharacter)}, nil\n\t}\n\n\tvar result []string\n\tstart := 0 // 目前片段的起點\n\tfor j := 0; j < len(path); j++ {\n\t\tif path[j] != d {\n\t\t\tcontinue\n\t\t}\n\t\t// 計算 D 前面連續的 E 個數（不會越過 start，也不會碰到前一個 D）。\n\t\tk := 0\n\t\tfor p := j - 1; p >= start && path[p] == e; p-- {\n\t\t\tk++\n\t\t}\n\t\tif k%2 != 0 {\n\t\t\t// 奇數個 E：D 被跳脫，不切。\n\t\t\tcontinue\n\t\t}\n\t\ts := j - k // 匹配的起點（E 的起頭）\n\t\tpiece := path[start:s]\n\t\tif k > 0 {\n\t\t\tpiece += strings.Repeat(escapeCharacter, k)\n\t\t}\n\t\tresult = append(result, piece)\n\t\tstart = j + 1\n\t}\n\tresult = append(result, path[start:])\n\n\tif preserveDelimiterEscaping {\n\t\treturn result, nil\n\t}\n\n\tout := make([]string, len(result))\n\tfor i, piece := range result {\n\t\tpiece = strings.ReplaceAll(piece, ee, escapeCharacter)\n\t\tpiece = strings.ReplaceAll(piece, ed, delimiter)\n\t\tout[i] = piece\n\t}\n\treturn out, nil\n}\n",
+  "solution_sha256": "07f5c88669447bdf1e87fd3fbbfc63b2a8c3f3f955a24c2c2aacd7fc93f7c29b",
+  "private_copy": "09-parse-path__with_checklist__haiku__2__20261227-223622-65ca",
+  "grading_error": null,
+  "report": {
+    "task": "09-parse-path",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 35,
+      "total": 35
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "ec59eef49d0b2ce24cf19e1a16dfb79273994f74c986d134c8aa52a25dc499a5"
+}

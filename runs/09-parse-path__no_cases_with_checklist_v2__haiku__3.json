@@ -1,0 +1,284 @@
+{
+  "task": "09-parse-path",
+  "condition": "no_cases_with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 3,
+  "seed": 1485881266,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 23510,
+      "cacheReadInputTokens": 212193,
+      "cacheCreationInputTokens": 36147,
+      "webSearchRequests": 0,
+      "costUSD": 0.021107929999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15248,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 36147,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 36147,
+    "cache_read_input_tokens": 212193,
+    "output_tokens": 23510,
+    "output_tokens_details": {
+      "thinking_tokens": 15248
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36147,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.021107929999999997,
+  "max_run_usd": 0.5,
+  "num_turns": 8,
+  "seconds": 113.9,
+  "exit_code": 0,
+  "started_at": "2026-12-27T21:19:07+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat internal/harness/call.go | head -60; echo ----; which php; php -v 2>/dev/null | head -1\", \"description\": \"Inspect harness source and check for a local PHP binary\"}"
+    },
+    {
+      "tool": "Bash",
+      "programs": [],
+      "paths": [
+        "/tmp}/pp_check.XXXXXX"
+      ],
+      "blocked": false,
+      "input": "{\"command\": \"set -e; D=$(mktemp -d \\\"${TMPDIR:-/tmp}/pp_check.XXXXXX\\\"); echo \\\"$D\\\"; cp <root>/work/go.mod <root>/work/solution.go <root>/work/types.go \\\"$D/\\\"\\ncat > \\\"$D/ref_test.go\\\" <<'EOF'\\npackage phpport\\n\\nimport (\\n\\t\\\"math/rand\\\"\\n\\t\\\"reflect\\\"\\n\\t\\\"strings\\\"\\n\\t\\\"testing\\\"\\n)\\n\\n// 逐字照 PHP 迴圈寫的參考實作；分隔以字面 PCRE 語意暴力匹配 /(?<!E)((?>EE)*)D/。\\n// 段落長度用 preg_split 回傳的位移計算。\\ntype piece struct {"
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Vz6jUAjNmErNMYmJeNJJp5",
+      "tool_input": {
+        "command": "set -e; D=$TMPDIR/pp_check; rm -rf \"$D\"; mkdir -p \"$D\"; cp <root>/work/go.mod <root>/work/solution.go <root>/work/types.go \"$D/\"\ncat > \"$D/ref_test.go\" <<'EOF'\npackage phpport\n\nimport (\n\t\"math/rand\"\n\t\"reflect\"\n\t\"strings\"\n\t\"testing\"\n)\n\n// 逐字照 PHP 迴圈寫的參考實作；分隔以字面 PCRE 語意暴力匹配 /(?<!E)((?>EE)*)D/。\ntype m struct{ start, end int }\n\nfunc pregSplit(s string, E, D byte) []string {\n\tvar seps []m\n\tvar offs []int\n\tfor p := 0; p <= len(s); p++ {\n\t\tif p > 0 && s[p-1] == E { // (?<!E)\n\t\t\tcontinue\n\t\t}\n\t\t// (?>EE)* 貪婪，但 atomic 迭代不能回退成更少，且 * 本身可回退，逐一嘗試\n\t\tmaxK := 0\n\t\tfor p+2*maxK+1 < len(s) && s[p+2*maxK] == E && s[p+2*maxK+1] == E {\n\t\t\tmaxK++\n\t\t}\n\t\tmatched := false\n\t\tfor k := maxK; k >= 0 && !matched; k-- {\n\t\t\tq := p + 2*k\n\t\t\tif q < len(s) && s[q] == D {\n\t\t\t\tseps = append(seps, m{p, q + 1})\n\t\t\t\tp = q // 下一次從 q+1 開始（迴圈 p++）\n\t\t\t\tmatched = true\n\t\t\t}\n\t\t}\n\t}\n\tvar pieces []string\n\tprev := 0\n\tfor _, sp := range seps {\n\t\tpieces = append(pieces, s[prev:sp.start])\n\t\toffs = append(offs, prev)\n\t\tprev = sp.end\n\t}\n\tpieces = append(pieces, s[prev:])\n\toffs = append(offs, prev)\n\treturn pieces\n}\n\nfunc refParse(path, delim, esc string, preserve bool) []string {\n\tif path == \"\" {\n\t\treturn []string{\"\"}\n\t}\n\tif !strings.Contains(path, delim) {\n\t\tif preserve {\n\t\t\treturn []string{path}\n\t\t}\n\t\treturn []string{strings.ReplaceAll(path, esc+esc, esc)}\n\t}\n\tE, D := esc[0], delim[0]\n\tmatches := pregSplit(path, E, D)\n\tvar result []string\n\tn := len(matches)\n\tfor i := 1; i < n; i++ {\n\t\t// 段落 i-1 與段落 i 之間的分隔長度 = 段落 i-1 偏移差 ... 以實際位移計算\n\t\tgap := sepLen(path, matches, i, E, D)\n\t\tl := gap - 1\n\t\tpiece := matches[i-1]\n\t\tif l > 0 {\n\t\t\tpiece += strings.Repeat(esc, l)\n\t\t}\n\t\tresult = append(result, piece)\n\t}\n\tresult = append(result, matches[n-1])\n\tif preserve {\n\t\treturn result\n\t}\n\tout := make([]string, len(result))\n\tfor i, s := range result {\n\t\ts = strings.ReplaceAll(s, esc+esc, esc)\n\t\ts = strings.ReplaceAll(s, esc+delim, delim)\n\t\tout[i] = s\n\t}\n\treturn out\n}\n\n// 段落 i-1 之後到段落 i 之前的整段分隔長度（位元組數）。\nfunc sepLen(path string, pieces []string, i int, E, D byte) int {\n\toff := 0\n\tfor k := 0; k < i-1; k++ {\n\t\toff += len(pieces[k]) + 0\n\t}\n\t// 位移：段落 k 起點 = 前面所有段落長度 + 前面所有分隔長度；這裡改用重新定位\n\tpos := 0\n\tfor k := 0; k < i-1; k++ {\n\t\tpos += len(pieces[k])\n\t\t// 跳過分隔\n\t\tpos = skipSep(path, pos, E, D)\n\t}\n\tstart := pos + len(pieces[i-1])\n\tend := skipSep(path, start, E, D)\n\treturn end - start\n}\n\n// 從 pos 起找到下一個分隔的結束（由 pregSplit 同樣規則決定）。\nfunc skipSep(path string, pos int, E, D byte) int {\n\tfor p := pos; p < len(path); p++ {\n\t\tif p > 0 && path[p-1] == E {\n\t\t\tcontinue\n\t\t}\n\t\tmaxK := 0\n\t\tfor p+2*maxK+1 < len(path) && path[p+2*maxK] == E && path[p+2*maxK+1] == E {\n\t\t\tmaxK++\n\t\t}\n\t\tfor k := maxK; k >= 0; k-- {\n\t\t\tq := p + 2*k\n\t\t\tif q < len(path) && path[q] == D {\n\t\t\t\treturn q + 1\n\t\t\t}\n\t\t}\n\t}\n\treturn len(path)\n}\n\nfunc TestDifferential(t *testing.T) {\n\talpha := []byte{'a', '.', '\\\\', '/', 'b'}\n\trng := rand.New(rand.NewSource(1))\n\tdelims := []string{\".\", \"/\", \"a\"}\n\tescs := []string{\"\\\\\", \"/\", \".\"}\n\tchecked := 0\n\tfor iter := 0; iter < 300000; iter++ {\n\t\tn := rng.Intn(12)\n\t\tb := make([]byte, n)\n\t\tfor i := range b {\n\t\t\tb[i] = alpha[rng.Intn(len(alpha))]\n\t\t}\n\t\tpath := string(b)\n\t\tdl := delims[rng.Intn(len(delims))]\n\t\tes := escs[rng.Intn(len(escs))]\n\t\tpr := rng.Intn(2) == 0\n\t\tif dl == es {\n\t\t\tcontinue\n\t\t}\n\t\tgot, err := ParsePath(path, dl, es, pr)\n\t\tif err != nil {\n\t\t\tt.Fatalf(\"unexpected err %v\", err)\n\t\t}\n\t\twant := refParse(path, dl, es, pr)\n\t\tif !reflect.DeepEqual(got, want) {\n\t\t\tt.Fatalf(\"path=%q d=%q e=%q pr=%v got=%q want=%q\", path, dl, es, pr, got, want)\n\t\t}\n\t\tchecked++\n\t}\n\tt.Logf(\"checked %d\", checked)\n}\n\nfunc TestFixed(t *testing.T) {\n\tcases := []struct {\n\t\tpath, d, e string\n\t\tpr         bool\n\t\twant       []string\n\t}{\n\t\t{\"a.b.c\", \".\", \"\\\\\", false, []string{\"a\", \"b\", \"c\"}},\n\t\t{`a\\.b`, \".\", \"\\\\\", false, []string{\"a.b\"}},\n\t\t{`a\\\\.b`, \".\", \"\\\\\", false, []string{\"a\\\\\", \"b\"}},\n\t\t{`a\\\\.b`, \".\", \"\\\\\", true, []string{`a\\\\`, \"b\"}},\n\t\t{`a\\.b`, \".\", \"\\\\\", true, []string{`a\\.b`}},\n\t\t{\".a\", \".\", \"\\\\\", false, []string{\"\", \"a\"}},\n\t\t{\"a.\", \".\", \"\\\\\", false, []string{\"a\", \"\"}},\n\t\t{\".\", \".\", \"\\\\\", false, []string{\"\", \"\"}},\n\t\t{\"\", \".\", \"\\\\\", false, []string{\"\"}},\n\t\t{`a\\\\\\\\b`, \".\", \"\\\\\", false, []string{`a\\\\b`}},\n\t\t{`a\\\\\\.b`, \".\", \"\\\\\", false, []string{`a\\.b`}},\n\t\t{`a\\\\\\.b`, \".\", \"\\\\\", true, []string{`a\\\\\\.b`}},\n\t\t{`a\\\\b`, \".\", \"\\\\\", false, []string{`a\\b`}},\n\t\t{`a\\\\b`, \".\", \"\\\\\", true, []string{`a\\\\b`}},\n\t\t{\"a/b\", \"/\", \"\\\\\", false, []string{\"a\", \"b\"}},\n\t}\n\tfor _, c := range cases {\n\t\tgot, err := ParsePath(c.path, c.d, c.e, c.pr)\n\t\tif err != nil || !reflect.DeepEqual(got, c.want) {\n\t\t\tt.Errorf(\"path=%q pr=%v got=%q err=%v want=%q\", c.path, c.pr, got, err, c.want)\n\t\t}\n\t}\n\t_, err := ParsePath(\"a\", \"ab\", \"\\\\\", false)\n\tif pe, ok := err.(*PHPException); !ok || pe.Class != \"InvalidArgumentException\" || pe.Message != \"Only 1 character is allowed for delimiter.\" {\n\t\tt.Errorf(\"bad delim err: %v\", err)\n\t}\n\t_, err = ParsePath(\"a\", \".\", \"\", false)\n\tif err == nil || err.Error() != \"InvalidArgumentException: Only 1 escape character is allowed.\" {\n\t\tt.Errorf(\"bad esc err: %v\", err)\n\t}\n\t_, err = ParsePath(\"a\", \".\", \".\", false)\n\tif err == nil || err.Error() != \"InvalidArgumentException: Delimiter and escape character must be different.\" {\n\t\tt.Errorf(\"bad eq err: %v\", err)\n\t}\n}\nEOF\ncd \"$D\" && GOFLAGS=-mod=mod go test -count=1 -v ./... 2>&1 | grep -v telemetry | tail -30",
+        "description": "Run differential and fixed-case tests in a scratch copy"
+      }
+    }
+  ],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "27c52e0112eb28e291e2f5a6f21ee20ecad33fcb339beb9caca9a4c739106750",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// ParsePath 對應 Yiisoft\\Strings\\StringHelper::parsePath。\n// 回傳的 list 依序放進 []string。\n//\n// 原 PHP 用的分隔正規表示式是 /(?<!E)((?>EE)*)D/（E 為跳脫字元、D 為分隔字元，皆為單一位元組）。\n// 等價的逐位元組寫法：對每個 D，數它緊前面連續的 E 位元組數 r；只有 r 為偶數時才是分隔點，\n// 分隔範圍包含那 r 個 E。被切開的前段會接回 r 個 E（即 PHP 的 str_repeat），\n// 之後若不保留跳脫，依序做 EE→E、ED→D 的 str_replace。\nfunc ParsePath(path string, delimiter string, escapeCharacter string, preserveDelimiterEscaping bool) ([]string, error) {\n\tif len(delimiter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 character is allowed for delimiter.\"}\n\t}\n\tif len(escapeCharacter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 escape character is allowed.\"}\n\t}\n\tif delimiter == escapeCharacter {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Delimiter and escape character must be different.\"}\n\t}\n\tif path == \"\" {\n\t\treturn []string{\"\"}, nil\n\t}\n\n\tesc := escapeCharacter\n\tescEsc := esc + esc\n\tescDelim := esc + delimiter\n\td := delimiter[0]\n\te := escapeCharacter[0]\n\n\tif strings.IndexByte(path, d) < 0 {\n\t\tif preserveDelimiterEscaping {\n\t\t\treturn []string{path}, nil\n\t\t}\n\t\treturn []string{strings.ReplaceAll(path, escEsc, esc)}, nil\n\t}\n\n\tvar result []string\n\tstart := 0 // 目前這一段在 path 中的起點\n\tfor i := 0; i < len(path); i++ {\n\t\tif path[i] != d {\n\t\t\tcontinue\n\t\t}\n\t\t// 數緊前面連續的跳脫位元組。計數不會越過前一個 D（非 E），也不會越過 start 之前。\n\t\tr := 0\n\t\tfor j := i - 1; j >= 0 && path[j] == e; j-- {\n\t\t\tr++\n\t\t}\n\t\tif r%2 != 0 {\n\t\t\t// 奇數個跳脫：正規表示式不匹配這個 D，它留在文字中。\n\t\t\tcontinue\n\t\t}\n\t\t// 段落 = path[start : i-r]，後面接回 r 個跳脫字元。\n\t\tresult = append(result, path[start:i-r]+strings.Repeat(esc, r))\n\t\tstart = i + 1\n\t}\n\tresult = append(result, path[start:])\n\n\tif preserveDelimiterEscaping {\n\t\treturn result, nil\n\t}\n\n\tfor k, s := range result {\n\t\t// 與 PHP 相同：先 EE→E，再對結果做 ED→D（兩次都是由左至右、不重疊）。\n\t\ts = strings.ReplaceAll(s, escEsc, esc)\n\t\ts = strings.ReplaceAll(s, escDelim, delimiter)\n\t\tresult[k] = s\n\t}\n\treturn result, nil\n}\n",
+  "solution_sha256": "d5925c61e5d481706b0441f49c8b75e9a82f15f5cb2b554f3a305ff7e7c715ec",
+  "private_copy": "09-parse-path__no_cases_with_checklist_v2__haiku__3__20261227-211907-0df6",
+  "grading_error": null,
+  "report": {
+    "task": "09-parse-path",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 35,
+      "total": 35
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "24f419203ef5ee22f7e7e27799ab0e95b84ee2b5c0257ef04e35c464994622cc"
+}

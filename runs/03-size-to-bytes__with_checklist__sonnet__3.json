@@ -1,0 +1,255 @@
+{
+  "task": "03-size-to-bytes",
+  "condition": "with_checklist",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 1215337556,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 8772,
+      "cacheReadInputTokens": 96627,
+      "cacheCreationInputTokens": 27268,
+      "webSearchRequests": 0,
+      "costUSD": 0.20647469999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4746,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27268,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 27268,
+    "cache_read_input_tokens": 96627,
+    "output_tokens": 8772,
+    "output_tokens_details": {
+      "thinking_tokens": 4746
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27268,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.20647469999999998,
+  "max_run_usd": 1.0,
+  "num_turns": 5,
+  "seconds": 64.37,
+  "exit_code": 0,
+  "started_at": "2026-12-27T23:51:53+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "ba2e4995b317c510d91eda0667dc2d5c8de23c4fa8585502041f043c6b7ef398",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// PHP 數字字串允許出現在前後的空白字元。\nconst phpNumericSpaces = \" \\t\\n\\r\\v\\f\"\n\n// 依 PHP foreach 順序排列：後綴長度 3、2、1。\nvar sizePostfixes = []struct {\n\tlength      int\n\tmultipliers map[string]int64\n}{\n\t{3, map[string]int64{\n\t\t\"KiB\": 1 << 10, \"MiB\": 1 << 20, \"GiB\": 1 << 30, \"TiB\": 1 << 40, \"PiB\": 1 << 50,\n\t}},\n\t{2, map[string]int64{\n\t\t\"kB\": 1e3, \"MB\": 1e6, \"GB\": 1e9, \"TB\": 1e12, \"PB\": 1e15,\n\t}},\n\t{1, map[string]int64{\n\t\t\"k\": 1 << 10, \"K\": 1 << 10, \"m\": 1 << 20, \"M\": 1 << 20, \"g\": 1 << 30,\n\t\t\"G\": 1 << 30, \"t\": 1 << 40, \"T\": 1 << 40, \"p\": 1 << 50, \"P\": 1 << 50,\n\t}},\n}\n\n// ConvertHumanReadableSizeToBytes 對應 Yiisoft\\Strings\\NumericHelper::convertHumanReadableSizeToBytes。\nfunc ConvertHumanReadableSizeToBytes(str string) (int64, error) {\n\tif number, ok := numericString(str); ok {\n\t\treturn numericToInt(number), nil\n\t}\n\n\tfor _, group := range sizePostfixes {\n\t\t// 同 substr：字串比後綴短時，postfix 是整個字串，數字部分是空字串。\n\t\tcut := max(len(str)-group.length, 0)\n\t\tpostfix := str[cut:]\n\t\tif postfix == \"\" || strings.ContainsAny(postfix, \"0123456789\") {\n\t\t\tcontinue\n\t\t}\n\n\t\tnumber, ok := numericString(str[:cut])\n\t\tif !ok {\n\t\t\treturn 0, invalidArgument(\"Incorrect input string: \" + str)\n\t\t}\n\n\t\tmultiplier, ok := group.multipliers[postfix]\n\t\tif !ok {\n\t\t\treturn 0, invalidArgument(\"Not supported postfix '\" + postfix + \"' in input string: \" + str)\n\t\t}\n\n\t\treturn floatToInt(parseFloat(number) * float64(multiplier)), nil\n\t}\n\n\treturn 0, invalidArgument(\"Incorrect input string: \" + str)\n}\n\nfunc invalidArgument(message string) error {\n\treturn &PHPException{Class: \"InvalidArgumentException\", Message: message}\n}\n\n// numericString 對應 is_numeric，成立時回傳去掉前後空白的數字。\nfunc numericString(s string) (string, bool) {\n\ts = strings.Trim(s, phpNumericSpaces)\n\ti := 0\n\tsign := func() {\n\t\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\t\ti++\n\t\t}\n\t}\n\tdigits := func() int {\n\t\tstart := i\n\t\tfor i < len(s) && s[i] >= '0' && s[i] <= '9' {\n\t\t\ti++\n\t\t}\n\t\treturn i - start\n\t}\n\n\tsign()\n\tn := digits()\n\tif i < len(s) && s[i] == '.' {\n\t\ti++\n\t\tn += digits()\n\t}\n\tif n == 0 {\n\t\treturn \"\", false\n\t}\n\tif i < len(s) && (s[i] == 'e' || s[i] == 'E') {\n\t\ti++\n\t\tsign()\n\t\tif digits() == 0 {\n\t\t\treturn \"\", false\n\t\t}\n\t}\n\treturn s, i == len(s)\n}\n\n// parseFloat 只接受 numericString 通過的字串，結果比照 PHP 的 zend_strtod。\n// zend_strtod 會把大於 19999 的指數當成 19999；Go 的 ParseFloat 處理超長數字配\n// 大指數時也不準。所以先改寫成 0.<有效數字>e<指數> 再交給 ParseFloat。\nfunc parseFloat(number string) float64 {\n\tsign := \"\"\n\tif number[0] == '+' || number[0] == '-' {\n\t\tsign, number = number[:1], number[1:]\n\t}\n\n\tmantissa, exponentText := number, \"\"\n\tif i := strings.IndexAny(number, \"eE\"); i >= 0 {\n\t\tmantissa, exponentText = number[:i], number[i+1:]\n\t}\n\tinteger, fraction, _ := strings.Cut(mantissa, \".\")\n\n\texponent := 0\n\tif exponentText != \"\" {\n\t\tnegative := exponentText[0] == '-'\n\t\tfor _, c := range []byte(strings.TrimLeft(exponentText, \"+-\")) {\n\t\t\texponent = min(exponent*10+int(c-'0'), 19999)\n\t\t}\n\t\tif negative {\n\t\t\texponent = -exponent\n\t\t}\n\t}\n\n\tdigits := strings.TrimLeft(integer+fraction, \"0\")\n\t// 小數點相對於第一個有效數字的位置。\n\tpoint := len(digits) - len(fraction) + exponent\n\t// 超過 ±10000 時結果必定是 0 或無限大，壓小以免超出 ParseFloat 的指數上限。\n\tpoint = max(-10000, min(point, 10000))\n\n\t// 超出範圍時 ParseFloat 回傳 ±Inf，和 PHP 相同，所以忽略 err。\n\tf, _ := strconv.ParseFloat(sign+\"0.\"+digits+\"e\"+strconv.Itoa(point), 64)\n\treturn f\n}\n\n// numericToInt 對應 (int) 數字字串：整數直接取值；\n// 浮點寫法或超出範圍者先轉 float，超出 int 範圍時取極值，無限大得 0。\nfunc numericToInt(number string) int64 {\n\tif n, err := strconv.ParseInt(number, 10, 64); err == nil {\n\t\treturn n\n\t}\n\tf := parseFloat(number)\n\tswitch {\n\tcase math.IsInf(f, 0):\n\t\treturn 0\n\tcase f >= math.MaxInt64:\n\t\treturn math.MaxInt64\n\tcase f <= math.MinInt64:\n\t\treturn math.MinInt64\n\t}\n\treturn int64(f)\n}\n\n// floatToInt 對應 PHP 8.4 的 (int) float：無限大與 NaN 得 0，超出範圍時取模 2^64。\nfunc floatToInt(f float64) int64 {\n\tif math.IsInf(f, 0) || math.IsNaN(f) {\n\t\treturn 0\n\t}\n\tif f >= math.MinInt64 && f < math.MaxInt64 {\n\t\treturn int64(f)\n\t}\n\tm := math.Mod(f, 1<<64)\n\tif m < 0 {\n\t\tm += 1 << 64\n\t}\n\treturn int64(uint64(m))\n}\n",
+  "solution_sha256": "c7c6592bff25993355607ec176740f04938e3a55642f86de21b2ae0bea023991",
+  "private_copy": "03-size-to-bytes__with_checklist__sonnet__3__20261227-235153-2945",
+  "grading_error": null,
+  "report": {
+    "task": "03-size-to-bytes",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 54,
+      "total": 54
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 94
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "e1d7cbb32d9ba660c2c562342b4275efa8db08d04f3103bded02d2217ff9ea6b"
+}

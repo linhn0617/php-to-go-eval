@@ -1,0 +1,266 @@
+{
+  "task": "07-format-time",
+  "condition": "baseline",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 4039634620,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 14115,
+      "cacheReadInputTokens": 120995,
+      "cacheCreationInputTokens": 26548,
+      "webSearchRequests": 0,
+      "costUSD": 0.01357825,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11701,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26548,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26548,
+    "cache_read_input_tokens": 120995,
+    "output_tokens": 14115,
+    "output_tokens_details": {
+      "thinking_tokens": 11701
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26548,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.01357825,
+  "max_run_usd": 0.5,
+  "num_turns": 6,
+  "seconds": 71.84,
+  "exit_code": 0,
+  "started_at": "2026-12-27T23:38:10+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat internal/harness/call.go | head -80 && echo ---- && python3 -c \\\"\\nimport json\\nc=json.load(open('public_cases.json'))['cases']\\ne=json.load(open('public_expected.json'))['results']\\nfor x in c: print(x['id'], [ (a['t'],a['v']) for a in x['args']], e[x['id']])\\n\\\" && which php go\", \"description\": \"Inspect harness call logic, public cases, and tools\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "12597277847c6fccc4e94f8c51ef2a8354240b7b60a37971a3e4e91fb63ca79a",
+    "checklist_sha256": null,
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strconv\"\n\n// timeFormat 對應 PHP 的 $timeFormats 其中一列：[單位毫秒數, 單位名稱]。\ntype timeFormat struct {\n\tfactor int64\n\tunit   string\n}\n\n// timeFormats 對應 PHP 的 static $timeFormats。\nvar timeFormats = [...]timeFormat{\n\t{1, \"ms\"},\n\t{1000, \"s\"},\n\t{60000, \"min\"},\n\t{3600000, \"h\"},\n\t{86400000, \"d\"},\n}\n\n// timeEntry 對應 PHP 陣列 $times 的一個元素（鍵為 index，值為已格式化的字串）。\ntype timeEntry struct {\n\tkey  int64\n\ttext string\n}\n\n// FormatTime 對應 Symfony\\Component\\Console\\Helper\\Helper::formatTime。\n// secs 只會是 int64（PHP int）或 float64（PHP float）。\nfunc FormatTime(secs any, precision int64) (string, error) {\n\tvar ms int64\n\tswitch v := secs.(type) {\n\tcase int64:\n\t\tms = v * 1000\n\tcase float64:\n\t\t// PHP: (int) ($secs * 1000)，截斷朝 0 取整。\n\t\tms = int64(v * 1000)\n\t}\n\n\tif ms == 0 {\n\t\treturn \"< 1 ms\", nil\n\t}\n\n\tvar times []timeEntry\n\tfor index := range timeFormats {\n\t\tvar milliSeconds int64\n\t\tif index+1 < len(timeFormats) {\n\t\t\tmilliSeconds = ms % timeFormats[index+1].factor\n\t\t} else {\n\t\t\tmilliSeconds = ms\n\t\t}\n\n\t\t// PHP: if (isset($times[$index - $precision])) unset(...)\n\t\t// 只有鍵落在 [0, index-1] 之間才可能存在於 $times，\n\t\t// 也就是 precision 落在 [1, index]。其他情況（含整數溢位後變成\n\t\t// 超出 int 範圍的 float 鍵）都不會命中任何已存在的鍵，因此不做任何事。\n\t\tif precision >= 1 && precision <= int64(index) {\n\t\t\ttarget := int64(index) - precision\n\t\t\tfor i := range times {\n\t\t\t\tif times[i].key == target {\n\t\t\t\t\ttimes = append(times[:i], times[i+1:]...)\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif milliSeconds == 0 {\n\t\t\tcontinue\n\t\t}\n\n\t\t// 每一段的 milliSeconds 都是 format[index] 的整數倍，PHP 的 `/` 會得到 int。\n\t\tunitCount := milliSeconds / timeFormats[index].factor\n\t\ttimes = append(times, timeEntry{\n\t\t\tkey:  int64(index),\n\t\t\ttext: strconv.FormatInt(unitCount, 10) + \" \" + timeFormats[index].unit,\n\t\t})\n\n\t\tif ms == milliSeconds {\n\t\t\tbreak\n\t\t}\n\n\t\tms -= milliSeconds\n\t}\n\n\t// PHP: implode(', ', array_reverse($times))\n\tout := \"\"\n\tfor i := len(times) - 1; i >= 0; i-- {\n\t\tif out != \"\" {\n\t\t\tout += \", \"\n\t\t}\n\t\tout += times[i].text\n\t}\n\treturn out, nil\n}\n",
+  "solution_sha256": "22c7ffcc846be61b869a8f97bb57c8ac26dfa2560f354bb8a8e9ca52edcec62c",
+  "private_copy": "07-format-time__baseline__haiku__2__20261227-233810-fe49",
+  "grading_error": null,
+  "report": {
+    "task": "07-format-time",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 28,
+      "total": 28
+    },
+    "hidden": {
+      "passed": 35,
+      "total": 35
+    },
+    "statuses": {
+      "pass": 63
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "b6243497f7c6e3a2eca380e105236f5ffde7a03cc8119d0a7c8d20058df54e04"
+}

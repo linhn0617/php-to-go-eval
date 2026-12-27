@@ -1,0 +1,255 @@
+{
+  "task": "06-array-merge",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 1,
+  "seed": 4042745644,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 4958,
+      "cacheReadInputTokens": 58918,
+      "cacheCreationInputTokens": 18814,
+      "webSearchRequests": 0,
+      "costUSD": 0.1307438,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18814,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18814,
+    "cache_read_input_tokens": 58918,
+    "output_tokens": 4958,
+    "output_tokens_details": {
+      "thinking_tokens": 2450
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18814,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.1307438,
+  "max_run_usd": 1.0,
+  "num_turns": 4,
+  "seconds": 41.29,
+  "exit_code": 0,
+  "started_at": "2026-12-27T23:43:19+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "bf606cb5025b3042c147e05ad70982063ecd5a365e3eabb5de2c13f8f7b890f6",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"math\"\n\n// Merge 對應 Yiisoft\\Arrays\\ArrayHelper::merge。\n// 每個引數是一個陣列，個數不固定，可能是零個。\nfunc Merge(arrays ...Array) (Array, error) {\n\tif len(arrays) == 0 {\n\t\treturn Array{}, nil\n\t}\n\tresult := newMergeNode(arrays[0])\n\tfor _, a := range arrays[1:] {\n\t\tresult.merge(a)\n\t}\n\treturn result.export(), nil\n}\n\n// mergeNode 是合併中、可就地修改的陣列。\n// 輸入的 Array 永遠不修改；只有字串鍵底下需要遞迴合併的值會換成 *mergeNode，\n// 所以整數鍵底下的值一定是原本的輸入值。\ntype mergeNode struct {\n\tentries []Entry\n\tindex   map[any]int\n\tnext    int64 // PHP 的 nNextFreeElement；math.MinInt64 表示還沒有整數鍵\n}\n\nfunc newMergeNode(a Array) *mergeNode {\n\tn := &mergeNode{\n\t\tentries: make([]Entry, 0, len(a.Entries)),\n\t\tindex:   make(map[any]int, len(a.Entries)),\n\t\tnext:    math.MinInt64,\n\t}\n\tfor _, e := range a.Entries {\n\t\tn.add(e.Key, e.Value)\n\t}\n\treturn n\n}\n\n// add 在尾端加入一個不存在的鍵。\nfunc (n *mergeNode) add(key, value any) {\n\tn.index[key] = len(n.entries)\n\tn.entries = append(n.entries, Entry{Key: key, Value: value})\n\tif k, ok := key.(int64); ok && k >= n.next {\n\t\tn.next = k + 1\n\t}\n}\n\nfunc (n *mergeNode) merge(a Array) {\n\tfor _, e := range a.Entries {\n\t\ti, exists := n.index[e.Key]\n\t\tif k, isInt := e.Key.(int64); isInt {\n\t\t\tif !exists {\n\t\t\t\tn.add(k, e.Value)\n\t\t\t} else if !identical(n.entries[i].Value, e.Value) {\n\t\t\t\tnext := n.next\n\t\t\t\tif next == math.MinInt64 {\n\t\t\t\t\tnext = 0\n\t\t\t\t}\n\t\t\t\tn.add(next, e.Value)\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tif !exists {\n\t\t\tn.add(e.Key, e.Value)\n\t\t\tcontinue\n\t\t}\n\t\tif value, ok := e.Value.(Array); ok {\n\t\t\tswitch old := n.entries[i].Value.(type) {\n\t\t\tcase *mergeNode:\n\t\t\t\told.merge(value)\n\t\t\t\tcontinue\n\t\t\tcase Array:\n\t\t\t\tchild := newMergeNode(old)\n\t\t\t\tchild.merge(value)\n\t\t\t\tn.entries[i].Value = child\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tn.entries[i].Value = e.Value\n\t}\n}\n\nfunc (n *mergeNode) export() Array {\n\tif len(n.entries) == 0 {\n\t\treturn Array{}\n\t}\n\tfor i := range n.entries {\n\t\tif child, ok := n.entries[i].Value.(*mergeNode); ok {\n\t\t\tn.entries[i].Value = child.export()\n\t\t}\n\t}\n\treturn Array{Entries: n.entries}\n}\n\n// identical 對應 PHP 的 ===：陣列要有相同順序的相同鍵值組。\nfunc identical(a, b any) bool {\n\tx, ok := a.(Array)\n\tif !ok {\n\t\t// 其餘型別都可以直接用 ==：型別不同即不相等，0.0 與 -0.0 相等。\n\t\tif _, isArray := b.(Array); isArray {\n\t\t\treturn false\n\t\t}\n\t\treturn a == b\n\t}\n\ty, ok := b.(Array)\n\tif !ok || len(x.Entries) != len(y.Entries) {\n\t\treturn false\n\t}\n\tfor i, e := range x.Entries {\n\t\tif e.Key != y.Entries[i].Key || !identical(e.Value, y.Entries[i].Value) {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n",
+  "solution_sha256": "70190fccb23da1134e064232a111835b7f1a09b2dbad2606388dbcca7cb8b11f",
+  "private_copy": "06-array-merge__baseline__sonnet__1__20261227-234319-50f9",
+  "grading_error": null,
+  "report": {
+    "task": "06-array-merge",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 5,
+      "total": 5
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 45
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "a80d33bf1a40cb899529472d074a6ef9fd00fef78246d5adee0ca7cb68cdc0bd"
+}

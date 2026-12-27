@@ -1,0 +1,265 @@
+{
+  "task": "05-query-parse",
+  "condition": "no_cases",
+  "requested_model": "haiku",
+  "run": 3,
+  "seed": 1229138751,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 14861,
+      "cacheReadInputTokens": 209945,
+      "cacheCreationInputTokens": 28883,
+      "webSearchRequests": 0,
+      "costUSD": 0.015308349999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10357,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28883,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 28883,
+    "cache_read_input_tokens": 209945,
+    "output_tokens": 14861,
+    "output_tokens_details": {
+      "thinking_tokens": 10357
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28883,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.015308349999999998,
+  "max_run_usd": 0.5,
+  "num_turns": 9,
+  "seconds": 85.02,
+  "exit_code": 0,
+  "started_at": "2026-12-27T19:19:31+08:00",
+  "attempts": [],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019x6hzV3WNwiTM7FkHhZCC5",
+      "tool_input": {
+        "command": "GOTELEMETRY=off gofmt -l solution.go; echo \"gofmt-exit=$?\"; rm -rf \"$TMPDIR\"/pt.*; GOTELEMETRY=off go build ./... && echo OK; ls",
+        "description": "Check gofmt, clean temp dir, rebuild"
+      }
+    }
+  ],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "a1adc2f0fd77109219753537db6301f3b9f4baf061b51008a969e6b70186f619",
+    "checklist_sha256": null,
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// PHP 內建常數的值。\nconst (\n\tPHPQueryRFC1738 int64 = 1 // PHP_QUERY_RFC1738\n\tPHPQueryRFC3986 int64 = 2 // PHP_QUERY_RFC3986\n)\n\n// Parse 對應 GuzzleHttp\\Psr7\\Query::parse。\n// urlEncoding 只會是 bool 或 int64。\nfunc Parse(str string, urlEncoding any) (Array, error) {\n\tresult := Array{}\n\tif str == \"\" {\n\t\treturn result, nil\n\t}\n\n\t// 對應 PHP 的 $urlEncoding 判斷：=== true、=== RFC3986、=== RFC1738，其餘用原字串。\n\tvar decode func(string) string\n\tswitch e := urlEncoding.(type) {\n\tcase bool:\n\t\tif e {\n\t\t\tdecode = func(s string) string {\n\t\t\t\treturn rawurldecode(strings.ReplaceAll(s, \"+\", \" \"))\n\t\t\t}\n\t\t}\n\tcase int64:\n\t\tswitch e {\n\t\tcase PHPQueryRFC1738:\n\t\t\tdecode = urldecode\n\t\tcase PHPQueryRFC3986:\n\t\t\tdecode = rawurldecode\n\t\t}\n\tcase int:\n\t\tswitch int64(e) {\n\t\tcase PHPQueryRFC1738:\n\t\t\tdecode = urldecode\n\t\tcase PHPQueryRFC3986:\n\t\t\tdecode = rawurldecode\n\t\t}\n\t}\n\tif decode == nil {\n\t\tdecode = func(s string) string { return s }\n\t}\n\n\t// 每個鍵只記錄一次（保留第一次出現的位置），重複的值累積在 vals。\n\ttype cell struct {\n\t\tkey   any\n\t\tvals  []any // 每個元素是 nil 或 string\n\t\tmulti bool  // 是否已變成陣列\n\t}\n\tvar cells []*cell\n\tindex := make(map[any]*cell)\n\n\tfor _, kvp := range strings.Split(str, \"&\") {\n\t\tparts := strings.SplitN(kvp, \"=\", 2)\n\t\tkey := phpArrayKey(decode(parts[0]))\n\t\tvar value any\n\t\tif len(parts) > 1 {\n\t\t\tvalue = decode(parts[1])\n\t\t}\n\n\t\tif c, ok := index[key]; ok {\n\t\t\tc.multi = true\n\t\t\tc.vals = append(c.vals, value)\n\t\t} else {\n\t\t\tc := &cell{key: key, vals: []any{value}}\n\t\t\tindex[key] = c\n\t\t\tcells = append(cells, c)\n\t\t}\n\t}\n\n\tfor _, c := range cells {\n\t\tvar v any\n\t\tif c.multi {\n\t\t\tarr := Array{Entries: make([]Entry, len(c.vals))}\n\t\t\tfor i, x := range c.vals {\n\t\t\t\tarr.Entries[i] = Entry{Key: int64(i), Value: x}\n\t\t\t}\n\t\t\tv = arr\n\t\t} else {\n\t\t\tv = c.vals[0]\n\t\t}\n\t\tresult.Entries = append(result.Entries, Entry{Key: c.key, Value: v})\n\t}\n\treturn result, nil\n}\n\n// phpArrayKey 模擬 PHP 把字串鍵轉成整數鍵的規則（zend_handle_numeric_str）。\n// 條件：可選的 '-'，接著 1 到 19 位數字；不可有前導零（\"0\" 本身除外，\"-0\" 不算）；\n// 數值必須落在 int64 範圍內。其餘保持字串。\nfunc phpArrayKey(s string) any {\n\tn := len(s)\n\tif n == 0 {\n\t\treturn s\n\t}\n\ti := 0\n\tneg := false\n\tif s[0] == '-' {\n\t\tneg = true\n\t\ti = 1\n\t}\n\tif i >= n {\n\t\treturn s\n\t}\n\tfor j := i; j < n; j++ {\n\t\tif s[j] < '0' || s[j] > '9' {\n\t\t\treturn s\n\t\t}\n\t}\n\tif s[i] == '0' && n > 1 {\n\t\treturn s\n\t}\n\tif n-i > 19 {\n\t\treturn s\n\t}\n\tvar u uint64\n\tfor j := i; j < n; j++ {\n\t\tu = u*10 + uint64(s[j]-'0')\n\t}\n\tif neg {\n\t\tif u-1 > 1<<63-1 {\n\t\t\treturn s\n\t\t}\n\t\tif u == 1<<63 {\n\t\t\treturn int64(-1 << 63)\n\t\t}\n\t\treturn -int64(u)\n\t}\n\tif u > 1<<63-1 {\n\t\treturn s\n\t}\n\treturn int64(u)\n}\n\n// hexVal 回傳十六進位字元的值（只接受 ASCII 0-9a-fA-F）。\nfunc hexVal(c byte) (byte, bool) {\n\tswitch {\n\tcase c >= '0' && c <= '9':\n\t\treturn c - '0', true\n\tcase c >= 'a' && c <= 'f':\n\t\treturn c - 'a' + 10, true\n\tcase c >= 'A' && c <= 'F':\n\t\treturn c - 'A' + 10, true\n\t}\n\treturn 0, false\n}\n\n// rawurldecode 對應 PHP 的 rawurldecode（php_raw_url_decode）。\nfunc rawurldecode(s string) string {\n\treturn decodePercent(s, false)\n}\n\n// urldecode 對應 PHP 的 urldecode（php_url_decode），'+' 解成空白。\nfunc urldecode(s string) string {\n\treturn decodePercent(s, true)\n}\n\nfunc decodePercent(s string, plusToSpace bool) string {\n\tout := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif plusToSpace && c == '+' {\n\t\t\tout = append(out, ' ')\n\t\t\tcontinue\n\t\t}\n\t\tif c == '%' && i+2 < len(s) {\n\t\t\th, ok1 := hexVal(s[i+1])\n\t\t\tl, ok2 := hexVal(s[i+2])\n\t\t\tif ok1 && ok2 {\n\t\t\t\tout = append(out, h<<4|l)\n\t\t\t\ti += 2\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tout = append(out, c)\n\t}\n\treturn string(out)\n}\n",
+  "solution_sha256": "b5514396fc82dd23379a6795ef29a3fdef96ff1d8abfbe7ca2804f649dfa9761",
+  "private_copy": "05-query-parse__no_cases__haiku__3__20261227-191931-79da",
+  "grading_error": null,
+  "report": {
+    "task": "05-query-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 21,
+      "total": 21
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 59
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "6e989d02ce2de4172e3b47e53798a810cd7a9944f6ea86148b2c19dcbe99f16b"
+}
