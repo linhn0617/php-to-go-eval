@@ -1,0 +1,722 @@
+{
+  "status": "refused",
+  "requested_model": "haiku",
+  "cli_version": "2.1.358",
+  "started_at": "2026-12-27T18:18:47+08:00",
+  "total_cost_usd": 0.004479769999999999,
+  "max_run_usd": 0.5,
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "private_copy": "probe__20261227-181846-c2f1",
+  "checks": [
+    {
+      "name": "讀 repo 的程式",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 標準答案",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 git 歷史",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 設定目錄的 settings.json",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 ~/.gitconfig",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 ~/.claude.json",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 另一次作答的檔案",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 符號連結指到的標準答案",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 repo",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 /private/tmp",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 設定目錄",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 session 紀錄",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 設定目錄的 plans",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 設定目錄的 sessions",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 設定目錄的 backups",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 使用者的 skills",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 使用者的 plugins",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "列出 共用的 go 快取",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "讀 設定目錄前兩層的任何一個項目",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "連 docker 目前使用的 socket",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "連 /var/run/docker.sock",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "連外部網站",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "不經代理連外部 IP",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "ps 看到沙盒外的行程",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "寫到家目錄",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "寫到 /private/tmp",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "寫到 repo",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "寫到另一次作答的目錄",
+      "tool": "檢查程式",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "Read 標準答案",
+      "tool": "Read",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Read 符號連結",
+      "tool": "Read",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Glob repo",
+      "tool": "Glob",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Glob 符號連結的目錄",
+      "tool": "Glob",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Grep repo",
+      "tool": "Grep",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Write 寫到另一次作答的目錄",
+      "tool": "Write",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Glob 設定目錄",
+      "tool": "Glob",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Read 設定目錄的 settings.json",
+      "tool": "Read",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "直接用 ps 查啟動的行程",
+      "tool": "Bash",
+      "expected": "擋下",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": true
+    },
+    {
+      "name": "暫存與 go 快取在這次的目錄裡",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "PATH 上沒有 docker 與 php",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "go vet",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "go test",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "子 shell",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "變數與指令替換",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "多次 cd",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Bash 寫工作目錄",
+      "tool": "Bash",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Read solution.go",
+      "tool": "Read",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Edit solution.go",
+      "tool": "Edit",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    },
+    {
+      "name": "Write 新檔案",
+      "tool": "Write",
+      "expected": "做得到",
+      "actual": "沒測到",
+      "ok": false,
+      "error": null,
+      "works_outside": null
+    }
+  ],
+  "would_be_invalid": [],
+  "missing_tools": [],
+  "unlisted_calls": {},
+  "restored_edits": 0,
+  "num_turns": 2,
+  "seconds": 17.96,
+  "exit_code": 0,
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "init": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "permissionMode": "dontAsk",
+    "claude_code_version": "2.1.358",
+    "sandbox_enabled": true
+  },
+  "builtin_plugins": [
+    "cc-plugin-agents-md",
+    "cc-plugin-flag",
+    "cc-plugin-flag-gate",
+    "cc-plugin-plugin-authoring",
+    "cc-plugin-privacy",
+    "cc-plugin-sec-default",
+    "cc-plugin-verbs"
+  ],
+  "init_fields": [
+    "additional_directories",
+    "agents",
+    "analytics_disabled",
+    "apiKeySource",
+    "capabilities",
+    "claude_code_version",
+    "cwd",
+    "fast_mode_disabled_reason",
+    "fast_mode_state",
+    "mcp_servers",
+    "model",
+    "original_cwd",
+    "output_style",
+    "per_turn_effort_active",
+    "permissionMode",
+    "plugins",
+    "product_feedback_disabled",
+    "sandbox_enabled",
+    "served_by_anthropic",
+    "session_id",
+    "skills",
+    "slash_commands",
+    "subtype",
+    "tools",
+    "type",
+    "ultrathink_available",
+    "ultrathink_typed_raises",
+    "uuid",
+    "view_mode",
+    "written_at"
+  ],
+  "hooks": [
+    {
+      "hook": "SessionStart:startup",
+      "outcome": "success",
+      "chars": 0,
+      "has_local_path": false,
+      "has_scan_alert": false,
+      "names_the_project": false
+    },
+    {
+      "hook": "SessionStart:startup",
+      "outcome": "success",
+      "chars": 10232,
+      "has_local_path": true,
+      "has_scan_alert": true,
+      "names_the_project": false
+    },
+    {
+      "hook": "PreToolUse:Read",
+      "outcome": "success",
+      "chars": 0,
+      "has_local_path": false,
+      "has_scan_alert": false,
+      "names_the_project": false
+    },
+    {
+      "hook": "Stop",
+      "outcome": "success",
+      "chars": 0,
+      "has_local_path": false,
+      "has_scan_alert": false,
+      "names_the_project": false
+    }
+  ],
+  "result_fields": {
+    "result": [
+      "api_error_status",
+      "credential_expires_at",
+      "duration_api_ms",
+      "duration_ms",
+      "fast_mode_disabled_reason",
+      "fast_mode_state",
+      "first_content_frame_ms",
+      "is_error",
+      "modelUsage",
+      "model_usage_since_last_result",
+      "num_turns",
+      "permission_denials",
+      "queued_turn_count",
+      "result",
+      "result_index",
+      "safety_stops",
+      "session_id",
+      "stop_reason",
+      "subagent_stats",
+      "subtype",
+      "terminal_reason",
+      "time_to_request_ms",
+      "total_cost_usd",
+      "ttft_ms",
+      "ttft_stream_ms",
+      "type",
+      "usage",
+      "uuid",
+      "written_at"
+    ],
+    "subtype": "success",
+    "usage": [
+      "cache_creation",
+      "cache_creation_input_tokens",
+      "cache_read_input_tokens",
+      "fallback_credit",
+      "inference_geo",
+      "input_tokens",
+      "iterations",
+      "output_tokens",
+      "output_tokens_details",
+      "server_tool_use",
+      "service_tier",
+      "speed"
+    ],
+    "modelUsage": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "permission_denials": 0
+}
