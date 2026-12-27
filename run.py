@@ -681,7 +681,7 @@ def trace_lines(text):
 
 @functools.cache
 def reference_traces():
-    """{"題目/實作": 特徵行}，六題全部。"""
+    """{"題目/實作": 特徵行}，全部題目。"""
     found = {p.parent: trace_lines(p.read_text(encoding="utf-8"))
              for p in sorted((REPO / "references").glob("*/*/solution.go"))}
     tasks = {}

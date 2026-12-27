@@ -1,0 +1,242 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "01-compare-rules",
+ "cases_sha256": "be0f4978bd62eb70f6d957b270b1e8588e793e9cca3f236cd4f09493dbcdfcfa",
+ "results": {
+  "hid-01": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-02": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-03": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-04": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-05": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-06": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-07": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-08": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-09": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-10": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-11": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-12": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-13": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-14": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-15": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-16": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-17": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-18": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-19": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-20": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-21": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-22": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-23": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-24": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-25": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-26": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-27": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-28": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-29": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-30": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-31": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-32": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-33": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-34": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "hid-35": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-36": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-37": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-38": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "hid-39": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  }
+ }
+}

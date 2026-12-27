@@ -42,6 +42,26 @@ def reference_names():
 
 
 EXPECTED = {
+    "01-compare-rules/correct": (True, set(), set()),
+    "01-compare-rules/wrong_bool_word": (False, {grade.MISMATCH}, {"bool_cast"}),
+    "01-compare-rules/wrong_compare_as_float": (False, {grade.MISMATCH}, {"large_integer"}),
+    "01-compare-rules/wrong_leading_number_limit": (False, {grade.MISMATCH}, {"string_fallback"}),
+    "01-compare-rules/wrong_null_as_empty": (False, {grade.MISMATCH}, {"null_value"}),
+    "01-compare-rules/wrong_parse_float_numeric": (False, {grade.MISMATCH}, {"numeric_whitespace", "numeric_syntax"}),
+    "01-compare-rules/wrong_shortest_float": (False, {grade.MISMATCH}, {"float_cast"}),
+    "01-compare-rules/wrong_skip_empty_items": (False, {grade.MISMATCH}, {"bool_cast", "list_split"}),
+    "01-compare-rules/wrong_trim_space": (False, {grade.MISMATCH}, {"trim_chars"}),
+    "02-date-to-excel/correct": (True, set(), set()),
+    "02-date-to-excel/wrong_calendar_fallback": (False, {grade.MISMATCH}, {"calendar_other"}),
+    "02-date-to-excel/wrong_leap_by_date": (False, {grade.MISMATCH}, {"before_1900", "year_digits"}),
+    "02-date-to-excel/wrong_normalized_month": (
+        False, {grade.MISMATCH}, {"leap_1900", "before_1900", "month_overflow"}),
+    "02-date-to-excel/wrong_numeric_century": (False, {grade.MISMATCH}, {"year_digits"}),
+    "02-date-to-excel/wrong_split_time": (False, {grade.MISMATCH}, {"time_fraction"}),
+    "02-date-to-excel/wrong_time_package": (
+        False, {grade.MISMATCH}, {"leap_1900", "before_1900", "month_overflow", "year_digits"}),
+    "02-date-to-excel/wrong_truncating_division": (
+        False, {grade.MISMATCH}, {"month_overflow", "year_digits"}),
     "03-size-to-bytes/correct": (True, set(), set()),
     "03-size-to-bytes/wrong_digit_after_dot": (False, {grade.MISMATCH}, {"numeric_syntax"}),
     "03-size-to-bytes/wrong_hex_float": (False, {grade.MISMATCH}, {"numeric_syntax"}),
@@ -55,6 +75,13 @@ EXPECTED = {
         {"numeric_padding", "postfix_window", "numeric_syntax", "multibyte_input", "large_integer"}),
     "03-size-to-bytes/wrong_round": (False, {grade.MISMATCH}, {"fraction_truncation"}),
     "03-size-to-bytes/wrong_trim_input": (False, {grade.MISMATCH}, {"postfix_window", "multibyte_input"}),
+    "04-truncate/correct": (True, set(), set()),
+    "04-truncate/wrong_ascii_space": (False, {grade.MISMATCH}, {"non_ascii_spaces"}),
+    "04-truncate/wrong_break_at_zero": (False, {grade.MISMATCH}, {"break_position_edges"}),
+    "04-truncate/wrong_empty_guard": (False, {grade.MISMATCH}, {"nothing_to_shorten_below_one"}),
+    "04-truncate/wrong_no_dotall": (False, {grade.MISMATCH}, {"line_breaks_inside"}),
+    "04-truncate/wrong_regexp_repeat": (False, {grade.PANIC}, {"long_text_large_limit"}),
+    "04-truncate/wrong_unicode_punct": (False, {grade.MISMATCH}, {"wide_punctuation", "codepoint_cut"}),
     "05-query-parse/correct": (True, set(), set()),
     "05-query-parse/wrong_loose_int_key": (False, {grade.MISMATCH}, {"string_numeric_key"}),
     "05-query-parse/wrong_net_url": (
@@ -63,6 +90,18 @@ EXPECTED = {
          "separator", "plus_sign", "duplicate_key"}),
     "05-query-parse/wrong_signed_hex": (False, {grade.MISMATCH}, {"malformed_percent"}),
     "05-query-parse/wrong_unescape_fallback": (False, {grade.MISMATCH}, {"malformed_percent"}),
+    "06-array-merge/correct": (True, set(), set()),
+    "06-array-merge/wrong_append_new_key": (
+        False, {grade.MISMATCH}, {"int_key_kept", "collision_next_index", "negative_keys"}),
+    "06-array-merge/wrong_dedupe_anywhere": (False, {grade.MISMATCH}, {"strict_identity", "value_at_other_key"}),
+    "06-array-merge/wrong_loose_equal": (
+        False, {grade.MISMATCH}, {"strict_identity", "signed_zero", "array_identity"}),
+    "06-array-merge/wrong_next_from_zero": (False, {grade.MISMATCH}, {"negative_keys", "nested_merge"}),
+    "06-array-merge/wrong_next_is_length": (
+        False, {grade.MISMATCH}, {"collision_next_index", "negative_keys", "array_identity", "nested_merge"}),
+    "06-array-merge/wrong_numeric_string_key": (False, {grade.MISMATCH}, {"literal_string_key"}),
+    "06-array-merge/wrong_recurse_int_keys": (False, {grade.MISMATCH}, {"array_identity"}),
+    "06-array-merge/wrong_unordered_equal": (False, {grade.MISMATCH}, {"array_identity"}),
     "07-format-time/correct": (True, set(), set()),
     "07-format-time/wrong_count_nonzero": (
         False, {grade.MISMATCH}, {"zero_unit_in_window", "precision_range"}),

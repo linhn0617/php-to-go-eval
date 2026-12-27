@@ -1,0 +1,25 @@
+{
+    "task": "06-array-merge",
+    "fake": false,
+    "generated_by": {
+        "image": "php:8.4.29-cli-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e",
+        "php_version": "8.4.29",
+        "php_int_size": 8,
+        "os": "Linux",
+        "machine": "aarch64",
+        "precision": "14",
+        "serialize_precision": "-1",
+        "mbstring": true,
+        "pcre_version": "10.44 2024-06-07",
+        "pcre_jit": "1"
+    },
+    "source_sha256": "7eedbc7b60aea52d69a8acd46aa3518fc59d8d714066c5275732bb48269bb2b7",
+    "cases_sha256": "2f2dd307c6808aea2faa95c146e4ee9a4161154c7699e3a5d50f47ef178d2ba2",
+    "results": {
+        "pub-01": {"return":{"t":"list","v":[]}},
+        "pub-02": {"return":{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"Yii"}],[{"t":"str","v":"version"},{"t":"str","v":"2.0"}],[{"t":"str","v":"options"},{"t":"map","v":[[{"t":"str","v":"namespace"},{"t":"bool","v":true}],[{"t":"str","v":"unittest"},{"t":"bool","v":true}]]}],[{"t":"str","v":"features"},{"t":"list","v":[{"t":"str","v":"mvc"},{"t":"str","v":"gii"},{"t":"str","v":"debug"}]}],[{"t":"int","v":"0"},{"t":"str","v":"foo"}]]}},
+        "pub-03": {"return":{"t":"list","v":[{"t":"str","v":"firstValue"},{"t":"null"},{"t":"str","v":"secondValue"},{"t":"str","v":"thirdValue"}]}},
+        "pub-04": {"return":{"t":"list","v":[{"t":"str","v":"2019-01-25"}]}},
+        "pub-05": {"return":{"t":"map","v":[[{"t":"str","v":"top"},{"t":"int","v":"3"}],[{"t":"str","v":"n1"},{"t":"map","v":[[{"t":"str","v":"n1-1"},{"t":"int","v":"3"}],[{"t":"str","v":"n1-2"},{"t":"str","v":"x"}],[{"t":"str","v":"n1-3"},{"t":"str","v":"y"}]]}],[{"t":"str","v":"n2"},{"t":"map","v":[[{"t":"str","v":"n2-1"},{"t":"list","v":[{"t":"int","v":"1"},{"t":"int","v":"2"},{"t":"int","v":"3"},{"t":"int","v":"4"}]}],[{"t":"str","v":"n2-2"},{"t":"str","v":"a"}],[{"t":"str","v":"more"},{"t":"map","v":[[{"t":"str","v":"more1"},{"t":"list","v":[{"t":"int","v":"6"},{"t":"int","v":"7"},{"t":"int","v":"8"},{"t":"int","v":"9"}]}],[{"t":"str","v":"more2"},{"t":"str","v":"b"}]]}]]}]]}}
+    }
+}

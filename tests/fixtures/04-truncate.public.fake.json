@@ -1,0 +1,224 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "04-truncate",
+ "cases_sha256": "ef938f46c0649485d43698c7889b0595ba5723ca91016cd70f7424992a196d1a",
+ "results": {
+  "pub-01": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "str",
+    "v": "Ř…"
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "str",
+    "v": "Ře…"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "str",
+    "v": "Řek…"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte,…"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte,…"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte,…"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak…"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se…"
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se …"
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se …"
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes…"
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes)…"
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes) máte?"
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes) máte?"
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "str",
+    "v": "mañ"
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "str",
+    "v": "man"
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "str",
+    "v": "Hello..."
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "str",
+    "v": "Hello [more]"
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "str",
+    "v": "Hello"
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "str",
+    "v": "Příliš…"
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "str",
+    "v": "Příliš žluťoučký…"
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "str",
+    "v": "Съешь же…"
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "str",
+    "v": "abc…"
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "str",
+    "v": "12345…"
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "str",
+    "v": ""
+   }
+  },
+  "pub-29": {
+   "return": {
+    "t": "str",
+    "v": ""
+   }
+  },
+  "pub-30": {
+   "return": {
+    "t": "str",
+    "v": "Hello"
+   }
+  },
+  "pub-31": {
+   "return": {
+    "t": "str",
+    "v": "Test"
+   }
+  },
+  "pub-32": {
+   "return": {
+    "t": "str",
+    "v": "Hello,…"
+   }
+  },
+  "pub-33": {
+   "return": {
+    "t": "str",
+    "v": "one-two…"
+   }
+  },
+  "pub-34": {
+   "return": {
+    "t": "str",
+    "v": "path…"
+   }
+  },
+  "pub-35": {
+   "return": {
+    "t": "str",
+    "v": "Hello…"
+   }
+  },
+  "pub-36": {
+   "return": {
+    "t": "str",
+    "v": "😀😀😀…"
+   }
+  }
+ }
+}

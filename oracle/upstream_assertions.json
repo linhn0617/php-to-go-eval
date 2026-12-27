@@ -1,4 +1,362 @@
 {
+ "01-compare-rules": {
+  "pub-01": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-29": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-30": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-31": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-32": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-33": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-34": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-35": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-36": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-37": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-38": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-39": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-40": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-41": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-42": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-43": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-44": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-45": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-46": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-47": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-48": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  }
+ },
+ "02-date-to-excel": {
+  "pub-01": {
+   "return": {
+    "t": "int",
+    "v": "714"
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "int",
+    "v": "1461"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "int",
+    "v": "1462"
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "int",
+    "v": "1463"
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "int",
+    "v": "22269"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "int",
+    "v": "25569"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "int",
+    "v": "30292"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "int",
+    "v": "39611"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "int",
+    "v": "50424"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "float",
+    "v": "1234.56789"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "float",
+    "v": "12345.6789"
+   }
+  }
+ },
  "03-size-to-bytes": {
   "pub-01": {
    "return": {
@@ -355,6 +713,224 @@
      "t": "str",
      "v": "Incorrect input string: "
     }
+   }
+  }
+ },
+ "04-truncate": {
+  "pub-01": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "str",
+    "v": "Ř…"
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "str",
+    "v": "Ře…"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "str",
+    "v": "Řek…"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte,…"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte,…"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte,…"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak…"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se…"
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se …"
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se …"
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes…"
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes)…"
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes) máte?"
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "str",
+    "v": "Řekněte, jak se (dnes) máte?"
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "str",
+    "v": "mañ"
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "str",
+    "v": "man"
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "str",
+    "v": "Hello..."
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "str",
+    "v": "Hello [more]"
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "str",
+    "v": "Hello"
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "str",
+    "v": "Příliš…"
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "str",
+    "v": "Příliš žluťoučký…"
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "str",
+    "v": "Съешь же…"
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "str",
+    "v": "abc…"
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "str",
+    "v": "12345…"
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "str",
+    "v": ""
+   }
+  },
+  "pub-29": {
+   "return": {
+    "t": "str",
+    "v": ""
+   }
+  },
+  "pub-30": {
+   "return": {
+    "t": "str",
+    "v": "Hello"
+   }
+  },
+  "pub-31": {
+   "return": {
+    "t": "str",
+    "v": "Test"
+   }
+  },
+  "pub-32": {
+   "return": {
+    "t": "str",
+    "v": "Hello,…"
+   }
+  },
+  "pub-33": {
+   "return": {
+    "t": "str",
+    "v": "one-two…"
+   }
+  },
+  "pub-34": {
+   "return": {
+    "t": "str",
+    "v": "path…"
+   }
+  },
+  "pub-35": {
+   "return": {
+    "t": "str",
+    "v": "Hello…"
+   }
+  },
+  "pub-36": {
+   "return": {
+    "t": "str",
+    "v": "😀😀😀…"
    }
   }
  },
@@ -807,6 +1383,292 @@
       {
        "t": "str",
        "v": "foo bar"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "06-array-merge": {
+  "pub-01": {
+   "return": {
+    "t": "list",
+    "v": []
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "name"
+      },
+      {
+       "t": "str",
+       "v": "Yii"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "version"
+      },
+      {
+       "t": "str",
+       "v": "2.0"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "options"
+      },
+      {
+       "t": "map",
+       "v": [
+        [
+         {
+          "t": "str",
+          "v": "namespace"
+         },
+         {
+          "t": "bool",
+          "v": true
+         }
+        ],
+        [
+         {
+          "t": "str",
+          "v": "unittest"
+         },
+         {
+          "t": "bool",
+          "v": true
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "features"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "mvc"
+        },
+        {
+         "t": "str",
+         "v": "gii"
+        },
+        {
+         "t": "str",
+         "v": "debug"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "t": "int",
+       "v": "0"
+      },
+      {
+       "t": "str",
+       "v": "foo"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "firstValue"
+     },
+     {
+      "t": "null"
+     },
+     {
+      "t": "str",
+      "v": "secondValue"
+     },
+     {
+      "t": "str",
+      "v": "thirdValue"
+     }
+    ]
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "2019-01-25"
+     }
+    ]
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "top"
+      },
+      {
+       "t": "int",
+       "v": "3"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "n1"
+      },
+      {
+       "t": "map",
+       "v": [
+        [
+         {
+          "t": "str",
+          "v": "n1-1"
+         },
+         {
+          "t": "int",
+          "v": "3"
+         }
+        ],
+        [
+         {
+          "t": "str",
+          "v": "n1-2"
+         },
+         {
+          "t": "str",
+          "v": "x"
+         }
+        ],
+        [
+         {
+          "t": "str",
+          "v": "n1-3"
+         },
+         {
+          "t": "str",
+          "v": "y"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "n2"
+      },
+      {
+       "t": "map",
+       "v": [
+        [
+         {
+          "t": "str",
+          "v": "n2-1"
+         },
+         {
+          "t": "list",
+          "v": [
+           {
+            "t": "int",
+            "v": "1"
+           },
+           {
+            "t": "int",
+            "v": "2"
+           },
+           {
+            "t": "int",
+            "v": "3"
+           },
+           {
+            "t": "int",
+            "v": "4"
+           }
+          ]
+         }
+        ],
+        [
+         {
+          "t": "str",
+          "v": "n2-2"
+         },
+         {
+          "t": "str",
+          "v": "a"
+         }
+        ],
+        [
+         {
+          "t": "str",
+          "v": "more"
+         },
+         {
+          "t": "map",
+          "v": [
+           [
+            {
+             "t": "str",
+             "v": "more1"
+            },
+            {
+             "t": "list",
+             "v": [
+              {
+               "t": "int",
+               "v": "6"
+              },
+              {
+               "t": "int",
+               "v": "7"
+              },
+              {
+               "t": "int",
+               "v": "8"
+              },
+              {
+               "t": "int",
+               "v": "9"
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "t": "str",
+             "v": "more2"
+            },
+            {
+             "t": "str",
+             "v": "b"
+            }
+           ]
+          ]
+         }
+        ]
+       ]
       }
      ]
     ]

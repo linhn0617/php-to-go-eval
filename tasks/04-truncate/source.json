@@ -1,0 +1,56 @@
+{
+  "repo": "nette/utils",
+  "commit": "a3f9e75b5f669d6fa509343d14b450a66212c7a6",
+  "file": "src/Utils/Strings.php",
+  "lines": [
+    [
+      110,
+      128
+    ],
+    [
+      256,
+      276
+    ],
+    [
+      389,
+      400
+    ],
+    [
+      552,
+      586
+    ],
+    [
+      721,
+      741
+    ]
+  ],
+  "url": [
+    "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/src/Utils/Strings.php#L110-L128",
+    "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/src/Utils/Strings.php#L256-L276",
+    "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/src/Utils/Strings.php#L389-L400",
+    "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/src/Utils/Strings.php#L552-L586",
+    "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/src/Utils/Strings.php#L721-L741"
+  ],
+  "test_url": "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/tests/Utils/Strings.truncate().phpt",
+  "file_context": [
+    "<?php declare(strict_types=1);",
+    "namespace Nette\\Utils;",
+    "class Strings"
+  ],
+  "excerpt_sha256": "08c4bdcad5bed13e46a1b43ff2c1223cda86595372272ac156249f715b1ad942",
+  "full_file_sha256": "c2d3cb194bbc33a435be274c8b7addc8162144fa15ceade9fd8949f702136400",
+  "dependency": {
+    "file": "src/Utils/Callback.php",
+    "lines": [
+      21,
+      50
+    ],
+    "url": "https://github.com/nette/utils/blob/a3f9e75b5f669d6fa509343d14b450a66212c7a6/src/Utils/Callback.php#L21-L50",
+    "file_context": [
+      "namespace Nette\\Utils;",
+      "final class Callback"
+    ],
+    "excerpt_sha256": "e7fadb3de9c70dde03d433d648dfcb28376fc42ef609c7650cb15a30a3e367b8",
+    "full_file_sha256": "7a5e9b0716a710312dbaf6e90a68e58bb63a1a2055e114e0f84c79d6436f376c"
+  }
+}

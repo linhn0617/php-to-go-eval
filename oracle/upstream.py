@@ -17,25 +17,53 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+CODEIGNITER = ("codeigniter4/CodeIgniter4", "701cf7ba10b06639d323678ab1fb71d1c8e9b914")
 GUZZLE = ("guzzle/psr7", "4243ec33b3f2f0e967d1f677e22ac92803a6007e")
 SYMFONY = ("symfony/console", "ca9e455dab4dfbce4145917a602ac94630fecea8")
 YII = ("yiisoft/strings", "c0c1362e16c178fcd4ee0d48cc8b8039dce99f37")
 HTTP = ("symfony/http-foundation", "7c90173051051338c49bc6bfb900b3862f6c1a6f")
+YII_ARRAYS = ("yiisoft/arrays", "5856bd14bdf408df21112666c2ff3b3e72a64086")
 SHEET = ("PHPOffice/PhpSpreadsheet", "def352a2654012f85e79c0a77fef1a76d5988a16")
+NETTE = ("nette/utils", "a3f9e75b5f669d6fa509343d14b450a66212c7a6")
 
 # lines 是一段 (起, 迄)，或同一檔案的好幾段；好幾段時在 original.php 裡依序用一個空行隔開。
 # dependency 是另一個檔案裡、函式實際會呼叫到的部分，存成 dependency.php。
 TASKS = {
+    "01-compare-rules": {
+        "repo": CODEIGNITER, "file": "system/Validation/Rules.php", "lines": [(83, 104), (140, 149), (225, 246)],
+        "context": ["declare(strict_types=1);", "namespace CodeIgniter\\Validation;", "class Rules"],
+        "test": "tests/system/Validation/RulesTest.php", "license": "LICENSE",
+    },
+    "02-date-to-excel": {
+        "repo": SHEET, "file": "src/PhpSpreadsheet/Shared/Date.php", "lines": [(19, 20), (57, 57), (333, 367)],
+        "context": ["namespace PhpOffice\\PhpSpreadsheet\\Shared;", "class Date"],
+        "test": "tests/data/Shared/Date/FormattedPHPToExcel1900.php", "license": "LICENSE",
+    },
     "03-size-to-bytes": {
         "repo": YII, "file": "src/NumericHelper.php", "lines": [(30, 60), (140, 166)],
         "context": ["declare(strict_types=1);", "namespace Yiisoft\\Strings;",
                     "use InvalidArgumentException;", "final class NumericHelper"],
         "test": "tests/NumericHelperTest.php", "license": "LICENSE.md",
     },
+    "04-truncate": {
+        "repo": NETTE, "file": "src/Utils/Strings.php",
+        "lines": [(110, 128), (256, 276), (389, 400), (552, 586), (721, 741)],
+        "context": ["<?php declare(strict_types=1);", "namespace Nette\\Utils;", "class Strings"],
+        "dependency": {
+            "file": "src/Utils/Callback.php", "lines": (21, 50),
+            "context": ["namespace Nette\\Utils;", "final class Callback"],
+        },
+        "test": "tests/Utils/Strings.truncate().phpt", "license": "license.md",
+    },
     "05-query-parse": {
         "repo": GUZZLE, "file": "src/Query.php", "lines": (13, 65),
         "context": ["declare(strict_types=1);", "namespace GuzzleHttp\\Psr7;", "final class Query"],
         "test": "tests/QueryTest.php", "license": "LICENSE",
+    },
+    "06-array-merge": {
+        "repo": YII_ARRAYS, "file": "src/ArrayHelper.php", "lines": [(147, 160), (1392, 1423)],
+        "context": ["declare(strict_types=1);", "namespace Yiisoft\\Arrays;", "final class ArrayHelper"],
+        "test": "tests/ArrayHelper/MergeTest.php", "license": "LICENSE.md",
     },
     "07-format-time": {
         "repo": SYMFONY, "file": "Helper/Helper.php", "lines": (139, 179),
@@ -135,7 +163,8 @@ def php_literal(text):
                 key = item
                 item, i = value(i + 1)
             else:
-                key = {"t": "int", "v": str(len(pairs))}
+                taken = [int(k["v"]) for k, _ in pairs if k["t"] == "int"]
+                key = {"t": "int", "v": str(max(taken) + 1 if taken else 0)}
             pairs.append([array_key(key), item])
             if tokens[i][0] == ",":
                 i += 1
@@ -155,10 +184,10 @@ def array_key(key):
     return key
 
 
-def table(source, function):
+def table(source, function, opener="return ["):
     """取出 data provider 裡每一列，附行號。"""
     start = source.index(f"function {function}(")
-    begin = source.index("return [", start) + len("return ")
+    begin = source.index(opener, start) + len(opener) - 1
     end = source.index("\n        ];", begin) + len("\n        ]")
     rows = php_literal(source[begin:end])["v"]
     lines = [i for i, line in enumerate(source.splitlines(), 1)
@@ -176,6 +205,65 @@ def data_file(source):
     if len(lines) != len(rows):
         raise ValueError(f"{len(rows)} rows but {len(lines)} source lines")
     return list(zip(lines, (row[1]["v"] if isinstance(row, list) else row["v"] for row in rows)))
+
+
+STRING = r"""'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*\""""
+
+
+def phpt_string(literal):
+    r""".phpt 斷言裡的字串：單引號只有 \\ 與 \' 兩種跳脫，雙引號只用到 \u{...}。"""
+    body = literal[1:-1]
+    if literal[0] == "'":
+        return re.sub(r"\\([\\'])", r"\1", body)
+    if "$" in body or "\\" in re.sub(r"\\u\{[0-9A-Fa-f]+\}", "", body):
+        raise ValueError(f"unsupported PHP string {literal!r}")
+    return re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m[1], 16)), body)
+
+
+def phpt_calls(source):
+    """取出每一行 Assert::same(期望, Strings::truncate(...))，附行號。省略的第三個參數補上原函式的預設值。"""
+    assign = re.compile(rf"\s*\$(\w+) = ({STRING});")
+    call = re.compile(rf"\s*Assert::same\(({STRING}), Strings::truncate\("
+                      rf"(\$\w+|{STRING}), (-?\d+)(?:, ({STRING}))?\)\);")
+    variables, rows = {}, []
+    for n, line in enumerate(source.splitlines(), 1):
+        if m := assign.match(line):
+            variables[m[1]] = phpt_string(m[2])
+        elif m := call.match(line):
+            expected, subject, limit, append = m.groups()
+            subject = variables[subject[1:]] if subject.startswith("$") else phpt_string(subject)
+            append = "\u2026" if append is None else phpt_string(append)
+            rows.append((n, [subject, int(limit), append], phpt_string(expected)))
+    if len(rows) != source.count("Assert::same("):
+        raise ValueError(f"phpt: {len(rows)} rows but {source.count('Assert::same(')} assertions")
+    return rows
+
+
+def merge_cases(test):
+    """MergeTest 的資料是測試方法裡的區域變數。只取呼叫 merge 的測試，和資料表裡不限深度的那一組。"""
+    def literal(start, marker):
+        begin = test.index(marker, start) + len(marker)
+        return php_literal(test[begin:test.index(";\n", begin)])
+
+    def line(index):
+        return test.count("\n", 0, index) + 1
+
+    rows = []
+    for name, variables in [("testEmptyMerge", []), ("testMerge", ["a", "b", "c"]),
+                            ("testMergeWithNullValues", ["a", "b"]),
+                            ("testMergeIntegerKeyedArraysWithSameValue", ["a", "b", "c"])]:
+        start = test.index(f"function {name}(")
+        call = test.index("ArrayHelper::merge(", start)
+        expected = literal(start, "$expected = ") if variables else {"t": "list", "v": []}
+        rows.append((line(call), [literal(start, f"${v} = ") for v in variables], {"return": expected}))
+    begin = test.index("'unlimited' => ")
+    expected, depth = php_literal(
+        test[begin + len("'unlimited' => "):test.index("'without-recursion'")].rstrip(" \n,"))["v"]
+    if depth != {"t": "null"}:
+        raise ValueError("the unlimited row has a depth limit")
+    start = test.index("function testParametrizedMerge(")
+    rows.append((line(begin), [literal(start, f"$array{n} = ") for n in (1, 2, 3)], {"return": expected}))
+    return rows
 
 
 def line_of(source, snippet):
@@ -198,6 +286,22 @@ def b(v):
 
 def public_cases(task, test):
     """回傳 [(行號, 參數, 原測試的斷言)]。"""
+    if task == "01-compare-rules":
+        # 原測試把參數嵌進 "greater_than[{$second}]" 再跑整個驗證流程；$second 是 null 時函式收到的是空字串。
+        # 這裡改成直接呼叫：[方法名, 值, 參數]。testNotInList 用的是另一個函式，不收。
+        return [(n, [s(rule), value, s("") if param["t"] == "null" else param], {"return": result})
+                for provider, rule in [("provideGreaterThan", "greater_than"),
+                                       ("provideGreaterThanEqual", "greater_than_equal_to"),
+                                       ("provideLessThan", "less_than"),
+                                       ("provideLessThanEqual", "less_than_equal_to"),
+                                       ("provideInList", "in_list")]
+                for n, (value, param, result) in table(test, provider, "yield from [")]
+    if task == "02-date-to-excel":
+        # 資料表只給前 3 或 6 個引數，其餘補上 PHP 簽名的預設值（時分秒 0、calendar null）。
+        defaults = [i(0), i(0), i(0), {"t": "null"}]
+        return [(n, r[1:] + defaults[len(r) - 4:], {"return": r[0]}) for n, r in data_file(test)]
+    if task == "04-truncate":
+        return [(n, [s(a), i(m), s(e)], {"return": s(r)}) for n, (a, m, e), r in phpt_calls(test)]
     if task == "05-query-parse":
         rows = [(n, [r[0], b(True)], {"return": r[1]}) for n, r in table(test, "parseQueryProvider")]
 
@@ -213,6 +317,8 @@ def public_cases(task, test):
         return ([(n, r[:1], {"return": r[1]}) for n, r in table(test, name)]
                 + [(n, r[:1], {"throw": {"class": "InvalidArgumentException", "message": r[1]}})
                    for n, r in table(test, name + "WithInvalidStrings")])
+    if task == "06-array-merge":
+        return merge_cases(test)
     if task == "08-header-split":
         return [(n, r[1:], {"return": r[0]}) for n, r in table(test, "provideHeaderToSplit")]
     if task == "10-fraction-format":

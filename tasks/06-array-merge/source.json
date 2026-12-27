@@ -1,0 +1,27 @@
+{
+  "repo": "yiisoft/arrays",
+  "commit": "5856bd14bdf408df21112666c2ff3b3e72a64086",
+  "file": "src/ArrayHelper.php",
+  "lines": [
+    [
+      147,
+      160
+    ],
+    [
+      1392,
+      1423
+    ]
+  ],
+  "url": [
+    "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArrayHelper.php#L147-L160",
+    "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArrayHelper.php#L1392-L1423"
+  ],
+  "test_url": "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/tests/ArrayHelper/MergeTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace Yiisoft\\Arrays;",
+    "final class ArrayHelper"
+  ],
+  "excerpt_sha256": "7eedbc7b60aea52d69a8acd46aa3518fc59d8d714066c5275732bb48269bb2b7",
+  "full_file_sha256": "98dc60c20959ebfbc16a53e74a5201c51c76b58e5d533e29d1123abf96ce2c41"
+}

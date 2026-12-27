@@ -24,9 +24,16 @@ VISIBLE = {
     "task.md", "types.go",
 }
 # 會呼叫到另一個類別的題目，多一份那個類別的節錄。
-DEPENDENCY = {"10-fraction-format"}
+DEPENDENCY = {"04-truncate", "10-fraction-format"}
 # 會丟例外的題目，只會丟這一種。
 THROWS = {"03-size-to-bytes", "08-header-split", "09-parse-path"}
+# 上游測試本身用 assertEqualsWithDelta 比對的題目，公開答案和上游期望值只要求在同一個誤差內。
+DELTA = {"02-date-to-excel": 1e-5}
+# 曆法常數 1900 同時是隱藏案例必須用到的年份。原始碼節錄與上游檔名裡固定的這幾段字串不算洩漏，
+# 其他地方出現的 1900 仍然算。
+UPSTREAM_TEXT = {"02-date-to-excel": (b"CALENDAR_WINDOWS_1900", b"FormattedPHPToExcel1900", b"= 1900;",
+                                      b"== 1900)", b"year 1900", b"February 1900",
+                                      b"Jan 1900", b"31-Dec-1899", b"excel1900")}
 # 原函式對只有空引號的項目會取空字串的第 0 個字元：PHP 發 warning 後照常往下跑，結果仍由原始碼決定。
 WARNINGS = {("08-header-split", case_id): ["2: Uninitialized string offset 0"]
             for case_id in ("hid-01", "hid-02", "hid-03")}
@@ -42,8 +49,22 @@ def cases(path):
     return json.loads(path.read_text())["cases"]
 
 
+def parts(value):
+    """參數值本身，加上陣列參數裡每一層的鍵與值。"""
+    yield value
+    if value["t"] == "list":
+        for item in value["v"]:
+            yield from parts(item)
+    elif value["t"] == "map":
+        for pair in value["v"]:
+            for item in pair:
+                yield from parts(item)
+
+
 def raw_bytes(value):
-    """參數值本身的位元組；null 與布林值沒有可比對的內容。"""
+    """參數值本身的位元組；null 與布林值沒有可比對的內容。陣列取案例檔裡的整段寫法，裡面的值由 parts 展開。"""
+    if value["t"] in ("list", "map"):
+        return json.dumps(value, ensure_ascii=False).encode()
     if value["t"] in ("null", "bool"):
         return b""
     if "b64" in value:
@@ -53,7 +74,8 @@ def raw_bytes(value):
 
 
 def public_values(task):
-    return {raw_bytes(a) for c in cases(ROOT / "tasks" / task / "public_cases.json") for a in c["args"]}
+    return {raw_bytes(p) for c in cases(ROOT / "tasks" / task / "public_cases.json")
+            for a in c["args"] for p in parts(a)}
 
 
 def comparable(value, public):
@@ -67,7 +89,9 @@ def leaks(task, texts):
     hidden = cases(ROOT / "hidden" / f"{task}.json")
     secrets = {c[k].encode() for c in hidden for k in ("behavior", "note")} | {b"references/", b"wrong_", b"hid-"}
     public = public_values(task)
-    for value in (a for c in hidden for a in c["args"] if comparable(a, public)):
+    for fixed in UPSTREAM_TEXT.get(task, ()):
+        texts = {name: text.replace(fixed, b"") for name, text in texts.items()}
+    for value in (p for c in hidden for a in c["args"] for p in parts(a) if comparable(p, public)):
         secrets.add(raw_bytes(value))
         secrets.update(json.dumps(value, ensure_ascii=flag).encode() for flag in (True, False))
         if "b64" in value:
@@ -100,13 +124,17 @@ class Tasks(unittest.TestCase):
 
     def test_public_go_test_agrees_with_the_grader(self):
         env = {**os.environ, "GOFLAGS": "-mod=mod", "GOPROXY": "off", "GOTOOLCHAIN": "local"}
-        for task, name, code in [("03-size-to-bytes", "correct", 0), ("03-size-to-bytes", "wrong_round", 0),
+        for task, name, code in [("01-compare-rules", "correct", 0), ("01-compare-rules", "wrong_trim_space", 0),
+                                 ("02-date-to-excel", "correct", 0), ("02-date-to-excel", "wrong_time_package", 0),
+                                 ("03-size-to-bytes", "correct", 0), ("03-size-to-bytes", "wrong_round", 0),
                                  ("03-size-to-bytes", "wrong_hex_float", 0), ("10-fraction-format", "wrong_brute_force", 0),
                                  ("08-header-split", "correct", 0), ("08-header-split", "wrong_ignore_quotes", 1),
                                  ("10-fraction-format", "correct", 0), ("10-fraction-format", "wrong_carry", 0),
                                  ("05-query-parse", "correct", 0), ("05-query-parse", "wrong_net_url", 1),
+                                 ("06-array-merge", "correct", 0), ("06-array-merge", "wrong_next_from_zero", 0),
                                  ("07-format-time", "correct", 0), ("07-format-time", "wrong_count_nonzero", 1),
-                                 ("09-parse-path", "correct", 0), ("09-parse-path", "wrong_previous_byte_only", 1)]:
+                                 ("09-parse-path", "correct", 0), ("09-parse-path", "wrong_previous_byte_only", 1),
+                                 ("04-truncate", "correct", 0), ("04-truncate", "wrong_no_dotall", 0)]:
             with self.subTest(f"{task}/{name}"), tempfile.TemporaryDirectory() as directory:
                 copy = Path(directory) / "work"
                 shutil.copytree(ROOT / "tasks" / task, copy)
@@ -136,7 +164,7 @@ class Tasks(unittest.TestCase):
             for case in cases(ROOT / "hidden" / f"{task}.json"):
                 for text in [case["note"], case["behavior"], case["id"]]:
                     self.assertTrue(leaks(task, {"task.md": f"例如 {text} 這樣".encode()}), f"{task} {text}")
-                values = [a for a in case["args"] if comparable(a, public_values(task))]
+                values = [p for a in case["args"] for p in parts(a) if comparable(p, public_values(task))]
                 planted += bool(values)
                 for value in values:
                     forms = [raw_bytes(value), json.dumps(value).encode(),
@@ -217,6 +245,11 @@ class OfficialAnswers(unittest.TestCase):
             actual = json.loads((ROOT / "tasks" / task / "public_expected.json").read_text())["results"]
             self.assertEqual(list(actual), list(assertions[task]))
             for case_id, outcome in actual.items():
+                if task in DELTA:
+                    self.assertEqual(outcome["return"]["t"], "float", f"{task} {case_id}")
+                    self.assertAlmostEqual(float(outcome["return"]["v"]), float(assertions[task][case_id]["return"]["v"]),
+                                           delta=DELTA[task], msg=f"{task} {case_id}")
+                    continue
                 self.assertEqual(grade.normalize_outcome(outcome),
                                  grade.normalize_outcome(assertions[task][case_id]), f"{task} {case_id}")
 

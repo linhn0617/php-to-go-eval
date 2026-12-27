@@ -1,0 +1,74 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "02-date-to-excel",
+ "cases_sha256": "8b3cfaf6a11a91bd959c66e23527449eb4e7f33a596cd1d1549c38b13531e64f",
+ "results": {
+  "pub-01": {
+   "return": {
+    "t": "float",
+    "v": "714"
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "float",
+    "v": "1461"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "float",
+    "v": "1462"
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "float",
+    "v": "1463"
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "float",
+    "v": "22269"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "float",
+    "v": "25569"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "float",
+    "v": "30292"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "float",
+    "v": "39611"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "float",
+    "v": "50424"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "float",
+    "v": "1234.5678935185185"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "float",
+    "v": "12345.678900462963"
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用隨機但合理的輸入，比對參考實作和原 PHP 的結果（第 3、8、10 題）。
+"""用隨機但合理的輸入，比對參考實作和原 PHP 的結果（第 2、3、8、10 題）。
 
     python3 references/fuzz.py 10-fraction-format --count 5000 --seed 1
     python3 references/fuzz.py 10-fraction-format --solution references/10-fraction-format/wrong_x/solution.go
@@ -79,6 +79,26 @@ def number(r):
     ])()
 
 
+def date_case(r):
+    """多數是一般日期，其餘讓月、日、時分秒超出範圍，或用很小、很大、負的年份。"""
+    def number(usual, limit):
+        return r.choice([usual] * 6 + [lambda: r.randrange(-40, 80), lambda: r.randrange(-limit, limit + 1)])()
+
+    year = number(lambda: r.choice([1899, 1900, 1901, 1904, r.randrange(1900, 2100), r.randrange(-1200, 13000)]), 10**9)
+    seconds = number(lambda: r.randrange(60), 10**9)
+    numbers = [year, number(lambda: r.randrange(1, 13), 10**9), number(lambda: r.randrange(1, 29), 10**9),
+               number(lambda: r.randrange(24), 10**9), number(lambda: r.randrange(60), 10**9)]
+    calendar = r.choice([None, None, None, 1900, 1904, 0, r.randrange(1890, 1920)])
+    if r.random() < .3:
+        seconds = {"t": "float", "v": repr(float(seconds) + r.choice([0.0, 0.001, 0.1, 0.5, 0.999999]))}
+        if abs(float(seconds["v"])) > 10**9:
+            seconds = {"t": "float", "v": "0.5"}
+    else:
+        seconds = {"t": "int", "v": str(seconds)}
+    return ([{"t": "int", "v": str(n)} for n in numbers] + [seconds]
+            + [{"t": "null"} if calendar is None else {"t": "int", "v": str(calendar)}])
+
+
 def size_case(r):
     space = lambda p: r.choice([" ", "  ", "\t", "\n", "\u00a0", "\v", "\f", "\r\n"]) if r.random() < p else ""  # noqa: E731
     unit = r.choice(["k", "K", "m", "M", "g", "G", "t", "T", "p", "P", "kB", "MB", "GB", "TB", "PB",
@@ -127,7 +147,7 @@ def fraction_case(r):
     return [value, text(whole + r.choice(["?", "??", "???", "0", "#"]) + r.choice(["/"] * 9 + ['"/"']) + r.choice([bottom] * 9 + [f'"{bottom}"']) + r.choice(["", "", "", '" 吋"', "_)"]))]
 
 
-CASES = {"03-size-to-bytes": size_case, "08-header-split": header_case, "10-fraction-format": fraction_case}
+CASES = {"02-date-to-excel": date_case, "03-size-to-bytes": size_case, "08-header-split": header_case, "10-fraction-format": fraction_case}
 
 
 def run_php(task, cases_file):

@@ -1,0 +1,32 @@
+{
+  "repo": "codeigniter4/CodeIgniter4",
+  "commit": "701cf7ba10b06639d323678ab1fb71d1c8e9b914",
+  "file": "system/Validation/Rules.php",
+  "lines": [
+    [
+      83,
+      104
+    ],
+    [
+      140,
+      149
+    ],
+    [
+      225,
+      246
+    ]
+  ],
+  "url": [
+    "https://github.com/codeigniter4/CodeIgniter4/blob/701cf7ba10b06639d323678ab1fb71d1c8e9b914/system/Validation/Rules.php#L83-L104",
+    "https://github.com/codeigniter4/CodeIgniter4/blob/701cf7ba10b06639d323678ab1fb71d1c8e9b914/system/Validation/Rules.php#L140-L149",
+    "https://github.com/codeigniter4/CodeIgniter4/blob/701cf7ba10b06639d323678ab1fb71d1c8e9b914/system/Validation/Rules.php#L225-L246"
+  ],
+  "test_url": "https://github.com/codeigniter4/CodeIgniter4/blob/701cf7ba10b06639d323678ab1fb71d1c8e9b914/tests/system/Validation/RulesTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace CodeIgniter\\Validation;",
+    "class Rules"
+  ],
+  "excerpt_sha256": "2b0f44078decc7fef44dce4d778fc80471a918976a7a2a37c49a9a97915e12ee",
+  "full_file_sha256": "5bcf13a52e533609347481c07880b000d0fb4ca9b57e1c3eb3753e12208217f8"
+}

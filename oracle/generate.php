@@ -10,13 +10,32 @@ namespace PhpToGoEval\Oracle;
 // original.php 是上游檔案的逐字節錄（類別的成員），這裡補回原檔的命名空間與類別外殼。
 // dependency 是同目錄 dependency.php 的外殼，用在函式會呼叫到另一個類別的時候。
 const TASKS = [
+    // 實例方法：案例的第一個參數是方法名，其餘才是呼叫引數。
+    '01-compare-rules' => [
+        'before' => 'declare(strict_types=1); namespace CodeIgniter\Validation; class Rules {',
+        'instance' => 'CodeIgniter\Validation\Rules',
+    ],
+    '02-date-to-excel' => [
+        'before' => 'namespace PhpOffice\PhpSpreadsheet\Shared; class Date {',
+        'call' => ['PhpOffice\PhpSpreadsheet\Shared\Date', 'formattedPHPToExcel'],
+    ],
     '03-size-to-bytes' => [
         'before' => 'declare(strict_types=1); namespace Yiisoft\Strings; use InvalidArgumentException; final class NumericHelper {',
         'call' => ['Yiisoft\Strings\NumericHelper', 'convertHumanReadableSizeToBytes'],
     ],
+    '04-truncate' => [
+        // RegexpException 原本定義在 exceptions.php，是空的子類別；在這一題的輸入範圍內不會被丟出。
+        'dependency' => 'declare(strict_types=1); namespace Nette\Utils; class RegexpException extends \Exception {} final class Callback {',
+        'before' => 'declare(strict_types=1); namespace Nette\Utils; use Nette; class Strings {',
+        'call' => ['Nette\Utils\Strings', 'truncate'],
+    ],
     '05-query-parse' => [
         'before' => 'declare(strict_types=1); namespace GuzzleHttp\Psr7; final class Query {',
         'call' => ['GuzzleHttp\Psr7\Query', 'parse'],
+    ],
+    '06-array-merge' => [
+        'before' => 'declare(strict_types=1); namespace Yiisoft\Arrays; final class ArrayHelper {',
+        'call' => ['Yiisoft\Arrays\ArrayHelper', 'merge'],
     ],
     '07-format-time' => [
         'before' => 'namespace Symfony\Component\Console\Helper; abstract class Helper {',
@@ -45,7 +64,24 @@ function decode(array $value): mixed
         'int' => (int) $value['v'],
         'float' => (float) $value['v'],
         'str' => isset($value['b64']) ? base64_decode($value['b64'], true) : $value['v'],
+        'list' => array_map(decode(...), $value['v']),
+        'map' => decodeMap($value['v']),
     };
+}
+
+// 案例裡的鍵要和 PHP 實際存下的鍵一致（Go 那邊直接用案例裡的鍵），重複或會被 PHP 轉型的鍵視為案例寫錯。
+function decodeMap(array $pairs): array
+{
+    $out = [];
+    foreach ($pairs as [$k, $v]) {
+        $key = decode($k);
+        $before = count($out);
+        $out[$key] = decode($v);
+        if (count($out) !== $before + 1 || array_key_last($out) !== $key) {
+            throw new \LogicException('duplicate or non-canonical array key ' . var_export($key, true));
+        }
+    }
+    return $out;
 }
 
 function encode(mixed $value): array
@@ -88,6 +124,10 @@ if ($dependencyFile !== null) {
 }
 eval($spec['before'] . "\n" . file_get_contents($sourceFile) . "\n}");
 
+$call = isset($spec['instance'])
+    ? static fn (string $method, mixed ...$rest): mixed => (new $spec['instance']())->$method(...$rest)
+    : $spec['call'];
+
 $diagnostics = [];
 set_error_handler(static function (int $level, string $message) use (&$diagnostics): bool {
     $diagnostics[] = "$level: $message";
@@ -99,7 +139,7 @@ foreach (json_decode(file_get_contents($casesFile), true, 512, JSON_THROW_ON_ERR
     $diagnostics = [];
     $args = array_map(decode(...), $case['args']);
     try {
-        $outcome = ['return' => encode(($spec['call'])(...$args))];
+        $outcome = ['return' => encode($call(...$args))];
     } catch (\Throwable $e) {
         // LogicException 之外的 Error 通常代表案例寫錯（型別不符），由測試檢查例外類別。
         $outcome = ['throw' => ['class' => $e::class, 'message' => encode($e->getMessage())]];

@@ -1,0 +1,230 @@
+{
+ "fake": true,
+ "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
+ "task": "04-truncate",
+ "cases_sha256": "7489c25e52bd5b96f4d3dc30167fe71e139cc57653b4f6d34b900a6f313a8cd1",
+ "results": {
+  "hid-01": {
+   "return": {
+    "t": "str",
+    "v": "ab\ncdefgh…"
+   }
+  },
+  "hid-02": {
+   "return": {
+    "t": "str",
+    "v": "Unit 4\nBaker…"
+   }
+  },
+  "hid-03": {
+   "return": {
+    "t": "str",
+    "v": "\nsecond…"
+   }
+  },
+  "hid-04": {
+   "return": {
+    "t": "str",
+    "v": "Dear team,\r\nplease review…"
+   }
+  },
+  "hid-05": {
+   "return": {
+    "t": "str",
+    "v": "東京都…"
+   }
+  },
+  "hid-06": {
+   "return": {
+    "t": "str",
+    "v": "Prix total…"
+   }
+  },
+  "hid-07": {
+   "return": {
+    "t": "str",
+    "v": "12 500…"
+   }
+  },
+  "hid-08": {
+   "return": {
+    "t": "str",
+    "v": "premièreligne…"
+   }
+  },
+  "hid-09": {
+   "return": {
+    "t": "str",
+    "v": "abcdef…"
+   }
+  },
+  "hid-10": {
+   "return": {
+    "t": "str",
+    "v": "今天天氣很好，我們…"
+   }
+  },
+  "hid-11": {
+   "return": {
+    "t": "str",
+    "v": "價格（含稅）以結…"
+   }
+  },
+  "hid-12": {
+   "return": {
+    "t": "str",
+    "v": "He…"
+   }
+  },
+  "hid-13": {
+   "return": {
+    "t": "str",
+    "v": "ab…"
+   }
+  },
+  "hid-14": {
+   "return": {
+    "t": "str",
+    "v": "go…"
+   }
+  },
+  "hid-15": {
+   "return": {
+    "t": "str",
+    "v": "user_profile…"
+   }
+  },
+  "hid-16": {
+   "return": {
+    "t": "str",
+    "v": "alpha+beta…"
+   }
+  },
+  "hid-17": {
+   "return": {
+    "t": "str",
+    "v": "red|green~blue…"
+   }
+  },
+  "hid-18": {
+   "return": {
+    "t": "str",
+    "v": "cost$total…"
+   }
+  },
+  "hid-19": {
+   "return": {
+    "t": "str",
+    "v": "header…"
+   }
+  },
+  "hid-20": {
+   "return": {
+    "t": "str",
+    "v": "one…"
+   }
+  },
+  "hid-21": {
+   "return": {
+    "t": "str",
+    "v": "rev…"
+   }
+  },
+  "hid-22": {
+   "return": {
+    "t": "str",
+    "v": "👨‍👩‍👧…"
+   }
+  },
+  "hid-23": {
+   "return": {
+    "t": "str",
+    "v": "🇹🇼🇯…"
+   }
+  },
+  "hid-24": {
+   "return": {
+    "t": "str",
+    "v": "Zusammenf → 詳́"
+   }
+  },
+  "hid-25": {
+   "return": {
+    "t": "str",
+    "v": "…"
+   }
+  },
+  "hid-26": {
+   "return": {
+    "t": "str",
+    "v": " (truncated)"
+   }
+  },
+  "hid-27": {
+   "return": {
+    "t": "str",
+    "v": "Déjà vu"
+   }
+  },
+  "hid-28": {
+   "return": {
+    "t": "str",
+    "v": "short note, nothing to cut"
+   }
+  },
+  "hid-29": {
+   "return": {
+    "t": "str",
+    "v": " [continue reading]"
+   }
+  },
+  "hid-30": {
+   "return": {
+    "t": "str",
+    "v": " interna…"
+   }
+  },
+  "hid-31": {
+   "return": {
+    "t": "str",
+    "v": "#hashtagwi…"
+   }
+  },
+  "hid-32": {
+   "return": {
+    "t": "str",
+    "v": "seven77…"
+   }
+  },
+  "hid-33": {
+   "return": {
+    "t": "str",
+    "v": "go~~"
+   }
+  },
+  "hid-34": {
+   "return": {
+    "t": "str",
+    "v": "wait   what "
+   }
+  },
+  "hid-35": {
+   "return": {
+    "t": "str",
+    "v": "lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum…"
+   }
+  },
+  "hid-36": {
+   "return": {
+    "t": "str",
+    "v": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字…"
+   }
+  },
+  "hid-37": {
+   "return": {
+    "t": "str",
+    "v": "資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表 資料 列表（下略）"
+   }
+  }
+ }
+}

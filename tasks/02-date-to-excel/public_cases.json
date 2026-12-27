@@ -1,0 +1,16 @@
+{
+  "task": "02-date-to-excel",
+  "cases": [
+    {"id": "pub-01", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:9", "args": [{"t": "int", "v": "1901"}, {"t": "int", "v": "12"}, {"t": "int", "v": "14"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-02", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:16", "args": [{"t": "int", "v": "1903"}, {"t": "int", "v": "12"}, {"t": "int", "v": "31"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-03", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:23", "args": [{"t": "int", "v": "1904"}, {"t": "int", "v": "1"}, {"t": "int", "v": "1"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-04", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:30", "args": [{"t": "int", "v": "1904"}, {"t": "int", "v": "1"}, {"t": "int", "v": "2"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-05", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:37", "args": [{"t": "int", "v": "1960"}, {"t": "int", "v": "12"}, {"t": "int", "v": "19"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-06", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:44", "args": [{"t": "int", "v": "1970"}, {"t": "int", "v": "1"}, {"t": "int", "v": "1"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-07", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:51", "args": [{"t": "int", "v": "1982"}, {"t": "int", "v": "12"}, {"t": "int", "v": "7"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-08", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:58", "args": [{"t": "int", "v": "2008"}, {"t": "int", "v": "6"}, {"t": "int", "v": "12"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-09", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:65", "args": [{"t": "int", "v": "2038"}, {"t": "int", "v": "1"}, {"t": "int", "v": "19"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "int", "v": "0"}, {"t": "null"}]},
+    {"id": "pub-10", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:72", "args": [{"t": "int", "v": "1903"}, {"t": "int", "v": "5"}, {"t": "int", "v": "18"}, {"t": "int", "v": "13"}, {"t": "int", "v": "37"}, {"t": "int", "v": "46"}, {"t": "null"}]},
+    {"id": "pub-11", "source": "tests/data/Shared/Date/FormattedPHPToExcel1900.php:82", "args": [{"t": "int", "v": "1933"}, {"t": "int", "v": "10"}, {"t": "int", "v": "18"}, {"t": "int", "v": "16"}, {"t": "int", "v": "17"}, {"t": "int", "v": "37"}, {"t": "null"}]}
+  ]
+}

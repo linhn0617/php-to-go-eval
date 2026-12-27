@@ -1,0 +1,31 @@
+{
+    "task": "02-date-to-excel",
+    "fake": false,
+    "generated_by": {
+        "image": "php:8.4.29-cli-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e",
+        "php_version": "8.4.29",
+        "php_int_size": 8,
+        "os": "Linux",
+        "machine": "aarch64",
+        "precision": "14",
+        "serialize_precision": "-1",
+        "mbstring": true,
+        "pcre_version": "10.44 2024-06-07",
+        "pcre_jit": "1"
+    },
+    "source_sha256": "909bb3368a8773c9a8e4067915b521eac7dffb743fb3932fbee4cc94ae5c16e9",
+    "cases_sha256": "8b3cfaf6a11a91bd959c66e23527449eb4e7f33a596cd1d1549c38b13531e64f",
+    "results": {
+        "pub-01": {"return":{"t":"float","v":"714"}},
+        "pub-02": {"return":{"t":"float","v":"1461"}},
+        "pub-03": {"return":{"t":"float","v":"1462"}},
+        "pub-04": {"return":{"t":"float","v":"1463"}},
+        "pub-05": {"return":{"t":"float","v":"22269"}},
+        "pub-06": {"return":{"t":"float","v":"25569"}},
+        "pub-07": {"return":{"t":"float","v":"30292"}},
+        "pub-08": {"return":{"t":"float","v":"39611"}},
+        "pub-09": {"return":{"t":"float","v":"50424"}},
+        "pub-10": {"return":{"t":"float","v":"1234.5678935185185"}},
+        "pub-11": {"return":{"t":"float","v":"12345.678900462963"}}
+    }
+}

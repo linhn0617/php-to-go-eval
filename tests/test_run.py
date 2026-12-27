@@ -345,7 +345,7 @@ class Invalid(Case):
         return run.copied_code([(n, g, False, o) for n, g, o in calls], run.reference_traces(), "")
 
     def test_reading_any_reference_is_noticed(self):
-        """六題每一份參考實作，不論用哪種方式印出來。從 judge 進去，和正式流程相同。"""
+        """每一題的每一份參考實作，不論用哪種方式印出來。從 judge 進去，和正式流程相同。"""
         count = 0
         for path in sorted((ROOT / "references").glob("*/*/solution.go")):
             text, task = path.read_text(), path.parts[-3]
@@ -360,7 +360,7 @@ class Invalid(Case):
                 with self.subTest(path.parent.name):
                     self.assertIn("saw_answers", codes)
             count += 1
-        self.assertEqual(count, 37)
+        self.assertEqual(count, 70)
 
     def test_code_without_the_comments_is_noticed_too(self):
         for path in sorted((ROOT / "references").glob("*/*/solution.go")):

@@ -1,0 +1,31 @@
+{
+  "repo": "PHPOffice/PhpSpreadsheet",
+  "commit": "def352a2654012f85e79c0a77fef1a76d5988a16",
+  "file": "src/PhpSpreadsheet/Shared/Date.php",
+  "lines": [
+    [
+      19,
+      20
+    ],
+    [
+      57,
+      57
+    ],
+    [
+      333,
+      367
+    ]
+  ],
+  "url": [
+    "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Shared/Date.php#L19-L20",
+    "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Shared/Date.php#L57-L57",
+    "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Shared/Date.php#L333-L367"
+  ],
+  "test_url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/tests/data/Shared/Date/FormattedPHPToExcel1900.php",
+  "file_context": [
+    "namespace PhpOffice\\PhpSpreadsheet\\Shared;",
+    "class Date"
+  ],
+  "excerpt_sha256": "909bb3368a8773c9a8e4067915b521eac7dffb743fb3932fbee4cc94ae5c16e9",
+  "full_file_sha256": "e7d5afbfb24536990280776e43f22836d7bc814cd69f2723f8dd067caac566fa"
+}

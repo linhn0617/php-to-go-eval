@@ -27,7 +27,7 @@ php:8.4.29-cli-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c
 
 ## 執行的是什麼程式
 
-`generate.php` 讀 `tasks/<題目>/original.php`（上游的逐字節錄，要改寫的 static 方法和它用到的同類別成員），補回原檔的命名空間、`strict_types`、`use` 與類別外殼後呼叫它。函式會呼叫到另一個類別時，那個類別用到的部分放在同目錄的 `dependency.php`，做法相同（目前只有第 10 題）。上游的其他程式碼不會載入。
+`generate.php` 讀 `tasks/<題目>/original.php`（上游的逐字節錄，要改寫的方法和它用到的同類別成員；第 1 題是實例方法，會先建立物件再呼叫），補回原檔的命名空間、`strict_types`、`use` 與類別外殼後呼叫它。函式會呼叫到另一個類別時，那個類別用到的部分放在同目錄的 `dependency.php`，做法相同（目前是第 4、10 題）。上游的其他程式碼不會載入。
 
 ## 輸出格式
 

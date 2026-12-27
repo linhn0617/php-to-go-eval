@@ -24,12 +24,20 @@ def decode(value):
         return int(value["v"])
     if value["t"] == "float":
         return float(value["v"])
+    if value["t"] == "list":
+        return {i: decode(v) for i, v in enumerate(value["v"])}
+    if value["t"] == "map":
+        return {decode(k): decode(v) for k, v in value["v"]}
     return base64.b64decode(value["b64"]) if "b64" in value else value["v"].encode()
 
 
 def encode(value):
     if value is None:
         return {"t": "null"}
+    if isinstance(value, bool):
+        return {"t": "bool", "v": value}
+    if isinstance(value, float):
+        return {"t": "float", "v": format(value, ".17g")}
     if isinstance(value, int):
         return {"t": "int", "v": str(value)}
     if isinstance(value, bytes):
@@ -40,6 +48,18 @@ def encode(value):
     if isinstance(value, list):
         return {"t": "list", "v": [encode(v) for v in value]}
     return {"t": "map", "v": [[encode(k), encode(v)] for k, v in value.items()]}
+
+
+def fake_truncate(text, limit, tail):
+    r"""Python 的 re 支援 lookahead，\s 在 str 模式涵蓋 Unicode 空白，所以直接用正則，和 Go 參考實作是兩種做法。"""
+    text, tail = text.decode(), tail.decode()
+    if len(text) <= limit:
+        return text.encode()
+    limit -= len(tail)
+    if limit < 1:
+        return tail.encode()
+    m = re.match(r"(?s).{1,%d}(?=[\s\x00-/:-@\[-`{-~])" % limit, text)
+    return ((m[0] if m else text[:limit]) + tail).encode()
 
 
 def fake_query_parse(text, mode):
@@ -58,6 +78,29 @@ def fake_query_parse(text, mode):
             key = int(key)
         groups.setdefault(key, []).append(unescape(rest[0]) if rest else None)
     return {k: v[0] if len(v) == 1 else v for k, v in groups.items()}
+
+
+def fake_array_merge(*arrays):
+    def identical(a, b):
+        if type(a) is not type(b):
+            return False
+        if isinstance(a, dict):
+            return len(a) == len(b) and all(i[0] == j[0] and identical(i[1], j[1]) for i, j in zip(a.items(), b.items()))
+        return a == b
+
+    result = dict(arrays[0]) if arrays else {}
+    for array in arrays[1:]:
+        for key, value in array.items():
+            if isinstance(key, int):
+                if key not in result:
+                    result[key] = value
+                elif not identical(result[key], value):
+                    result[max(k for k in result if isinstance(k, int)) + 1] = value
+            elif isinstance(result.get(key), dict) and isinstance(value, dict):
+                result[key] = fake_array_merge(result[key], value)
+            else:
+                result[key] = value
+    return result
 
 
 def fake_format_time(secs, precision):
@@ -95,6 +138,21 @@ def fake_parse_path(path, delimiter, escape, preserve):
     if preserve:
         return items
     return [i.replace(escape * 2, escape).replace(escape + delimiter, delimiter) for i in items]
+
+
+def fake_date_to_excel(year, month, day, hours, minutes, seconds, calendar):
+    windows = calendar is None or calendar == 1900
+    fudge = 1 if windows and not (year == 1900 and month <= 2) else 0
+    base = 2415020 if windows else 2416481
+    year, month = (year, month - 3) if month > 2 else (year - 1, month + 9)
+    digits = str(year)
+
+    def number(text):
+        return int(text) if text not in ("", "-") else 0
+
+    days = (146097 * number(digits[:2]) // 4 + 1461 * number(digits[2:4]) // 4 + (153 * month + 2) // 5
+            + day + 1721119 - base + fudge)
+    return float(days) + (hours * 3600 + minutes * 60 + seconds) / 86400
 
 
 def fake_size_to_bytes(text):
@@ -202,9 +260,50 @@ def closest_fraction(fraction, limit):
     return (p, q) if abs(fraction - p / q) <= abs(fraction - p1 / q1) else (p1, q1)
 
 
+def php_float_text(number):
+    text = f"{number:.14G}"
+    mantissa, mark, exponent = text.partition("E")
+    if not mark:
+        return text
+    return f"{mantissa if '.' in mantissa else mantissa + '.0'}E{int(exponent):+d}"
+
+
+def fake_compare_rules(rule, value, param):
+    if value is None:
+        return False
+    if isinstance(value, bool):
+        value = b"1" if value else b""
+    elif isinstance(value, int):
+        value = str(value).encode()
+    elif isinstance(value, float):
+        value = php_float_text(value).encode()
+    if rule == b"in_list":
+        return value in [item.strip(b" \t\n\r\0\x0b") for item in param.split(b",")]
+
+    def numeric(text):
+        body = text.strip(b" \t\n\r\x0b\x0c")
+        if not re.fullmatch(rb"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?", body):
+            return None
+        return int(body) if re.fullmatch(rb"[+-]?\d+", body) else float(body)
+
+    left, right = numeric(value), numeric(param)
+    if left is None:
+        return False
+    if right is None:
+        left, right = value, param
+    elif isinstance(left, float) or isinstance(right, float):
+        left, right = float(left), float(right)
+    return {b"greater_than": left > right, b"greater_than_equal_to": left >= right,
+            b"less_than": left < right, b"less_than_equal_to": left <= right}[rule]
+
+
 FAKES = {
+    "01-compare-rules": fake_compare_rules,
+    "02-date-to-excel": fake_date_to_excel,
     "03-size-to-bytes": fake_size_to_bytes,
+    "04-truncate": fake_truncate,
     "05-query-parse": fake_query_parse,
+    "06-array-merge": fake_array_merge,
     "07-format-time": fake_format_time,
     "08-header-split": fake_header_split,
     "09-parse-path": fake_parse_path,
