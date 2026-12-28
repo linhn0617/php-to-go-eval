@@ -480,6 +480,19 @@ def print_report(report):
             print("  說明 " + printable(f["detail"]).replace("\n", "\n       "))
 
 
+def exit_on_signals():
+    """被要求結束、終端機關掉、Ctrl-C 都走例外流程，容器與暫存目錄才會清掉。清理途中不再被打斷。"""
+    signals = [s for s in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT)
+               if signal.getsignal(s) != signal.SIG_IGN]  # nohup 執行時照樣忽略 SIGHUP
+
+    def leave(number, _):
+        for s in signals:
+            signal.signal(s, signal.SIG_IGN)
+        raise KeyboardInterrupt if number == signal.SIGINT else SystemExit(2)
+    for s in signals:
+        signal.signal(s, leave)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("task", choices=TASKS)
@@ -487,9 +500,7 @@ def main():
     parser.add_argument("--timeout", type=float, default=CASE_TIMEOUT, help="每筆案例的秒數上限")
     parser.add_argument("--json", type=Path, help="把完整報告寫成 JSON")
     options = parser.parse_args()
-    # 被要求結束、或終端機關掉時走正常的例外流程，容器與暫存目錄才會清掉。
-    for number in (signal.SIGTERM, signal.SIGHUP):
-        signal.signal(number, lambda *_: sys.exit(2))
+    exit_on_signals()
     try:
         report = grade(options.task, options.solution.read_bytes(), options.timeout)
         if options.json:

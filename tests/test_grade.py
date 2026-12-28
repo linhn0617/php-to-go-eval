@@ -897,49 +897,89 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("評分環境有問題", err)
 
+    @contextlib.contextmanager
+    def stuck_build(self, before=None):
+        """實際執行 grade.py，停在 go build；docker ps（清理時列容器）會慢兩秒並留下開始與做完的記號。
+
+        交出 (行程, 目錄)。離開時確認行程已結束、暫存目錄清空、go 的子行程不在。
+        """
+        real_go, real_docker = shutil.which("go"), shutil.which("docker")
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory).resolve()
+            temporary, pid_file = directory / "tmp", directory / "pid"
+            temporary.mkdir()
+            for name, script in (
+                    ("go", f'[ "$1" = build ] || exec {real_go} "$@"\nsleep 300 &\necho $! > {pid_file}\nwait\n'),
+                    ("docker", f'[ "$1" = ps ] || exec {real_docker} "$@"\n: > {directory}/cleaning\nsleep 2\n'
+                               f': > {directory}/cleaned\nexec {real_docker} "$@"\n')):
+                (directory / name).write_text("#!/bin/sh\n" + script)
+                (directory / name).chmod(0o755)
+            env = {**os.environ, "PATH": f"{directory}:{os.environ['PATH']}", "TMPDIR": str(temporary)}
+            process = subprocess.Popen(
+                [sys.executable, str(ROOT / "grade.py"), "07-format-time",
+                 str(ROOT / "references" / "07-format-time" / "correct" / "solution.go")],
+                env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
+                preexec_fn=before)
+            try:
+                self.wait_for(lambda: pid_file.exists() and pid_file.read_text().strip(), "the build never started")
+                [work] = list(temporary.iterdir())
+                self.assertTrue(work.name.startswith("php-to-go-"))
+                yield process, directory
+                self.assertIsNotNone(process.poll(), "grade.py is still running")
+            finally:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+            self.assertEqual(list(temporary.iterdir()), [], "temporary directory left behind")
+            child = int(pid_file.read_text())
+            try:
+                self.wait_for(lambda: not self.alive(child), "child process survived", 5)
+            except AssertionError:
+                os.kill(child, signal.SIGKILL)
+                raise
+
+    def wait_for(self, ready, message, seconds=60):
+        end = time.monotonic() + seconds
+        while not ready():
+            if time.monotonic() > end:
+                self.fail(message)
+            time.sleep(0.05)
+
+    @staticmethod
+    def alive(pid):
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        return True
+
     def test_hangup_and_terminate_clean_up(self):
         """直接跑 grade.py 時關掉終端機（SIGHUP）或被要求結束（SIGTERM）：離開碼 2，暫存目錄與 go 行程都不留。"""
-        real_go = shutil.which("go")
         for number in (signal.SIGHUP, signal.SIGTERM):
-            with self.subTest(number.name), tempfile.TemporaryDirectory() as directory:
-                directory = Path(directory).resolve()
-                temporary, pid_file = directory / "tmp", directory / "pid"
-                temporary.mkdir()
-                fake_go = directory / "go"
-                fake_go.write_text(f'#!/bin/sh\n[ "$1" = build ] || exec {real_go} "$@"\n'
-                                   f"sleep 300 &\necho $! > {pid_file}\nwait\n")
-                fake_go.chmod(0o755)
-                env = {**os.environ, "PATH": f"{directory}:{os.environ['PATH']}", "TMPDIR": str(temporary)}
-                process = subprocess.Popen(
-                    [sys.executable, str(ROOT / "grade.py"), "07-format-time",
-                     str(ROOT / "references" / "07-format-time" / "correct" / "solution.go")],
-                    env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-                try:
-                    for _ in range(600):
-                        if pid_file.exists() and pid_file.read_text().strip():
-                            break
-                        time.sleep(0.1)
-                    else:
-                        self.fail("the build never started")
-                    [work] = list(temporary.iterdir())
-                    self.assertTrue(work.name.startswith("php-to-go-"))
-                    process.send_signal(number)
-                    self.assertEqual(process.wait(60), 2)
-                finally:
-                    with contextlib.suppress(ProcessLookupError):
-                        os.killpg(process.pid, signal.SIGKILL)
-                    process.wait()
-                self.assertEqual(list(temporary.iterdir()), [], "temporary directory left behind")
-                child = int(pid_file.read_text())
-                for _ in range(50):
-                    try:
-                        os.kill(child, 0)
-                    except ProcessLookupError:
-                        break
-                    time.sleep(0.1)
-                else:
-                    os.kill(child, signal.SIGKILL)
-                    self.fail("child process survived")
+            with self.subTest(number.name), self.stuck_build() as (process, _):
+                process.send_signal(number)
+                self.assertEqual(process.wait(60), 2)
+
+    def test_a_second_signal_does_not_interrupt_the_cleanup(self):
+        """關終端機時 SIGHUP 可能連來兩次，或清理途中又按 Ctrl-C：列容器那一步要做完，不能被打斷。"""
+        for second in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
+            with self.subTest(second.name), self.stuck_build() as (process, directory):
+                process.send_signal(signal.SIGHUP)
+                self.wait_for((directory / "cleaning").exists, "the cleanup never started")
+                self.assertFalse((directory / "cleaned").exists())
+                process.send_signal(second)
+                self.assertEqual(process.wait(60), 2)
+                self.assertTrue((directory / "cleaned").exists(), "the cleanup was interrupted")
+
+    def test_nohup_is_respected(self):
+        """nohup 執行時 SIGHUP 原本就被忽略，不能改回會結束；SIGTERM 照樣有效。"""
+        with self.stuck_build(before=lambda: signal.signal(signal.SIGHUP, signal.SIG_IGN)) as (process, directory):
+            process.send_signal(signal.SIGHUP)
+            time.sleep(1)
+            self.assertIsNone(process.poll())
+            self.assertFalse((directory / "cleaning").exists(), "SIGHUP started the cleanup")  # 清理要兩秒，光看行程還在不夠
+            process.send_signal(signal.SIGTERM)
+            self.assertEqual(process.wait(60), 2)
 
     def test_broken_answer_file_exits_2(self):
         """答案檔少一個鍵：實際執行 grade.py，離開碼要是 2，不能是代表答錯的 1。"""
