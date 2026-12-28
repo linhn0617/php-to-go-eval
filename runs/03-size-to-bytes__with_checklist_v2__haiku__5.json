@@ -1,0 +1,257 @@
+{
+  "task": "03-size-to-bytes",
+  "condition": "with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 5,
+  "seed": 3805107307,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 20217,
+      "cacheReadInputTokens": 282133,
+      "cacheCreationInputTokens": 40551,
+      "webSearchRequests": 0,
+      "costUSD": 0.021041830000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15809,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 40551,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 40551,
+    "cache_read_input_tokens": 282133,
+    "output_tokens": 20217,
+    "output_tokens_details": {
+      "thinking_tokens": 15809
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40551,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.021041830000000004,
+  "max_run_usd": 0.5,
+  "num_turns": 9,
+  "seconds": 99.91,
+  "exit_code": 0,
+  "started_at": "2026-12-28T15:02:38+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Edit",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "ba2e4995b317c510d91eda0667dc2d5c8de23c4fa8585502041f043c6b7ef398",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"regexp\"\n\t\"strconv\"\n)\n\n// 對應 Yiisoft\\Strings\\NumericHelper::convertHumanReadableSizeToBytes。\n// 常數表與 PHP 原檔相同，依 PHP 陣列順序（3、2、1 字元後綴）排列。\nvar filesystemSizePostfixes = []struct {\n\tlength    int\n\tpostfixes map[string]int64\n}{\n\t{3, map[string]int64{\n\t\t\"KiB\": 1024,\n\t\t\"MiB\": 1048576,\n\t\t\"GiB\": 1073741824,\n\t\t\"TiB\": 1099511627776,\n\t\t\"PiB\": 1125899906842624,\n\t}},\n\t{2, map[string]int64{\n\t\t\"kB\": 1000,\n\t\t\"MB\": 1000000,\n\t\t\"GB\": 1000000000,\n\t\t\"TB\": 1000000000000,\n\t\t\"PB\": 1000000000000000,\n\t}},\n\t{1, map[string]int64{\n\t\t\"k\": 1024,\n\t\t\"K\": 1024,\n\t\t\"m\": 1048576,\n\t\t\"M\": 1048576,\n\t\t\"g\": 1073741824,\n\t\t\"G\": 1073741824,\n\t\t\"t\": 1099511627776,\n\t\t\"T\": 1099511627776,\n\t\t\"p\": 1125899906842624,\n\t\t\"P\": 1125899906842624,\n\t}},\n}\n\n// PHP 的 is_numeric：允許前後空白（\" \\t\\n\\r\\v\\f\"）、正負號、小數與指數；不允許十六進位與底線。\nvar numericStringRe = regexp.MustCompile(`^[ \\t\\n\\r\\x0b\\x0c]*[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([eE][+-]?[0-9]+)?[ \\t\\n\\r\\x0b\\x0c]*$`)\n\nfunc isNumericString(s string) bool {\n\treturn numericStringRe.MatchString(s)\n}\n\n// trimPHPSpace 去掉 PHP 認定的數字前後空白。\nfunc trimPHPSpace(s string) string {\n\tisSpace := func(c byte) bool {\n\t\treturn c == ' ' || c == '\\t' || c == '\\n' || c == '\\r' || c == '\\x0b' || c == '\\x0c'\n\t}\n\tstart, end := 0, len(s)\n\tfor start < end && isSpace(s[start]) {\n\t\tstart++\n\t}\n\tfor end > start && isSpace(s[end-1]) {\n\t\tend--\n\t}\n\treturn s[start:end]\n}\n\n// dvalToLvalCap 對應 PHP 的 zend_dval_to_lval_cap（字串轉整數時使用）：\n// 非有限值為 0，超出範圍則飽和到 int64 的上下界。\nfunc dvalToLvalCap(d float64) int64 {\n\tif math.IsNaN(d) || math.IsInf(d, 0) {\n\t\treturn 0\n\t}\n\tif d >= 9223372036854775808.0 {\n\t\treturn math.MaxInt64\n\t}\n\tif d < -9223372036854775808.0 {\n\t\treturn math.MinInt64\n\t}\n\treturn int64(d)\n}\n\n// dvalToLval 對應 PHP 的 zend_dval_to_lval（浮點轉整數）：\n// 非有限值為 0，超出範圍則取模 2^64。\nfunc dvalToLval(d float64) int64 {\n\tif math.IsNaN(d) || math.IsInf(d, 0) {\n\t\treturn 0\n\t}\n\tif d >= -9223372036854775808.0 && d < 9223372036854775808.0 {\n\t\treturn int64(d)\n\t}\n\tconst two64 = 18446744073709551616.0\n\tdmod := math.Mod(d, two64)\n\tif dmod < 0 {\n\t\tdmod += two64\n\t}\n\tif dmod >= 9223372036854775808.0 {\n\t\tdmod -= two64\n\t}\n\treturn int64(dmod)\n}\n\n// phpIntFromNumericString 對應 (int)$s，前提是 $s 已通過 is_numeric。\nfunc phpIntFromNumericString(s string) int64 {\n\tt := trimPHPSpace(s)\n\tif i, err := strconv.ParseInt(t, 10, 64); err == nil {\n\t\treturn i\n\t}\n\t// 整數超出範圍或帶小數、指數時，PHP 走浮點路徑並飽和。\n\tf, _ := strconv.ParseFloat(t, 64)\n\treturn dvalToLvalCap(f)\n}\n\n// phpFloatFromNumericString 對應 (float)$s，前提是 $s 已通過 is_numeric。\nfunc phpFloatFromNumericString(s string) float64 {\n\tf, _ := strconv.ParseFloat(trimPHPSpace(s), 64) // 超出範圍時 f 為 ±Inf 或 0，符合 PHP\n\treturn f\n}\n\nfunc containsASCIIDigit(s string) bool {\n\tfor i := 0; i < len(s); i++ {\n\t\tif s[i] >= '0' && s[i] <= '9' {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\n// ConvertHumanReadableSizeToBytes 對應 Yiisoft\\Strings\\NumericHelper::convertHumanReadableSizeToBytes。\nfunc ConvertHumanReadableSizeToBytes(str string) (int64, error) {\n\tif isNumericString(str) {\n\t\treturn phpIntFromNumericString(str), nil\n\t}\n\n\tfor _, tbl := range filesystemSizePostfixes {\n\t\t// PHP substr($string, -L)：長度不足時取整個字串。\n\t\tstart := len(str) - tbl.length\n\t\tif start < 0 {\n\t\t\tstart = 0\n\t\t}\n\t\tpostfix := str[start:]\n\t\tif postfix == \"\" || containsASCIIDigit(postfix) {\n\t\t\tcontinue\n\t\t}\n\n\t\t// PHP substr($string, 0, -L)：長度不足時為空字串。\n\t\tnumericPart := \"\"\n\t\tif len(str) > tbl.length {\n\t\t\tnumericPart = str[:len(str)-tbl.length]\n\t\t}\n\t\tif !isNumericString(numericPart) {\n\t\t\treturn 0, invalidArgument(\"Incorrect input string: \" + str)\n\t\t}\n\n\t\tmultiplier, ok := tbl.postfixes[postfix]\n\t\tif !ok {\n\t\t\treturn 0, invalidArgument(fmt.Sprintf(\"Not supported postfix '%s' in input string: %s\", postfix, str))\n\t\t}\n\n\t\treturn dvalToLval(phpFloatFromNumericString(numericPart) * float64(multiplier)), nil\n\t}\n\n\treturn 0, invalidArgument(\"Incorrect input string: \" + str)\n}\n\n// invalidArgument 產生對應 PHP InvalidArgumentException 的錯誤。\nfunc invalidArgument(msg string) error {\n\treturn &PHPException{Class: \"InvalidArgumentException\", Message: msg}\n}\n",
+  "solution_sha256": "30413c7252ea32efb7f96eb8798d834b29db24964999b85224898bfc1d95afef",
+  "private_copy": "03-size-to-bytes__with_checklist_v2__haiku__5__20261228-150238-f04a",
+  "grading_error": null,
+  "report": {
+    "task": "03-size-to-bytes",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 54,
+      "total": 54
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 94
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "8e34e28acaca25f847c64ea3e40905d659539a38fee3028859882a729698c123"
+}

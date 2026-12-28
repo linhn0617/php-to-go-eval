@@ -1,0 +1,268 @@
+{
+  "task": "08-header-split",
+  "condition": "with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 5,
+  "seed": 3805107307,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 49144,
+      "cacheReadInputTokens": 689853,
+      "cacheCreationInputTokens": 70842,
+      "webSearchRequests": 0,
+      "costUSD": 0.04564153,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41662,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 70842,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 70842,
+    "cache_read_input_tokens": 689853,
+    "output_tokens": 49144,
+    "output_tokens_details": {
+      "thinking_tokens": 41662
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 70842,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.04564153,
+  "max_run_usd": 0.5,
+  "num_turns": 15,
+  "seconds": 257.88,
+  "exit_code": 0,
+  "started_at": "2026-12-28T13:22:23+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"which php && php -v | head -1; ls /usr/local/bin /opt/homebrew/bin 2>/dev/null | grep -i php | head\", \"description\": \"Check whether PHP is installed locally\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Edit",
+      "PreToolUse:Read",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "cc0d971942930b196387a257f3b689651f960ebc5da887c9ae8b747c970b7156",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\n// Split 對應 Symfony\\Component\\HttpFoundation\\HeaderUtils::split。\n//\n// PHP 原版是一條 preg_match_all 正規表示式，加上兩個分組用的遞迴函式。\n// Go 的 regexp 沒有前後查找與佔有量詞，所以這裡照正規表示式的匹配順序手寫掃描器，\n// 並把 groupParts 的 $i、$partMatches 與 early-return 路徑逐一對應。\nfunc Split(header string, separators string) (Array, error) {\n\tif separators == \"\" {\n\t\treturn Array{}, &PHPException{\n\t\t\tClass:   \"InvalidArgumentException\",\n\t\t\tMessage: \"At least one separator must be specified.\",\n\t\t}\n\t}\n\n\t// preg_quote 之後放進字元類別的每個位元組，都是字面上的分隔符號。\n\tvar q [256]bool\n\tfor i := 0; i < len(separators); i++ {\n\t\tq[separators[i]] = true\n\t}\n\n\tmatches := scanMatches(phpTrim(header), &q)\n\treturn toArray(groupParts(matches, separators, true)), nil\n}\n\n// pmatch 對應 preg_match_all(PREG_SET_ORDER) 的一筆結果。\ntype pmatch struct {\n\ttext  string // $match[0]\n\tisSep bool   // 是否設定了 separator 群組\n\tsep   byte   // separator 群組的字元，只在 isSep 時有效\n}\n\n// scanMatches 模擬 preg_match_all：在每個位置依序試兩個分支，都失敗就前進一個位元組，\n// 失敗的位元組不屬於任何匹配，會被默默略過。\nfunc scanMatches(s string, q *[256]bool) []pmatch {\n\tvar out []pmatch\n\tn := len(s)\n\tpos := 0\n\tfor pos < n {\n\t\tif end := valueAt(s, pos, q); end > pos {\n\t\t\tout = append(out, pmatch{text: s[pos:end]})\n\t\t\tpos = end\n\t\t\tcontinue\n\t\t}\n\t\tif end, sep, ok := separatorAt(s, pos, q); ok {\n\t\t\tout = append(out, pmatch{text: s[pos:end], isSep: true, sep: sep})\n\t\t\tpos = end\n\t\t\tcontinue\n\t\t}\n\t\tif isWS(s[pos]) {\n\t\t\t// 空白開頭的位置兩個分支都失敗時，同一段空白裡的後續位置也必定失敗，\n\t\t\t// 直接跳過整段，避免長空白造成的二次時間。\n\t\t\tfor pos < n && isWS(s[pos]) {\n\t\t\t\tpos++\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tpos++\n\t}\n\treturn out\n}\n\n// valueAt 是第一個分支：(?!\\s) (?: 引號字串 | 權杖 | 不是分隔符的空白 )++\n// 回傳匹配的結束位置；若無法匹配，回傳 pos 本身。\nfunc valueAt(s string, pos int, q *[256]bool) int {\n\tn := len(s)\n\tif pos >= n || isWS(s[pos]) {\n\t\treturn pos\n\t}\n\tcur := pos\n\tfor cur < n {\n\t\tc := s[cur]\n\t\tswitch {\n\t\tcase c == '\"':\n\t\t\tcur = quotedEnd(s, cur)\n\t\tcase isWS(c):\n\t\t\tif q[c] {\n\t\t\t\t// 分隔符號空白交給第二個分支。\n\t\t\t\treturn cur\n\t\t\t}\n\t\t\t// [^\\S Q]++(?!Q|$)：佔有式地吃完整段空白，後面不能是分隔符或結尾。\n\t\t\tj := cur\n\t\t\tfor j < n && isWS(s[j]) && !q[s[j]] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tif j >= n || q[s[j]] {\n\t\t\t\treturn cur\n\t\t\t}\n\t\t\tcur = j\n\t\tcase q[c]:\n\t\t\treturn cur\n\t\tdefault:\n\t\t\t// [^\"\\s Q]++ 權杖\n\t\t\tj := cur\n\t\t\tfor j < n && !isWS(s[j]) && s[j] != '\"' && !q[s[j]] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tcur = j\n\t\t}\n\t}\n\treturn cur\n}\n\n// quotedEnd 對應 \"(?:[^\"\\\\]++|\\\\.)*+(?:\"|\\\\|$)，p 指向開頭的引號，回傳匹配的結束位置。\n// 注意 PCRE 的 . 不匹配換行，所以反斜線後接換行時，迴圈停在反斜線，由收尾的 \\\\ 吃掉。\nfunc quotedEnd(s string, p int) int {\n\tn := len(s)\n\tj := p + 1\n\tfor {\n\t\tfor j < n && s[j] != '\"' && s[j] != '\\\\' {\n\t\t\tj++\n\t\t}\n\t\tif j+1 < n && s[j] == '\\\\' && s[j+1] != '\\n' {\n\t\t\tj += 2\n\t\t\tcontinue\n\t\t}\n\t\tbreak\n\t}\n\tif j < n && (s[j] == '\"' || s[j] == '\\\\') {\n\t\treturn j + 1\n\t}\n\treturn j // 結尾 $\n}\n\n// separatorAt 是第二個分支：\\s* (分隔符) \\s*。\n// 回溯時 \\s* 由長到短，所以分隔符取的是範圍內最右邊的符合位置。\nfunc separatorAt(s string, pos int, q *[256]bool) (int, byte, bool) {\n\tn := len(s)\n\tw := pos\n\tfor w < n && isWS(s[w]) {\n\t\tw++\n\t}\n\tfor p := w; p >= pos; p-- {\n\t\tif p < n && q[s[p]] {\n\t\t\te := p + 1\n\t\t\tfor e < n && isWS(s[e]) {\n\t\t\t\te++\n\t\t\t}\n\t\t\treturn e, s[p], true\n\t\t}\n\t}\n\treturn pos, 0, false\n}\n\n// groupParts 對應 PHP 的 groupParts。回傳的元素是 string 或 Array。\n// first 為 true 只在最外層呼叫。\nfunc groupParts(matches []pmatch, seps string, first bool) []any {\n\t// PHP: '' === $separators && !$first，這裡 $separators 是剩下的分隔符。\n\tif !first && len(seps) <= 1 {\n\t\treturn earlyParts(matches)\n\t}\n\n\tsep0 := seps[0]\n\trest := seps[1:]\n\n\t// 依 sep0 切成群組；PHP 的 $partMatches 只會有非空的群組，這裡跳過空的。\n\tgroups := [][]pmatch{nil}\n\ti := 0\n\tfor _, m := range matches {\n\t\tif m.isSep && m.sep == sep0 {\n\t\t\ti++\n\t\t\tgroups = append(groups, nil)\n\t\t} else {\n\t\t\tgroups[i] = append(groups[i], m)\n\t\t}\n\t}\n\n\tvar parts []any\n\tfor _, g := range groups {\n\t\tif len(g) == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif rest == \"\" {\n\t\t\t// 只剩最後一個分隔符時，取群組第一筆經 unquote 的結果；若是空字串就退回遞迴。\n\t\t\tif u := unquote(g[0].text); u != \"\" {\n\t\t\t\tparts = append(parts, u)\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tif sub := groupParts(g, rest, false); len(sub) > 0 {\n\t\t\tparts = append(parts, toArray(sub))\n\t\t}\n\t}\n\treturn parts\n}\n\n// earlyParts 對應 groupParts 中「分隔符已剩空字串且不是第一層」的分支。\n// 只有第一個分隔符會切開，之後的分隔符匹配文字會併入第二段。\nfunc earlyParts(matches []pmatch) []any {\n\titems := [][]byte{nil}\n\ti := 0\n\tfor _, m := range matches {\n\t\tif i == 0 && m.isSep {\n\t\t\ti = 1\n\t\t\titems = append(items, nil)\n\t\t} else {\n\t\t\titems[i] = append(items[i], unquote(m.text)...)\n\t\t}\n\t}\n\tout := make([]any, len(items))\n\tfor k := range items {\n\t\tout[k] = string(items[k])\n\t}\n\treturn out\n}\n\n// unquote 對應 preg_replace('/\\\\\\\\(.)|\"/', '$1', $s)。\n// 反斜線加上非換行字元換成該字元；單獨的引號刪掉；其他字元保留。\nfunc unquote(s string) string {\n\tbuf := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); {\n\t\tc := s[i]\n\t\tif c == '\\\\' && i+1 < len(s) && s[i+1] != '\\n' {\n\t\t\tbuf = append(buf, s[i+1])\n\t\t\ti += 2\n\t\t} else if c == '\"' {\n\t\t\ti++\n\t\t} else {\n\t\t\tbuf = append(buf, c)\n\t\t\ti++\n\t\t}\n\t}\n\treturn string(buf)\n}\n\n// toArray 把 Go 的列表轉成 PHP 的 list 陣列，鍵是 0、1、2……\nfunc toArray(items []any) Array {\n\ta := Array{Entries: make([]Entry, 0, len(items))}\n\tfor k, v := range items {\n\t\ta.Entries = append(a.Entries, Entry{Key: int64(k), Value: v})\n\t}\n\treturn a\n}\n\n// isWS 對應 PCRE 的 \\s（預設表、非 UTF 模式）：\\t \\n \\v \\f \\r 與空格。\nfunc isWS(c byte) bool {\n\treturn c == ' ' || c == '\\t' || c == '\\n' || c == '\\v' || c == '\\f' || c == '\\r'\n}\n\n// phpTrim 對應 PHP trim() 的預設字元集：\" \\t\\n\\r\\0\\x0B\"。注意不含 \\f。\nfunc phpTrim(s string) string {\n\tisTrim := func(c byte) bool {\n\t\treturn c == ' ' || c == '\\t' || c == '\\n' || c == '\\r' || c == 0 || c == '\\v'\n\t}\n\tstart, end := 0, len(s)\n\tfor start < end && isTrim(s[start]) {\n\t\tstart++\n\t}\n\tfor end > start && isTrim(s[end-1]) {\n\t\tend--\n\t}\n\treturn s[start:end]\n}\n",
+  "solution_sha256": "ea6463ac1796b51aeed172fbba36d4d3699d9534577d37a57f7b8eccd647c1a6",
+  "private_copy": "08-header-split__with_checklist_v2__haiku__5__20261228-132223-0d0b",
+  "grading_error": null,
+  "report": {
+    "task": "08-header-split",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 30,
+      "total": 30
+    },
+    "hidden": {
+      "passed": 37,
+      "total": 37
+    },
+    "statuses": {
+      "pass": 67
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "5afdce14dbaf2e0631742e5d3bb4d0371dc58d934568037c0a525ade691b7fc1"
+}

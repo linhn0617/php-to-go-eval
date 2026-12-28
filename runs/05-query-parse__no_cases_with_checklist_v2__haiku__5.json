@@ -1,0 +1,266 @@
+{
+  "task": "05-query-parse",
+  "condition": "no_cases_with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 5,
+  "seed": 2205863681,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 13070,
+      "cacheReadInputTokens": 167710,
+      "cacheCreationInputTokens": 28793,
+      "webSearchRequests": 0,
+      "costUSD": 0.0139721,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8764,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28793,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 28793,
+    "cache_read_input_tokens": 167710,
+    "output_tokens": 13070,
+    "output_tokens_details": {
+      "thinking_tokens": 8764
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28793,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.0139721,
+  "max_run_usd": 0.5,
+  "num_turns": 7,
+  "seconds": 67.54,
+  "exit_code": 0,
+  "started_at": "2026-12-28T15:42:42+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat internal/harness/call.go | head -80; echo ----; cat internal/harness/codec.go | head -80; echo ----; which php; echo $TMPDIR\", \"description\": \"Inspect harness files and check for PHP binary\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "a1adc2f0fd77109219753537db6301f3b9f4baf061b51008a969e6b70186f619",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// PHP 內建常數的值。\nconst (\n\tPHPQueryRFC1738 int64 = 1 // PHP_QUERY_RFC1738\n\tPHPQueryRFC3986 int64 = 2 // PHP_QUERY_RFC3986\n)\n\n// Parse 對應 GuzzleHttp\\Psr7\\Query::parse。\n// urlEncoding 只會是 bool 或 int64。\n//\n// 行為重點（照抄 PHP）：\n//   - 空字串直接回傳空陣列。\n//   - 以 \"&\" 切段（保留空段），每段以第一個 \"=\" 切成鍵與值；沒有 \"=\" 時值為 null。\n//   - 鍵經 PHP 陣列鍵規則正規化：十進位整數格式的字串（無前導零、非 \"-0\"、\n//     落在 int64 範圍內）變成 int64，其餘保持 string。\n//   - 同一鍵再次出現時，值轉成以 0、1、2… 為鍵的陣列並追加。\n//   - 沒有例外路徑，錯誤回傳永遠是 nil。\nfunc Parse(str string, urlEncoding any) (Array, error) {\n\tif str == \"\" {\n\t\treturn Array{}, nil\n\t}\n\n\tdecode := decoderFor(urlEncoding)\n\n\tvar entries []Entry\n\tindex := make(map[any]int) // 正規化後的鍵 -> entries 內的位置\n\n\tfor _, kvp := range strings.Split(str, \"&\") {\n\t\tparts := strings.SplitN(kvp, \"=\", 2)\n\t\tkey := normalizeArrayKey(decode(parts[0]))\n\t\tvar value any // nil，對應沒有 \"=\" 的段\n\t\tif len(parts) > 1 {\n\t\t\tvalue = decode(parts[1])\n\t\t}\n\n\t\tpos, exists := index[key]\n\t\tif !exists {\n\t\t\tindex[key] = len(entries)\n\t\t\tentries = append(entries, Entry{Key: key, Value: value})\n\t\t\tcontinue\n\t\t}\n\n\t\t// 已存在：若目前值不是陣列，先包成 [目前值]，再追加新值。\n\t\tcur := entries[pos].Value\n\t\tarr, isArr := cur.(Array)\n\t\tif !isArr {\n\t\t\tarr = Array{Entries: []Entry{{Key: int64(0), Value: cur}}}\n\t\t}\n\t\tarr.Entries = append(arr.Entries, Entry{Key: int64(len(arr.Entries)), Value: value})\n\t\tentries[pos].Value = arr\n\t}\n\n\treturn Array{Entries: entries}, nil\n}\n\n// decoderFor 依 $urlEncoding 選擇解碼函式。\n//   - true、PHP_QUERY_RFC1738：urldecode（\"+\" 變空白，再解 %XX）。\n//     true 的實作是 str_replace('+',' ') 後接 rawurldecode，結果與 urldecode 相同。\n//   - PHP_QUERY_RFC3986：rawurldecode（只解 %XX）。\n//   - 其他（false、其他整數）：原樣回傳。\nfunc decoderFor(urlEncoding any) func(string) string {\n\tswitch v := urlEncoding.(type) {\n\tcase bool:\n\t\tif v {\n\t\t\treturn plusDecode\n\t\t}\n\tcase int64:\n\t\treturn decoderForInt(v)\n\tcase int:\n\t\treturn decoderForInt(int64(v))\n\t}\n\treturn identity\n}\n\nfunc decoderForInt(v int64) func(string) string {\n\tswitch v {\n\tcase PHPQueryRFC1738:\n\t\treturn plusDecode\n\tcase PHPQueryRFC3986:\n\t\treturn rawDecode\n\t}\n\treturn identity\n}\n\nfunc identity(s string) string { return s }\n\nfunc plusDecode(s string) string { return urlDecode(s, true) }\n\nfunc rawDecode(s string) string { return urlDecode(s, false) }\n\n// urlDecode 對應 PHP 的 php_url_decode / php_raw_url_decode。\n// \"%\" 後面必須緊接兩個十六進位字元才解碼，否則 \"%\" 原樣保留；\n// plusToSpace 為 true 時 \"+\" 變成空白。\nfunc urlDecode(s string, plusToSpace bool) string {\n\tif !strings.ContainsAny(s, \"%+\") {\n\t\treturn s\n\t}\n\tout := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '+' && plusToSpace:\n\t\t\tout = append(out, ' ')\n\t\tcase c == '%' && i+2 < len(s) && isHexDigit(s[i+1]) && isHexDigit(s[i+2]):\n\t\t\tout = append(out, hexValue(s[i+1])<<4|hexValue(s[i+2]))\n\t\t\ti += 2\n\t\tdefault:\n\t\t\tout = append(out, c)\n\t\t}\n\t}\n\treturn string(out)\n}\n\nfunc isHexDigit(c byte) bool {\n\treturn (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')\n}\n\nfunc hexValue(c byte) byte {\n\tswitch {\n\tcase c >= '0' && c <= '9':\n\t\treturn c - '0'\n\tcase c >= 'a' && c <= 'f':\n\t\treturn c - 'a' + 10\n\tdefault:\n\t\treturn c - 'A' + 10\n\t}\n}\n\n// normalizeArrayKey 對應 PHP 的 _zend_handle_numeric_str：\n// 只有 \"0\" 或「可選的 '-' + 不帶前導零的十進位數字」且落在 int64 範圍內的字串，\n// 才會變成整數鍵；\"-0\"、\"01\"、空字串、超過 19 位數、溢位者保持字串。\nfunc normalizeArrayKey(s string) any {\n\tn := len(s)\n\tif n == 0 {\n\t\treturn s\n\t}\n\tneg := s[0] == '-'\n\tstart := 0\n\tif neg {\n\t\tstart = 1\n\t}\n\tif start >= n {\n\t\treturn s // 只有 \"-\"\n\t}\n\tif s[start] == '0' && n > 1 {\n\t\treturn s // 前導零，或 \"-0\"\n\t}\n\tif n-start > 19 {\n\t\treturn s\n\t}\n\tvar v uint64 // 最多 19 位數，不會溢出 uint64\n\tfor i := start; i < n; i++ {\n\t\tc := s[i]\n\t\tif c < '0' || c > '9' {\n\t\t\treturn s\n\t\t}\n\t\tv = v*10 + uint64(c-'0')\n\t}\n\tif neg {\n\t\tif v-1 > 1<<63-1 { // 允許到 -2^63\n\t\t\treturn s\n\t\t}\n\t\treturn int64(0 - v)\n\t}\n\tif v > 1<<63-1 {\n\t\treturn s\n\t}\n\treturn int64(v)\n}\n",
+  "solution_sha256": "223dc98de88a02fd98da20f7fa6f24d650b572c743bace73df0bd0864ab6560f",
+  "private_copy": "05-query-parse__no_cases_with_checklist_v2__haiku__5__20261228-154242-49d4",
+  "grading_error": null,
+  "report": {
+    "task": "05-query-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 21,
+      "total": 21
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 59
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "dca71fa6532b46d321896ea9768b19e58943e9decbff637e7078c9cd2b7be7f3"
+}

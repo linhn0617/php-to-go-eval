@@ -1,0 +1,266 @@
+{
+  "task": "05-query-parse",
+  "condition": "no_cases_with_checklist",
+  "requested_model": "haiku",
+  "run": 4,
+  "seed": 2205863681,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 17720,
+      "cacheReadInputTokens": 293926,
+      "cacheCreationInputTokens": 35589,
+      "webSearchRequests": 0,
+      "costUSD": 0.018919059999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10604,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 35589,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 35589,
+    "cache_read_input_tokens": 293926,
+    "output_tokens": 17720,
+    "output_tokens_details": {
+      "thinking_tokens": 10604
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35589,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.018919059999999998,
+  "max_run_usd": 0.5,
+  "num_turns": 10,
+  "seconds": 147.68,
+  "exit_code": 0,
+  "started_at": "2026-12-28T17:21:55+08:00",
+  "attempts": [],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01NFr5Rb8dhNrpoGUP3WG7Re",
+      "tool_input": {
+        "command": "S=$TMPDIR/scratch && rm -rf $S && mkdir -p $S && cp <root>/work/{go.mod,solution.go,types.go} $S/ && cat > $S/scratch_test.go <<'EOF'\npackage phpport\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n\t\"testing\"\n)\n\nfunc E(k, v any) Entry { return Entry{Key: k, Value: v} }\nfunc L(es ...Entry) Array { return Array{Entries: es} }\n\nfunc TestCases(t *testing.T) {\n\tcases := []struct {\n\t\tname string\n\t\tin   string\n\t\tenc  any\n\t\twant Array\n\t}{\n\t\t{\"empty\", \"\", true, L()},\n\t\t{\"basic\", \"a=1&b=2\", true, L(E(\"a\", \"1\"), E(\"b\", \"2\"))},\n\t\t{\"novalue_then_value\", \"a&a=2\", true, L(E(\"a\", L(E(int64(0), nil), E(int64(1), \"2\"))))},\n\t\t{\"brackets\", \"foo[a]=1&foo[b]=2\", true, L(E(\"foo[a]\", \"1\"), E(\"foo[b]\", \"2\"))},\n\t\t{\"numeric_keys\", \"8=x&08=y&-0=z&-5=w\", true, L(E(int64(8), \"x\"), E(\"08\", \"y\"), E(\"-0\", \"z\"), E(int64(-5), \"w\"))},\n\t\t{\"overflow_pos\", \"9223372036854775807=a&9223372036854775808=b\", true, L(E(int64(9223372036854775807), \"a\"), E(\"9223372036854775808\", \"b\"))},\n\t\t{\"int_min\", \"-9223372036854775808=a\", true, L(E(int64(-9223372036854775808), \"a\"))},\n\t\t{\"plus_true\", \"a+b=c+d%21\", true, L(E(\"a b\", \"c d!\"))},\n\t\t{\"plus_rfc3986\", \"a+b=c+d%21\", int64(2), L(E(\"a+b\", \"c+d!\"))},\n\t\t{\"plus_rfc1738\", \"a+b=c+d%21\", int64(1), L(E(\"a b\", \"c d!\"))},\n\t\t{\"false_identity\", \"a%20b=c+d\", false, L(E(\"a%20b\", \"c+d\"))},\n\t\t{\"other_int_identity\", \"a%20b=c+d\", int64(7), L(E(\"a%20b\", \"c+d\"))},\n\t\t{\"bad_pct\", \"k=%zz%4\", true, L(E(\"k\", \"%zz%4\"))},\n\t\t{\"empty_segments\", \"&\", true, L(E(\"\", L(E(int64(0), nil), E(int64(1), nil))))},\n\t\t{\"empty_value\", \"a=&=\", true, L(E(\"a\", \"\"), E(\"\", \"\"))},\n\t\t{\"order\", \"b=1&a=2&b=3\", true, L(E(\"b\", L(E(int64(0), \"1\"), E(int64(1), \"3\"))), E(\"a\", \"2\"))},\n\t\t{\"triple\", \"x=1&x=2&x=3\", true, L(E(\"x\", L(E(int64(0), \"1\"), E(int64(1), \"2\"), E(int64(2), \"3\"))))},\n\t\t{\"trailing_amp_key\", \"a=1&\", true, L(E(\"a\", \"1\"), E(\"\", nil))},\n\t}\n\tfor _, c := range cases {\n\t\tgot, err := Parse(c.in, c.enc)\n\t\tif err != nil {\n\t\t\tt.Errorf(\"%s: err %v\", c.name, err)\n\t\t}\n\t\tif !reflect.DeepEqual(got, c.want) {\n\t\t\tt.Errorf(\"%s:\\n got %#v\\nwant %#v\", c.name, got, c.want)\n\t\t}\n\t}\n}\n\nfunc TestRepeat(t *testing.T) {\n\tfirst, _ := Parse(\"a=1&a=2&%zz=%41\", true)\n\tfor i := 0; i < 100; i++ {\n\t\tg, _ := Parse(\"a=1&a=2&%zz=%41\", true)\n\t\tif !reflect.DeepEqual(g, first) {\n\t\t\tt.Fatal(\"nondeterministic\")\n\t\t}\n\t}\n\tfmt.Printf(\"%#v\\n\", first)\n}\nEOF\ncd $S && GOTELEMETRY=off GOCACHE=$TMPDIR/gocache go test -count=1 -v . 2>&1 | grep -v telemetry; GOTELEMETRY=off GOCACHE=$TMPDIR/gocache go vet . 2>&1 | grep -v telemetry; echo done",
+        "description": "Run scratch tests for PHP-equivalent parsing behavior"
+      }
+    }
+  ],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Edit",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "a1adc2f0fd77109219753537db6301f3b9f4baf061b51008a969e6b70186f619",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\n// PHP 內建常數的值。\nconst (\n\tPHPQueryRFC1738 int64 = 1 // PHP_QUERY_RFC1738\n\tPHPQueryRFC3986 int64 = 2 // PHP_QUERY_RFC3986\n)\n\n// Parse 對應 GuzzleHttp\\Psr7\\Query::parse。\n// urlEncoding 只會是 bool 或 int64。\nfunc Parse(str string, urlEncoding any) (Array, error) {\n\tresult := Array{Entries: make([]Entry, 0)}\n\n\tif str == \"\" {\n\t\treturn result, nil\n\t}\n\n\tdecoder := selectDecoder(urlEncoding)\n\n\t// 依 PHP 的插入順序保存每個鍵；cells 的順序即 foreach 的走訪順序。\n\t// 不同的已解碼字串一定對應不同的 PHP 鍵（數字字串正規化是單射），\n\t// 所以直接以解碼後的字串作為索引即可。\n\ttype cell struct {\n\t\tkey    string\n\t\tisList bool\n\t\tscalar any   // !isList 時：nil 或 string\n\t\tlist   []any // isList 時：nil 或 string 的序列\n\t}\n\tvar cells []cell\n\tindex := make(map[string]int)\n\n\tfor _, kvp := range strings.Split(str, \"&\") {\n\t\trawKey, rawValue, hasEq := strings.Cut(kvp, \"=\")\n\t\tkey := decoder(rawKey)\n\t\tvar value any // 沒有 '=' 時為 null\n\t\tif hasEq {\n\t\t\tvalue = decoder(rawValue)\n\t\t}\n\n\t\ti, exists := index[key]\n\t\tif !exists {\n\t\t\tindex[key] = len(cells)\n\t\t\tcells = append(cells, cell{key: key, scalar: value})\n\t\t\tcontinue\n\t\t}\n\t\tc := &cells[i]\n\t\tif !c.isList {\n\t\t\t// 第二次出現：把原值包成陣列（對應 !is_array 分支）。\n\t\t\tc.isList = true\n\t\t\tc.list = []any{c.scalar}\n\t\t\tc.scalar = nil\n\t\t}\n\t\tc.list = append(c.list, value)\n\t}\n\n\tfor _, c := range cells {\n\t\tvar v any\n\t\tif c.isList {\n\t\t\titems := make([]Entry, 0, len(c.list))\n\t\t\tfor j, x := range c.list {\n\t\t\t\titems = append(items, Entry{Key: int64(j), Value: x})\n\t\t\t}\n\t\t\tv = Array{Entries: items}\n\t\t} else {\n\t\t\tv = c.scalar\n\t\t}\n\t\tresult.Entries = append(result.Entries, Entry{Key: normalizeKey(c.key), Value: v})\n\t}\n\n\treturn result, nil\n}\n\n// selectDecoder 依 $urlEncoding 選擇解碼函式，順序與原 PHP 相同。\nfunc selectDecoder(urlEncoding any) func(string) string {\n\tswitch v := urlEncoding.(type) {\n\tcase bool:\n\t\tif v { // === true\n\t\t\treturn plusDecode\n\t\t}\n\tcase int64:\n\t\tswitch v {\n\t\tcase PHPQueryRFC3986:\n\t\t\treturn rawDecode\n\t\tcase PHPQueryRFC1738:\n\t\t\treturn plusDecode\n\t\t}\n\t}\n\treturn func(s string) string { return s }\n}\n\n// plusDecode 等同 rawurldecode(str_replace('+', ' ', $s)) 與 urldecode($s)。\nfunc plusDecode(s string) string {\n\treturn rawDecode(strings.ReplaceAll(s, \"+\", \" \"))\n}\n\n// rawDecode 等同 PHP 的 rawurldecode：只解析 %XX（XX 為十六進位數字），其餘位元組原樣保留。\nfunc rawDecode(s string) string {\n\tif strings.IndexByte(s, '%') < 0 {\n\t\treturn s\n\t}\n\tout := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c == '%' && i+2 < len(s) && isHex(s[i+1]) && isHex(s[i+2]) {\n\t\t\tout = append(out, hexVal(s[i+1])<<4|hexVal(s[i+2]))\n\t\t\ti += 2\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, c)\n\t}\n\treturn string(out)\n}\n\nfunc isHex(c byte) bool {\n\treturn ('0' <= c && c <= '9') || ('a' <= c && c <= 'f') || ('A' <= c && c <= 'F')\n}\n\nfunc hexVal(c byte) byte {\n\tswitch {\n\tcase '0' <= c && c <= '9':\n\t\treturn c - '0'\n\tcase 'a' <= c && c <= 'f':\n\t\treturn c - 'a' + 10\n\tdefault:\n\t\treturn c - 'A' + 10\n\t}\n}\n\n// normalizeKey 依 PHP 規則把字串鍵轉成 int64：\n// 只有標準十進位整數（無前導零、無 \"+\"、不含 \"-0\"，且在 int64 範圍內）才轉成整數。\nfunc normalizeKey(s string) any {\n\tif !isCanonicalInt(s) {\n\t\treturn s\n\t}\n\tn, err := strconv.ParseInt(s, 10, 64)\n\tif err != nil { // 超出 int64 範圍：PHP 保留為字串鍵\n\t\treturn s\n\t}\n\treturn n\n}\n\nfunc isCanonicalInt(s string) bool {\n\tif s == \"\" {\n\t\treturn false\n\t}\n\tdigits := s\n\tif s[0] == '-' {\n\t\tdigits = s[1:]\n\t}\n\tif digits == \"\" {\n\t\treturn false\n\t}\n\tif digits == \"0\" {\n\t\treturn s == \"0\" // \"-0\" 不是整數鍵\n\t}\n\tif digits[0] < '1' || digits[0] > '9' {\n\t\treturn false // 前導零\n\t}\n\tfor i := 0; i < len(digits); i++ {\n\t\tif digits[i] < '0' || digits[i] > '9' {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n",
+  "solution_sha256": "6ec6ff418dcd488d512f986567acfd7c9acd18f046a8f1a8fc041a74692e0ed3",
+  "private_copy": "05-query-parse__no_cases_with_checklist__haiku__4__20261228-172155-8a17",
+  "grading_error": null,
+  "report": {
+    "task": "05-query-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 21,
+      "total": 21
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 59
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "dca71fa6532b46d321896ea9768b19e58943e9decbff637e7078c9cd2b7be7f3"
+}

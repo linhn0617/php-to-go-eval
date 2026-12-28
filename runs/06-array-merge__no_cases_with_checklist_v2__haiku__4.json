@@ -1,0 +1,256 @@
+{
+  "task": "06-array-merge",
+  "condition": "no_cases_with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 4,
+  "seed": 2205863681,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 16059,
+      "cacheReadInputTokens": 139088,
+      "cacheCreationInputTokens": 32151,
+      "webSearchRequests": 0,
+      "costUSD": 0.01585178,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11475,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32151,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 32151,
+    "cache_read_input_tokens": 139088,
+    "output_tokens": 16059,
+    "output_tokens_details": {
+      "thinking_tokens": 11475
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32151,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.01585178,
+  "max_run_usd": 0.5,
+  "num_turns": 6,
+  "seconds": 88.03,
+  "exit_code": 0,
+  "started_at": "2026-12-28T17:31:31+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "11c406a0db5bfe2f769e2087f75f76a721528a30952b6fe6350dc970ef1f6937",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"math\"\n\n// Merge 對應 Yiisoft\\Arrays\\ArrayHelper::merge。\n// 每個引數是一個陣列，個數不固定，可能是零個。\n//\n// 行為對照 PHP 原函式 doMerge(arrays, depth=null)：\n//   - 第一個陣列作為起點（PHP 的 array_shift(...) ?: []），之後的陣列依序合併進來。\n//   - 整數鍵：若鍵已存在，且值與既有值不 identical（===），則以 $result[] 追加；\n//     鍵不存在則直接插入。既有整數鍵永遠不被覆寫。\n//   - 字串鍵：若既有值非 null 且新舊值都是陣列，遞迴合併；否則直接覆寫（位置不變）。\n//   - 追加的鍵依 PHP 的 nNextFreeElement 規則計算。\n//\n// 原函式沒有任何會丟出例外的路徑（輸入保證是陣列且值型別合法），因此 error 恆為 nil。\nfunc Merge(arrays ...Array) (Array, error) {\n\tif len(arrays) == 0 {\n\t\treturn Array{}, nil\n\t}\n\tb := newBuilder(arrays[0])\n\tfor _, a := range arrays[1:] {\n\t\tb.mergeFrom(a)\n\t}\n\treturn b.toArray(), nil\n}\n\n// builder 是可變的 PHP 陣列模擬：保留插入順序，並以鍵查索引。\ntype builder struct {\n\tentries []Entry\n\tintIdx  map[int64]int\n\tstrIdx  map[string]int\n\t// nextFree 對應 PHP 的 nNextFreeElement。初始為 math.MinInt64（表示尚未有整數鍵），\n\t// 追加時若仍為該值則用 0。\n\tnextFree int64\n}\n\nfunc newBuilder(a Array) *builder {\n\tb := &builder{\n\t\tintIdx:   make(map[int64]int),\n\t\tstrIdx:   make(map[string]int),\n\t\tnextFree: math.MinInt64,\n\t}\n\tfor _, e := range a.Entries {\n\t\tb.insertNew(e.Key, e.Value)\n\t}\n\treturn b\n}\n\n// insertNew 插入一個確定不存在的鍵，並更新 nextFree。\nfunc (b *builder) insertNew(key any, value any) {\n\tswitch k := key.(type) {\n\tcase int64:\n\t\tb.intIdx[k] = len(b.entries)\n\t\tif k >= b.nextFree {\n\t\t\tif k < math.MaxInt64 {\n\t\t\t\tb.nextFree = k + 1\n\t\t\t} else {\n\t\t\t\tb.nextFree = math.MaxInt64\n\t\t\t}\n\t\t}\n\tcase string:\n\t\tb.strIdx[k] = len(b.entries)\n\t}\n\tb.entries = append(b.entries, Entry{Key: key, Value: value})\n}\n\n// appendValue 對應 PHP 的 $result[] = $value。\nfunc (b *builder) appendValue(value any) {\n\th := b.nextFree\n\tif h == math.MinInt64 {\n\t\th = 0\n\t}\n\tb.insertNew(h, value)\n}\n\n// mergeFrom 對應 doMerge 內的 foreach 迴圈：把 src 合併進 b。\nfunc (b *builder) mergeFrom(src Array) {\n\tfor _, e := range src.Entries {\n\t\tswitch k := e.Key.(type) {\n\t\tcase int64:\n\t\t\tif idx, ok := b.intIdx[k]; ok {\n\t\t\t\tif !identical(b.entries[idx].Value, e.Value) {\n\t\t\t\t\tb.appendValue(e.Value)\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tb.insertNew(k, e.Value)\n\t\t\t}\n\t\tcase string:\n\t\t\tidx, ok := b.strIdx[k]\n\t\t\tif !ok {\n\t\t\t\tb.insertNew(k, e.Value)\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif old, isArr := b.entries[idx].Value.(Array); isArr {\n\t\t\t\tif nw, isNewArr := e.Value.(Array); isNewArr {\n\t\t\t\t\t// isset 為真（既有值非 null）且兩邊都是陣列：遞迴合併。\n\t\t\t\t\tb.entries[idx].Value = mergeTwo(old, nw)\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t}\n\t\t\t// 其餘情況（含既有值為 null）直接覆寫，位置不變。\n\t\t\tb.entries[idx].Value = e.Value\n\t\t}\n\t}\n}\n\n// toArray 輸出為 Array；空陣列的 Entries 為 nil。\nfunc (b *builder) toArray() Array {\n\treturn Array{Entries: b.entries}\n}\n\n// mergeTwo 對應 doMerge([$r, $v], null, ...)。\nfunc mergeTwo(r, v Array) Array {\n\tb := newBuilder(r)\n\tb.mergeFrom(v)\n\treturn b.toArray()\n}\n\n// identical 對應 PHP 的 ===。\n// 型別必須相同；float 以數值比較（0.0 與 -0.0 相等，與 PHP 一致）；\n// 陣列需鍵、順序與值都 identical。\nfunc identical(a, b any) bool {\n\tswitch x := a.(type) {\n\tcase nil:\n\t\treturn b == nil\n\tcase bool:\n\t\ty, ok := b.(bool)\n\t\treturn ok && x == y\n\tcase int64:\n\t\ty, ok := b.(int64)\n\t\treturn ok && x == y\n\tcase float64:\n\t\ty, ok := b.(float64)\n\t\treturn ok && x == y\n\tcase string:\n\t\ty, ok := b.(string)\n\t\treturn ok && x == y\n\tcase Array:\n\t\ty, ok := b.(Array)\n\t\tif !ok || len(x.Entries) != len(y.Entries) {\n\t\t\treturn false\n\t\t}\n\t\tfor i := range x.Entries {\n\t\t\tif !keyIdentical(x.Entries[i].Key, y.Entries[i].Key) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif !identical(x.Entries[i].Value, y.Entries[i].Value) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}\n\treturn false\n}\n\nfunc keyIdentical(a, b any) bool {\n\tswitch x := a.(type) {\n\tcase int64:\n\t\ty, ok := b.(int64)\n\t\treturn ok && x == y\n\tcase string:\n\t\ty, ok := b.(string)\n\t\treturn ok && x == y\n\t}\n\treturn false\n}\n",
+  "solution_sha256": "9f1ec3d69d5cf423994b2f66792cd6c80c271ec6d56d4aa3dc1057e4903e5619",
+  "private_copy": "06-array-merge__no_cases_with_checklist_v2__haiku__4__20261228-173131-6308",
+  "grading_error": null,
+  "report": {
+    "task": "06-array-merge",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 5,
+      "total": 5
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 45
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "421692a9409f15f6becfb6e8a680174839adf06685d50b081cf5cdce49193ad4"
+}
