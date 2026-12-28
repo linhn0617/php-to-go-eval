@@ -2,7 +2,7 @@
  "fake": true,
  "warning": "測試用假答案，由 tests/make_fake_answers.py 的 Python 模擬產生，不是 PHP 執行結果",
  "task": "01-compare-rules",
- "cases_sha256": "191a52175c8466e65aba95ca33948ea926b28432a13c0bd62d1f3137fd53c291",
+ "cases_sha256": "7c9f71392dbdedd1857b40a33e55a28cadffdfde9cd96523d475547a29778653",
  "results": {
   "hid-01": {
    "return": {

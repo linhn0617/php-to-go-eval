@@ -72,6 +72,10 @@ class GraderError(Exception):
     """評分環境或標準答案有問題，不是受測者的錯。"""
 
 
+class BuildTimeout(str):
+    """編譯逾時的訊息。和一般的編譯錯誤分開：可能只是從零編譯標準庫太慢，要再確認才算受測者的。"""
+
+
 # --- PHP 值的比對 ---
 
 def normalize(value):
@@ -204,7 +208,7 @@ def compile_solution(task, solution, module, binary, env):
         kill_group(process)
         output.join(5)
     if code is None:
-        return f"編譯超過 {BUILD_TIMEOUT} 秒"
+        return BuildTimeout(f"編譯超過 {BUILD_TIMEOUT} 秒")
     if code != 0:
         return output.text().strip() or f"go build 離開碼 {code}"
     binary.chmod(0o755)
@@ -214,6 +218,8 @@ def compile_solution(task, solution, module, binary, env):
 def compile_starter(task, work, env):
     """編譯沒改過的起始檔，用來分辨是受測者還是環境的問題。"""
     binary = work / "starter"
+    if binary.exists():  # 這次評分已經編過了
+        return binary
     message = compile_solution(task, (ROOT / "tasks" / task / "solution.go").read_bytes(),
                                work / "starter-module", binary, env)
     if message is not None:
@@ -401,10 +407,15 @@ def grade(task, solution, timeout=CASE_TIMEOUT, answers_dir=None, only=None):
         work = Path(work).resolve()
         env, binary = go_env(work, sandbox.arch), work / "runner"
         compile_message = compile_solution(task, solution, work / "module", binary, env)
+        if compile_message is not None:
+            compile_starter(task, work, env)
+            if isinstance(compile_message, BuildTimeout):
+                # 每次評分的快取是空的，第一次編譯要連標準庫一起編，機器忙的時候可能單純是慢。
+                # 起始檔編得過（編不過上一行就當成環境問題了），快取也熱了，再編一次才定案。
+                compile_message = compile_solution(task, solution, work / "module-again", binary, env)
         if compile_message is None:
             results = run_cases(sandbox, task, binary, cases, work, env, timeout)
         else:
-            compile_starter(task, work, env)
             results = [(COMPILE_ERROR, None, None, False, None)] * len(cases)
 
     report = {
@@ -476,8 +487,9 @@ def main():
     parser.add_argument("--timeout", type=float, default=CASE_TIMEOUT, help="每筆案例的秒數上限")
     parser.add_argument("--json", type=Path, help="把完整報告寫成 JSON")
     options = parser.parse_args()
-    # 被要求結束時走正常的例外流程，容器才會清掉。
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(2))
+    # 被要求結束、或終端機關掉時走正常的例外流程，容器與暫存目錄才會清掉。
+    for number in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(number, lambda *_: sys.exit(2))
     try:
         report = grade(options.task, options.solution.read_bytes(), options.timeout)
         if options.json:

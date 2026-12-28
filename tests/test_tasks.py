@@ -44,6 +44,7 @@ WARNINGS = {("08-header-split", case_id): ["2: Uninitialized string offset 0"]
 # 清單的通用例值剛好和隱藏輸入相同的地方，題目不改（README「已知限制」）。新的重疊不要往這裡加，改題目或案例。
 KNOWN_OVERLAPS = {
     ("01-compare-rules", "hid-05", "true"),
+    ("01-compare-rules", "hid-06", "1.00"),  # 按數值等於清單的 1.0
     ("02-date-to-excel", "hid-30", "0.1"),
     ("06-array-merge", "hid-15", "1.0"),
     ("06-array-merge", "hid-19", "0.0"),
@@ -130,19 +131,41 @@ def example_values(text):
     return values
 
 
+_PHP_SPACE = " \t\n\r\v\f"
+_PHP_NUMBER = re.compile(r"[ \t\n\r\v\f]*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[ \t\n\r\v\f]*")
+
+
+def numeric_key(text):
+    """PHP 會當成數字的字串（前後的 ASCII 空白不計）回傳數值；不是數字、或只有一兩個字的回傳 None。
+
+    用 repr 比，-0.0 和 0.0 是不同的值。
+    """
+    if len(text) > 2 and _PHP_NUMBER.fullmatch(text):
+        return repr(float(text.strip(_PHP_SPACE)))
+    return None
+
+
 def overlaps(task, hidden, examples):
-    """回傳 {(題目, 案例, 值)}。逗號分隔的字串逐項比；浮點數另外按數值比；一兩個字的值到處都是，不比。"""
-    numbers = {}
+    """回傳 {(題目, 案例, 值)}。逗號分隔的字串逐項比；一兩個字的值到處都是，不比。
+
+    除了逐字相同，也按數值比：隱藏輸入是 "1e15"、清單寫 1.0E+15，或一邊多了前後空白，都算同一個值。
+    字串與整數只和超過兩個字的例值比數值（否則 "007" 會對上清單裡隨處可見的 7）；
+    浮點數沿用原本的規則，和所有例值比。
+    """
+    numbers, long_numbers = set(), set()
     for example in examples:
         try:
-            numbers[repr(float(example))] = example  # 用 repr 比，-0.0 和 0.0 是不同的值
+            numbers.add(repr(float(example)))
         except ValueError:
             pass
+        long_numbers.add(numeric_key(example))
+    long_numbers.discard(None)
     found = set()
     for case in hidden:
         for value in (p for a in case["args"] for p in parts(a) if p["t"] in ("int", "float", "str")):
             raw = raw_bytes(value).decode("utf-8", "replace")
-            hits = {v for v in (raw, *(item.strip() for item in raw.split(","))) if len(v) > 2 and v in examples}
+            items = {v for v in (raw, *(item.strip() for item in raw.split(","))) if len(v) > 2}
+            hits = {v for v in items if v in examples or numeric_key(v) in long_numbers}
             if value["t"] == "float" and len(raw) > 2 and repr(float(raw)) in numbers:
                 hits.add(raw)
             found |= {(task, case["id"], hit) for hit in hits}
@@ -216,20 +239,44 @@ class Tasks(unittest.TestCase):
         self.assertEqual(found, KNOWN_OVERLAPS)
 
     def test_a_planted_checklist_example_is_found(self):
-        examples = example_values('比較 `(int)" 42"` 與 `1.0E+15`。')
-        for value, hit in (({"t": "str", "v": " 42"}, " 42"), ({"t": "str", "v": "9,1.0E+15"}, "1.0E+15"),
-                           ({"t": "float", "v": "1000000000000000.0"}, "1000000000000000.0")):
-            with self.subTest(value["v"]):
+        examples = example_values('比較 `(int)" 42"` 與 `1.0E+15`，另有 `7/2` 與 12。')
+        for kind, text, hit in (("str", " 42", " 42"), ("str", "9,1.0E+15", "1.0E+15"),
+                                ("float", "1000000000000000.0", "1000000000000000.0"),
+                                # 寫法不同但數值相同：指數形式、前後空白、整數型別、逗號分隔的其中一項
+                                ("str", "1e15", "1e15"), ("str", "42\t\f\v", "42\t\f\v"), ("str", "\n 42", "\n 42"), ("str", "42.00", "42.00"),
+                                ("int", "1000000000000000", "1000000000000000"), ("str", "a,1e15 ,b", "1e15")):
+            with self.subTest(text):
+                value = {"t": kind, "v": text}
                 self.assertEqual(overlaps("t", [{"id": "c", "args": [value]}], examples), {("t", "c", hit)})
 
+    def test_values_that_only_look_like_a_checklist_example_are_not_reported(self):
+        """一兩個字的例值（7、12）不拿來比數值；PHP 不當成數字的寫法也不比。"""
+        examples = example_values('比較 `(int)" 42"` 與 `1.0E+15`，另有 `7/2` 與 12。')
+        for text in ("007", "12.0", "0012", "4_2.0", "0x2A", "42abc", "42\u00a0", "1.0E+15x", "1e16", "-42.0"):
+            with self.subTest(text):
+                self.assertEqual(overlaps("t", [{"id": "c", "args": [{"t": "str", "v": text}]}], examples), set())
+
     def test_upstream_text_is_only_excused_in_the_files_that_list_it(self):
+        """例外的範圍寫死在這裡：UPSTREAM_TEXT 多列一個檔案或多放一段字串，這個測試就要紅。"""
         task = "02-date-to-excel"
-        for fixed in UPSTREAM_TEXT[task]["original.php"]:
-            if b"1900" not in fixed or fixed in UPSTREAM_TEXT[task]["task.md"]:
-                continue
+        allowed = {"task.md": {b"CALENDAR_WINDOWS_1900"},
+                   "public_cases.json": {b"FormattedPHPToExcel1900"},
+                   "source.json": {b"FormattedPHPToExcel1900"}}
+        self.assertEqual(set(UPSTREAM_TEXT), {task})
+        self.assertEqual(set(UPSTREAM_TEXT[task]), {"original.php", *allowed})
+        fixed_strings = [fixed for fixed in UPSTREAM_TEXT[task]["original.php"] if b"1900" in fixed]
+        self.assertGreater(len(fixed_strings), 2)
+        for fixed in fixed_strings:
             with self.subTest(fixed):
                 self.assertEqual(leaks(task, {"original.php": fixed}), [])
-                self.assertIn(("task.md", b"1900"), leaks(task, {"task.md": fixed}))
+                self.assertIn(("types.go", b"1900"), leaks(task, {"types.go": fixed}))
+                for name, excused in allowed.items():
+                    if fixed in excused:
+                        self.assertEqual(leaks(task, {name: fixed}), [], name)
+                    else:
+                        self.assertIn((name, b"1900"), leaks(task, {name: fixed}), name)
+        for name, excused in allowed.items():
+            self.assertTrue(excused <= set(fixed_strings), name)
 
     def test_a_planted_leak_is_found(self):
         """把每筆隱藏案例的每個可比對的值，用原樣、JSON 跳脫、帶型別標記三種寫法放進 task.md，都要抓到。"""

@@ -3,6 +3,8 @@ import hashlib
 import io
 import json
 import os
+import shutil
+import signal
 import subprocess
 import time
 import sys
@@ -578,6 +580,93 @@ class BuildCache(unittest.TestCase):
         self.assertTrue(used)
         self.assertFalse(work.exists())
 
+    def grade_watching(self, source=None, **options):
+        """評一次並記下這次的暫存目錄；回傳 (報告或例外, 暫存目錄, 評分當中目錄是否存在, run id)。"""
+        seen, real, run_id = [], grade.compile_solution, uuid.uuid4().hex
+
+        def spy(task, code, module, binary, env):
+            seen.append((binary.parent, binary.parent.is_dir()))
+            return real(task, code, module, binary, env)
+
+        with mock.patch.object(grade, "compile_solution", spy), \
+                mock.patch.object(grade, "new_run_id", return_value=run_id):
+            try:
+                outcome = grade.grade(self.TASK, source or solution(self.TASK, "correct"), answers_dir=FAKE,
+                                      only=("pub-01",), **options)
+            except Exception as error:
+                outcome = error
+        self.assertTrue(seen, "grading stopped before the first compile")
+        return outcome, seen[0][0], seen[0][1], run_id
+
+    def assert_cleaned(self, work, existed, run_id):
+        self.assertTrue(existed)
+        self.assertTrue(work.name.startswith("php-to-go-"), work)
+        self.assertFalse(work.exists(), "temporary directory left behind")
+        self.assertEqual(containers(run_id), [], "container left behind")
+
+    def test_removed_when_grading_raises(self):
+        """評到一半出錯（沒預料到的例外、環境錯誤）也要刪掉暫存目錄與容器。"""
+        with mock.patch.object(grade, "run_cases", side_effect=RuntimeError("boom")):
+            outcome, *rest = self.grade_watching()
+        self.assertIsInstance(outcome, RuntimeError)
+        self.assert_cleaned(*rest)
+        with mock.patch.object(grade, "MASKED", ("proc/bad",)):
+            outcome, *rest = self.grade_watching()
+        self.assertIsInstance(outcome, grade.GraderError)
+        self.assert_cleaned(*rest)
+
+    def test_removed_when_interrupted(self):
+        """KeyboardInterrupt 與 sys.exit（grade.py 收到 SIGTERM、SIGHUP 時走這條）不是 Exception，一樣要清。"""
+        for error in (KeyboardInterrupt(), SystemExit(2)):
+            with self.subTest(type(error).__name__):
+                seen, real, run_id = [], grade.Sandbox.run, uuid.uuid4().hex
+
+                def run(sandbox, binary, args, timeout):
+                    seen.append(binary.parent)
+                    real(sandbox, binary, args, timeout)
+                    raise error
+
+                with mock.patch.object(grade.Sandbox, "run", run), \
+                        mock.patch.object(grade, "new_run_id", return_value=run_id), \
+                        mock.patch.object(grade, "JOBS", 1):
+                    with self.assertRaises(type(error)):
+                        grade.grade(self.TASK, solution(self.TASK, "correct"), answers_dir=FAKE, only=("pub-01",))
+                self.assert_cleaned(seen[0], True, run_id)
+
+    def test_removed_after_a_case_times_out(self):
+        source = solution(self.TASK, "correct").decode().replace("func FormatTime(", "func correct(")
+        source += "\nfunc FormatTime(secs any, precision int64) (string, error) { for {} }\n"
+        report, *rest = self.grade_watching(source.encode(), timeout=1.0)
+        self.assertEqual(report["statuses"], {grade.TIMEOUT: 1})
+        self.assert_cleaned(*rest)
+
+    def test_removed_after_a_container_is_killed_from_outside(self):
+        """容器內的計時器沒有回報、從外面強制結束的那條路。"""
+        real = grade.Sandbox.run
+
+        def stuck(sandbox, binary, args, timeout):
+            result = real(sandbox, binary, args, timeout)
+            return result if binary.name == "starter" else (None, *result[1:])
+
+        with mock.patch.object(grade.Sandbox, "run", stuck):
+            report, *rest = self.grade_watching()
+        self.assertEqual(report["statuses"], {grade.TIMEOUT: 1})
+        self.assert_cleaned(*rest)
+
+    def test_removed_after_the_build_times_out(self):
+        """go build 卡住：連同它的子行程一起結束，暫存目錄照樣刪掉。"""
+        real_go = shutil.which("go")
+        with tempfile.TemporaryDirectory() as directory:
+            fake_go = Path(directory) / "go"
+            fake_go.write_text(f'#!/bin/sh\n[ "$1" = build ] || exec {real_go} "$@"\nsleep 300 &\nwait\n')
+            fake_go.chmod(0o755)
+            with mock.patch.dict(os.environ, {"PATH": f"{directory}:{os.environ['PATH']}"}), \
+                    mock.patch.object(grade, "BUILD_TIMEOUT", 2):
+                outcome, *rest = self.grade_watching()
+        self.assertIsInstance(outcome, grade.GraderError)
+        self.assertIn("starter does not compile either", str(outcome))
+        self.assert_cleaned(*rest)
+
 
 class FlakyDocker(unittest.TestCase):
     """docker 偶發失敗的離開碼不能算在受測者頭上：確認環境正常後重跑一次再定案。"""
@@ -697,6 +786,75 @@ class Environment(unittest.TestCase):
                 with self.assertRaisesRegex(grade.GraderError, "starter does not compile either"):
                     self.grade_correct()
 
+    def slow_builds(self, slow):
+        """slow(是不是起始檔, 第幾次編譯) 為真的那幾次當成逾時、不真的編譯；回傳 (報告或例外, 各次編的是什麼)。"""
+        real, calls = grade.compile_solution, []
+
+        def build(task, source, module, binary, env):
+            calls.append(binary.name)
+            if slow(binary.name == "starter", len(calls)):
+                return grade.BuildTimeout("編譯超過 0 秒")
+            return real(task, source, module, binary, env)
+
+        with mock.patch.object(grade, "compile_solution", build):
+            try:
+                return self.grade_correct(), calls
+            except grade.GraderError as error:
+                return error, calls
+
+    def test_cold_build_timeout_is_not_a_compile_error(self):
+        """第一次編譯逾時、起始檔編得過：快取熱了再編一次，編過就照常評分，不記成受測者的編譯錯誤。"""
+        report, calls = self.slow_builds(lambda starter, number: number == 1)
+        self.assertEqual(calls, ["runner", "starter", "runner"])
+        self.assertIsNone(report["compile_error"])
+        self.assertTrue(report["solved"], report["failures"])
+
+    def test_build_timeout_with_a_slow_starter_is_an_environment_error(self):
+        """連起始檔都逾時：是環境慢，走 GraderError（grade.py 的離開碼 2、run.py 的 ungraded）。"""
+        outcome, calls = self.slow_builds(lambda starter, number: True)
+        self.assertEqual(calls, ["runner", "starter"])
+        self.assertIsInstance(outcome, grade.GraderError)
+        self.assertIn("starter does not compile either", str(outcome))
+
+    def test_build_that_times_out_again_with_a_warm_cache_is_a_compile_error(self):
+        """起始檔編得過、受測者的程式重編仍逾時：這才算在受測者頭上。"""
+        report, calls = self.slow_builds(lambda starter, number: not starter)
+        self.assertEqual(calls, ["runner", "starter", "runner"])
+        self.assertIsInstance(report["compile_error"], grade.BuildTimeout)
+        self.assertEqual(report["statuses"], {grade.COMPILE_ERROR: 1})
+        self.assertFalse(report["solved"])
+
+    def test_ordinary_compile_error_is_not_retried(self):
+        real, calls = grade.compile_solution, []
+
+        def build(task, source, module, binary, env):
+            calls.append(binary.name)
+            return real(task, source, module, binary, env)
+
+        with mock.patch.object(grade, "compile_solution", build):
+            report = grade.grade(self.TASK, b"package phpport\n", answers_dir=FAKE, only=("pub-01",))
+        self.assertEqual(calls, ["runner", "starter"])
+        self.assertTrue(report["compile_error"])
+        self.assertNotIsInstance(report["compile_error"], grade.BuildTimeout)
+
+    def test_starter_is_compiled_once_per_grading(self):
+        """逾時後已經編過起始檔，之後案例沒有正常結束、要確認環境時不能再編一次而撞到已存在的目錄。"""
+        source = solution(self.TASK, "correct").decode().replace("func FormatTime(", "func correct(")
+        source = source.replace("import (", 'import (\n"os"', 1)
+        source += "\nfunc FormatTime(secs any, precision int64) (string, error) { os.Exit(3); return \"\", nil }\n"
+        real, calls = grade.compile_solution, []
+
+        def build(task, code, module, binary, env):
+            calls.append(binary.name)
+            if len(calls) == 1:
+                return grade.BuildTimeout("編譯超過 0 秒")
+            return real(task, code, module, binary, env)
+
+        with mock.patch.object(grade, "compile_solution", build):
+            report = grade.grade(self.TASK, source.encode(), answers_dir=FAKE, only=("pub-01",))
+        self.assertEqual(calls, ["runner", "starter", "runner"])
+        self.assertEqual(report["statuses"], {grade.BAD_OUTPUT: 1})
+
     def test_build_timeout_kills_the_whole_group(self):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
@@ -738,6 +896,50 @@ class CommandLine(unittest.TestCase):
         code, _, err = self.run_cli("09-parse-path", base / "missing.go")
         self.assertEqual(code, 2)
         self.assertIn("評分環境有問題", err)
+
+    def test_hangup_and_terminate_clean_up(self):
+        """直接跑 grade.py 時關掉終端機（SIGHUP）或被要求結束（SIGTERM）：離開碼 2，暫存目錄與 go 行程都不留。"""
+        real_go = shutil.which("go")
+        for number in (signal.SIGHUP, signal.SIGTERM):
+            with self.subTest(number.name), tempfile.TemporaryDirectory() as directory:
+                directory = Path(directory).resolve()
+                temporary, pid_file = directory / "tmp", directory / "pid"
+                temporary.mkdir()
+                fake_go = directory / "go"
+                fake_go.write_text(f'#!/bin/sh\n[ "$1" = build ] || exec {real_go} "$@"\n'
+                                   f"sleep 300 &\necho $! > {pid_file}\nwait\n")
+                fake_go.chmod(0o755)
+                env = {**os.environ, "PATH": f"{directory}:{os.environ['PATH']}", "TMPDIR": str(temporary)}
+                process = subprocess.Popen(
+                    [sys.executable, str(ROOT / "grade.py"), "07-format-time",
+                     str(ROOT / "references" / "07-format-time" / "correct" / "solution.go")],
+                    env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                try:
+                    for _ in range(600):
+                        if pid_file.exists() and pid_file.read_text().strip():
+                            break
+                        time.sleep(0.1)
+                    else:
+                        self.fail("the build never started")
+                    [work] = list(temporary.iterdir())
+                    self.assertTrue(work.name.startswith("php-to-go-"))
+                    process.send_signal(number)
+                    self.assertEqual(process.wait(60), 2)
+                finally:
+                    with contextlib.suppress(ProcessLookupError):
+                        os.killpg(process.pid, signal.SIGKILL)
+                    process.wait()
+                self.assertEqual(list(temporary.iterdir()), [], "temporary directory left behind")
+                child = int(pid_file.read_text())
+                for _ in range(50):
+                    try:
+                        os.kill(child, 0)
+                    except ProcessLookupError:
+                        break
+                    time.sleep(0.1)
+                else:
+                    os.kill(child, signal.SIGKILL)
+                    self.fail("child process survived")
 
     def test_broken_answer_file_exits_2(self):
         """答案檔少一個鍵：實際執行 grade.py，離開碼要是 2，不能是代表答錯的 1。"""
