@@ -1,0 +1,265 @@
+{
+  "task": "02-date-to-excel",
+  "condition": "with_checklist",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 655194692,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 3259,
+      "cacheReadInputTokens": 63424,
+      "cacheCreationInputTokens": 18796,
+      "webSearchRequests": 0,
+      "costUSD": 0.1141324,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1375,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18796,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18796,
+    "cache_read_input_tokens": 63424,
+    "output_tokens": 3259,
+    "output_tokens_details": {
+      "thinking_tokens": 1375
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18796,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.1141324,
+  "max_run_usd": 0.6,
+  "num_turns": 4,
+  "seconds": 34.66,
+  "exit_code": 0,
+  "started_at": "2026-12-28T10:48:36+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat original.php solution.go types.go public_test.go public_cases.json public_expected.json source.json go.mod; ls -R internal .claude; which php go; go version\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "c71f7c6979eeb08c809dcbabdcfd2fa24bb748e4d687781fe54aceb158e8c234",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n)\n\nconst (\n\tcalendarWindows1900 int64 = 1900\n\tcalendarMac1904     int64 = 1904\n)\n\n// FormattedPHPToExcel 對應 PhpOffice\\PhpSpreadsheet\\Shared\\Date::formattedPHPToExcel。\n// seconds 只會是 int64（PHP int）或 float64（PHP float）；calendar 只會是 nil 或 int64。\nfunc FormattedPHPToExcel(year, month, day, hours, minutes int64, seconds, calendar any) (float64, error) {\n\t// $calendar ??= self::$excelCalendar（本題固定為 Windows 曆法）\n\tcal := calendarWindows1900\n\tif c, ok := calendar.(int64); ok {\n\t\tcal = c\n\t}\n\n\t// 只有 1900 走 Windows 分支，其他任何整數都當作 Mac 1904。\n\tvar leap, baseDate int64\n\tif cal == calendarWindows1900 {\n\t\tleap = 1\n\t\tif year == 1900 && month <= 2 {\n\t\t\tleap = 0\n\t\t}\n\t\tbaseDate = 2415020\n\t} else {\n\t\tbaseDate = 2416481\n\t}\n\n\tif month > 2 {\n\t\tmonth -= 3\n\t} else {\n\t\tmonth += 9\n\t\tyear--\n\t}\n\n\t// 世紀與年代是照年份的字串切出來的，非四位數年份與負數也照原樣處理。\n\tys := strconv.FormatInt(year, 10)\n\tcentury := leadingInt(ys, 0)\n\tdecade := leadingInt(ys, 2)\n\n\t// 輸入絕對值不超過 1e9，所有整數中間值都不會溢位，且能以 float64 精確表示。\n\texcelDate := math.Floor(float64(146097*century)/4) +\n\t\tmath.Floor(float64(1461*decade)/4) +\n\t\tmath.Floor(float64(153*month+2)/5) +\n\t\tfloat64(day) + 1721119 - float64(baseDate) + float64(leap)\n\n\tclock := hours*3600 + minutes*60\n\tvar total float64\n\tswitch s := seconds.(type) {\n\tcase int64:\n\t\ttotal = float64(clock + s)\n\tcase float64:\n\t\ttotal = float64(clock) + s\n\t}\n\n\treturn excelDate + total/86400, nil\n}\n\n// leadingInt 等同 (int) substr($s, $start, 2)，$s 是整數轉成的字串。\nfunc leadingInt(s string, start int) int64 {\n\tif start >= len(s) {\n\t\treturn 0\n\t}\n\tpart := s[start:min(start+2, len(s))]\n\t// part 只可能是一到兩位數字，或負號加一位數字，Atoi 都能解析。\n\tn, err := strconv.Atoi(part)\n\tif err != nil {\n\t\treturn 0\n\t}\n\treturn int64(n)\n}\n",
+  "solution_sha256": "8906b12557a92f5c5bbe98f8d848eae7a6389bc0864b1488c3fa84c9c339620a",
+  "private_copy": "02-date-to-excel__with_checklist__sonnet__3__20261228-104836-d0f5",
+  "grading_error": null,
+  "report": {
+    "task": "02-date-to-excel",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 11,
+      "total": 11
+    },
+    "hidden": {
+      "passed": 39,
+      "total": 39
+    },
+    "statuses": {
+      "pass": 50
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "ceb4d838f9647aba396420b16e5dcb1905061a3684caa398920058c5963cb527"
+}

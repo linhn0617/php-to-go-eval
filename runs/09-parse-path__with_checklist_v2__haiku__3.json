@@ -1,0 +1,256 @@
+{
+  "task": "09-parse-path",
+  "condition": "with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 3,
+  "seed": 3071624893,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 12087,
+      "cacheReadInputTokens": 173462,
+      "cacheCreationInputTokens": 31096,
+      "webSearchRequests": 0,
+      "costUSD": 0.013998720000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9597,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31096,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31096,
+    "cache_read_input_tokens": 173462,
+    "output_tokens": 12087,
+    "output_tokens_details": {
+      "thinking_tokens": 9597
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31096,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.013998720000000001,
+  "max_run_usd": 0.5,
+  "num_turns": 7,
+  "seconds": 62.49,
+  "exit_code": 0,
+  "started_at": "2026-12-28T10:08:16+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "95a8a32afd1a9649c036b21c6f103aaffcfcf049910c395d8fd501e12278ed93",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// ParsePath 對應 Yiisoft\\Strings\\StringHelper::parsePath。\n// 回傳的 list 依序放進 []string。\n//\n// 對照 PHP 的 preg_split(`/(?<!E)((?>EE)*)D/`) 的行為：\n// 一個分隔符 D 只有在它前面連續的逃脫字元 E 個數為偶數（含零）時才切開，\n// 且切開後把那些 E 全數接回前一段（PHP 中 $l 等於 E 的個數）。\n// 之後若 preserveDelimiterEscaping 為 false，依序做兩次 str_replace：\n// 先 EE→E，再 E+D→D（第二次作用在第一次的結果上）。\nfunc ParsePath(path string, delimiter string, escapeCharacter string, preserveDelimiterEscaping bool) ([]string, error) {\n\tif len(delimiter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 character is allowed for delimiter.\"}\n\t}\n\tif len(escapeCharacter) != 1 {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Only 1 escape character is allowed.\"}\n\t}\n\tif delimiter == escapeCharacter {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: \"Delimiter and escape character must be different.\"}\n\t}\n\n\tif path == \"\" {\n\t\treturn []string{\"\"}, nil\n\t}\n\n\td := delimiter[0]\n\te := escapeCharacter[0]\n\n\tresult := []string{}\n\tsegStart := 0\n\tfor i := 0; i < len(path); i++ {\n\t\tif path[i] != d {\n\t\t\tcontinue\n\t\t}\n\t\t// 計算分隔符前面、本段之內連續的逃脫字元個數。\n\t\tr := 0\n\t\tfor j := i - 1; j >= segStart && path[j] == e; j-- {\n\t\t\tr++\n\t\t}\n\t\tif r%2 != 0 {\n\t\t\t// 奇數個逃脫字元：分隔符被逃脫，不切。\n\t\t\tcontinue\n\t\t}\n\t\tresult = append(result, path[segStart:i-r]+strings.Repeat(escapeCharacter, r))\n\t\tsegStart = i + 1\n\t}\n\tresult = append(result, path[segStart:])\n\n\tif preserveDelimiterEscaping {\n\t\treturn result, nil\n\t}\n\n\tdouble := escapeCharacter + escapeCharacter\n\tescapedDelimiter := escapeCharacter + delimiter\n\tfor k, key := range result {\n\t\tkey = strings.ReplaceAll(key, double, escapeCharacter)\n\t\tkey = strings.ReplaceAll(key, escapedDelimiter, delimiter)\n\t\tresult[k] = key\n\t}\n\treturn result, nil\n}\n",
+  "solution_sha256": "3e1fde59234f2c54b918fc6a5b809bcbf15a664ce64762f1874734ffad652f3d",
+  "private_copy": "09-parse-path__with_checklist_v2__haiku__3__20261228-100816-3baa",
+  "grading_error": null,
+  "report": {
+    "task": "09-parse-path",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 35,
+      "total": 35
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "743b0c55e421668165b9fa4fbb3649cf4b2e860fa934c6d2b04877833970bdb4"
+}

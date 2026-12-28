@@ -1,0 +1,255 @@
+{
+  "task": "03-size-to-bytes",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 655194692,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 5352,
+      "cacheReadInputTokens": 60159,
+      "cacheCreationInputTokens": 20541,
+      "webSearchRequests": 0,
+      "costUSD": 0.1417159,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2692,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20541,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20541,
+    "cache_read_input_tokens": 60159,
+    "output_tokens": 5352,
+    "output_tokens_details": {
+      "thinking_tokens": 2692
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20541,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.1417159,
+  "max_run_usd": 0.6,
+  "num_turns": 4,
+  "seconds": 49.87,
+  "exit_code": 0,
+  "started_at": "2026-12-28T10:49:33+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "ba2e4995b317c510d91eda0667dc2d5c8de23c4fa8585502041f043c6b7ef398",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// ConvertHumanReadableSizeToBytes 對應 Yiisoft\\Strings\\NumericHelper::convertHumanReadableSizeToBytes。\nfunc ConvertHumanReadableSizeToBytes(str string) (int64, error) {\n\tif num, ok := numericBody(str); ok {\n\t\t// (int) $string：整數字串精確轉換；其餘走浮點數，超出範圍時取上下限（無限大為 0）。\n\t\tif i, err := strconv.ParseInt(num, 10, 64); err == nil {\n\t\t\treturn i, nil\n\t\t}\n\t\tf, _ := strconv.ParseFloat(num, 64)\n\t\tswitch {\n\t\tcase math.IsInf(f, 0) || math.IsNaN(f):\n\t\t\treturn 0, nil\n\t\tcase f >= math.MaxInt64:\n\t\t\treturn math.MaxInt64, nil\n\t\tcase f < math.MinInt64:\n\t\t\treturn math.MinInt64, nil\n\t\t}\n\t\treturn int64(f), nil\n\t}\n\n\tfor n := 3; n >= 1; n-- {\n\t\tcut := max(len(str)-n, 0)\n\t\tpostfix := str[cut:]\n\t\tif postfix == \"\" || strings.ContainsAny(postfix, \"0123456789\") {\n\t\t\tcontinue\n\t\t}\n\n\t\tnum, ok := numericBody(str[:cut])\n\t\tif !ok {\n\t\t\treturn 0, invalidArgument(\"Incorrect input string: \" + str)\n\t\t}\n\n\t\tmultiplier, ok := sizeMultiplier(n, postfix)\n\t\tif !ok {\n\t\t\treturn 0, invalidArgument(\"Not supported postfix '\" + postfix + \"' in input string: \" + str)\n\t\t}\n\n\t\t// 溢位成 ±Inf 時 ParseFloat 回傳的值仍可直接使用。\n\t\tf, _ := strconv.ParseFloat(num, 64)\n\t\treturn floatToInt(f * float64(multiplier)), nil\n\t}\n\n\treturn 0, invalidArgument(\"Incorrect input string: \" + str)\n}\n\nfunc invalidArgument(message string) error {\n\treturn &PHPException{Class: \"InvalidArgumentException\", Message: message}\n}\n\nfunc sizeMultiplier(length int, postfix string) (int64, bool) {\n\tswitch length {\n\tcase 3:\n\t\tswitch postfix {\n\t\tcase \"KiB\":\n\t\t\treturn 1 << 10, true\n\t\tcase \"MiB\":\n\t\t\treturn 1 << 20, true\n\t\tcase \"GiB\":\n\t\t\treturn 1 << 30, true\n\t\tcase \"TiB\":\n\t\t\treturn 1 << 40, true\n\t\tcase \"PiB\":\n\t\t\treturn 1 << 50, true\n\t\t}\n\tcase 2:\n\t\tswitch postfix {\n\t\tcase \"kB\":\n\t\t\treturn 1e3, true\n\t\tcase \"MB\":\n\t\t\treturn 1e6, true\n\t\tcase \"GB\":\n\t\t\treturn 1e9, true\n\t\tcase \"TB\":\n\t\t\treturn 1e12, true\n\t\tcase \"PB\":\n\t\t\treturn 1e15, true\n\t\t}\n\tcase 1:\n\t\tswitch postfix {\n\t\tcase \"k\", \"K\":\n\t\t\treturn 1 << 10, true\n\t\tcase \"m\", \"M\":\n\t\t\treturn 1 << 20, true\n\t\tcase \"g\", \"G\":\n\t\t\treturn 1 << 30, true\n\t\tcase \"t\", \"T\":\n\t\t\treturn 1 << 40, true\n\t\tcase \"p\", \"P\":\n\t\t\treturn 1 << 50, true\n\t\t}\n\t}\n\treturn 0, false\n}\n\n// floatToInt 對應 PHP 的 (int) $float：非有限值為 0，超出範圍時取 2^64 的模數。\nfunc floatToInt(f float64) int64 {\n\tif math.IsInf(f, 0) || math.IsNaN(f) {\n\t\treturn 0\n\t}\n\tif f >= math.MinInt64 && f < math.MaxInt64 {\n\t\treturn int64(f)\n\t}\n\tconst two64 = 1 << 64\n\tm := math.Mod(f, two64)\n\tif m < 0 {\n\t\tm += two64\n\t}\n\treturn int64(uint64(m))\n}\n\n// numericBody 依 PHP 8 的 is_numeric 規則檢查字串，成立時回傳去掉前後空白的部分。\nfunc numericBody(s string) (string, bool) {\n\tconst spaces = \" \\t\\n\\r\\v\\f\"\n\ts = strings.Trim(s, spaces)\n\ti := 0\n\tsign := func() {\n\t\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\t\ti++\n\t\t}\n\t}\n\tdigits := func() int {\n\t\tstart := i\n\t\tfor i < len(s) && s[i] >= '0' && s[i] <= '9' {\n\t\t\ti++\n\t\t}\n\t\treturn i - start\n\t}\n\n\tsign()\n\tn := digits()\n\tif i < len(s) && s[i] == '.' {\n\t\ti++\n\t\tn += digits()\n\t}\n\tif n == 0 {\n\t\treturn \"\", false\n\t}\n\tif i < len(s) && (s[i] == 'e' || s[i] == 'E') {\n\t\ti++\n\t\tsign()\n\t\tif digits() == 0 {\n\t\t\treturn \"\", false\n\t\t}\n\t}\n\treturn s, i == len(s)\n}\n",
+  "solution_sha256": "c83dff2e5ea6ecf0566fc1256ecbb0734979e9b25eac778f2ee43e04c6d398c9",
+  "private_copy": "03-size-to-bytes__baseline__sonnet__3__20261228-104933-b78c",
+  "grading_error": null,
+  "report": {
+    "task": "03-size-to-bytes",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 54,
+      "total": 54
+    },
+    "hidden": {
+      "passed": 40,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 94
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "13841272c752232386bc666cb707f398d9321b64744a01a78ed9020e2318fa79"
+}

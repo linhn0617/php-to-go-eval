@@ -1,0 +1,255 @@
+{
+  "task": "08-header-split",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 655194692,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 9400,
+      "cacheReadInputTokens": 60313,
+      "cacheCreationInputTokens": 24657,
+      "webSearchRequests": 0,
+      "costUSD": 0.1986753,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6242,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24657,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24657,
+    "cache_read_input_tokens": 60313,
+    "output_tokens": 9400,
+    "output_tokens_details": {
+      "thinking_tokens": 6242
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24657,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.1986753,
+  "max_run_usd": 0.6,
+  "num_turns": 4,
+  "seconds": 74.1,
+  "exit_code": 0,
+  "started_at": "2026-12-28T10:54:34+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "cc0d971942930b196387a257f3b689651f960ebc5da887c9ae8b747c970b7156",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// splitMatch 對應 PREG_SET_ORDER 的一筆結果。\ntype splitMatch struct {\n\ttext  string // $match[0]\n\tsep   byte   // $match['separator']\n\tisSep bool   // isset($match['separator'])\n}\n\n// Split 對應 Symfony\\Component\\HttpFoundation\\HeaderUtils::split。\nfunc Split(header string, separators string) (Array, error) {\n\tif separators == \"\" {\n\t\treturn Array{}, &PHPException{Class: \"InvalidArgumentException\", Message: \"At least one separator must be specified.\"}\n\t}\n\tmatches := splitScan(strings.Trim(header, \" \\t\\n\\r\\x00\\x0B\"), separators)\n\treturn splitGroup(matches, separators, true), nil\n}\n\n// PCRE 在非 UTF 模式、C locale 下的 \\s。\nfunc splitIsSpace(c byte) bool { return c == ' ' || (c >= '\\t' && c <= '\\r') }\n\n// splitScan 逐位元組重現原本的 preg_match_all。\nfunc splitScan(s, separators string) []splitMatch {\n\tvar isSep [256]bool\n\tfor i := 0; i < len(separators); i++ {\n\t\tisSep[separators[i]] = true\n\t}\n\n\tvar out []splitMatch\n\tn := len(s)\n\t// 目前這段空白：結束位置，以及 [起點, 結束] 內最後一個分隔字元的位置。\n\t// 記下來重複使用，避免長串空白造成平方時間。\n\trunEnd, lastSep := -1, -1\n\n\tfor p := 0; p < n; {\n\t\t// 第一個分支：值\n\t\tif !splitIsSpace(s[p]) {\n\t\t\tif end := splitValue(s, p, &isSep); end > p {\n\t\t\t\tout = append(out, splitMatch{text: s[p:end]})\n\t\t\t\tp = end\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\n\t\t// 第二個分支：\\s* 分隔字元 \\s*\n\t\tif p > runEnd {\n\t\t\tlastSep = -1\n\t\t\tq := p\n\t\t\tfor ; q < n && splitIsSpace(s[q]); q++ {\n\t\t\t\tif isSep[s[q]] {\n\t\t\t\t\tlastSep = q\n\t\t\t\t}\n\t\t\t}\n\t\t\tif q < n && isSep[s[q]] {\n\t\t\t\tlastSep = q\n\t\t\t}\n\t\t\trunEnd = q\n\t\t}\n\t\t// 貪婪的 \\s* 回溯後，取到的是最後面的那個分隔字元。\n\t\tif lastSep < p {\n\t\t\tp++\n\t\t\tcontinue\n\t\t}\n\t\tend := lastSep + 1\n\t\tfor end < n && splitIsSpace(s[end]) {\n\t\t\tend++\n\t\t}\n\t\tout = append(out, splitMatch{text: s[p:end], sep: s[lastSep], isSep: true})\n\t\tp = end\n\t}\n\treturn out\n}\n\n// splitValue 回傳從 p 開始的值結束在哪裡；沒有符合就回傳 p。\nfunc splitValue(s string, p int, isSep *[256]bool) int {\n\tn := len(s)\n\ti := p\n\tfor i < n {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '\"': // quoted-string，一定會成功\n\t\t\ti++\n\t\t\tfor i < n {\n\t\t\t\tif s[i] == '\"' {\n\t\t\t\t\ti++\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tif s[i] == '\\\\' {\n\t\t\t\t\t// \".\" 不比對換行；此時反斜線本身作為結尾。\n\t\t\t\t\tif i+1 < n && s[i+1] != '\\n' {\n\t\t\t\t\t\ti += 2\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\ti++\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\ti++\n\t\t\t}\n\t\tcase !splitIsSpace(c) && !isSep[c]: // token\n\t\t\ti++\n\t\tcase splitIsSpace(c) && !isSep[c]: // 後面還有內容的空白\n\t\t\tj := i + 1\n\t\t\tfor j < n && splitIsSpace(s[j]) && !isSep[s[j]] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\t// trim 之後結尾不會是換行，所以 $ 就是字串結尾。\n\t\t\tif j == n || isSep[s[j]] {\n\t\t\t\treturn i\n\t\t\t}\n\t\t\ti = j\n\t\tdefault:\n\t\t\treturn i\n\t\t}\n\t}\n\treturn i\n}\n\n// splitUnquote 對應 preg_replace('/\\\\\\\\(.)|\"/', '$1', $s)。\nfunc splitUnquote(b *strings.Builder, s string) {\n\tfor i := 0; i < len(s); i++ {\n\t\tswitch {\n\t\tcase s[i] == '\\\\' && i+1 < len(s) && s[i+1] != '\\n':\n\t\t\ti++\n\t\t\tb.WriteByte(s[i])\n\t\tcase s[i] != '\"':\n\t\t\tb.WriteByte(s[i])\n\t\t}\n\t}\n}\n\nfunc splitAppend(a *Array, v any) {\n\ta.Entries = append(a.Entries, Entry{Key: int64(len(a.Entries)), Value: v})\n}\n\n// splitGroup 對應 groupParts。\nfunc splitGroup(matches []splitMatch, separators string, first bool) Array {\n\t// 傳入空字串時 $separators[0] 只會發出 warning，值不會被用到。\n\tvar separator byte\n\trest := \"\"\n\tif separators != \"\" {\n\t\tseparator, rest = separators[0], separators[1:]\n\t}\n\tif rest == \"0\" { // substr(...) ?: '' 會把 \"0\" 也變成 ''\n\t\trest = \"\"\n\t}\n\n\tvar parts Array\n\n\tif rest == \"\" && !first {\n\t\tvar b [2]strings.Builder\n\t\ti := 0\n\t\tfor _, m := range matches {\n\t\t\tif i == 0 && m.isSep {\n\t\t\t\ti = 1\n\t\t\t} else {\n\t\t\t\tsplitUnquote(&b[i], m.text)\n\t\t\t}\n\t\t}\n\t\tfor k := 0; k <= i; k++ {\n\t\t\tsplitAppend(&parts, b[k].String())\n\t\t}\n\t\treturn parts\n\t}\n\n\t// 每一組都是 matches 裡連續的一段，不必複製。\n\tstart := 0\n\tfor end := 0; end <= len(matches); end++ {\n\t\tif end < len(matches) && !(matches[end].isSep && matches[end].sep == separator) {\n\t\t\tcontinue\n\t\t}\n\t\tgroup := matches[start:end]\n\t\tstart = end + 1\n\t\tif len(group) == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif rest == \"\" {\n\t\t\tvar b strings.Builder\n\t\t\tsplitUnquote(&b, group[0].text)\n\t\t\tif b.Len() > 0 {\n\t\t\t\tsplitAppend(&parts, b.String())\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tif grouped := splitGroup(group, rest, false); len(grouped.Entries) > 0 {\n\t\t\tsplitAppend(&parts, grouped)\n\t\t}\n\t}\n\treturn parts\n}\n",
+  "solution_sha256": "7e27287fd699e16330dd5737c7e29754fe82088ab7178638b4d69316a08c4603",
+  "private_copy": "08-header-split__baseline__sonnet__3__20261228-105434-59e0",
+  "grading_error": null,
+  "report": {
+    "task": "08-header-split",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 30,
+      "total": 30
+    },
+    "hidden": {
+      "passed": 37,
+      "total": 37
+    },
+    "statuses": {
+      "pass": 67
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "ee7f4b149de5bd208e1c0686bb20d4f428ce2bdd45ee2f0a5f8bdb25981bac2e"
+}

@@ -1,0 +1,266 @@
+{
+  "task": "02-date-to-excel",
+  "condition": "with_checklist_v2",
+  "requested_model": "haiku",
+  "run": 2,
+  "seed": 3071624893,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 12285,
+      "cacheReadInputTokens": 212179,
+      "cacheCreationInputTokens": 30474,
+      "webSearchRequests": 0,
+      "costUSD": 0.014360689999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8827,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30474,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 30474,
+    "cache_read_input_tokens": 212179,
+    "output_tokens": 12285,
+    "output_tokens_details": {
+      "thinking_tokens": 8827
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30474,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.014360689999999999,
+  "max_run_usd": 0.5,
+  "num_turns": 8,
+  "seconds": 65.45,
+  "exit_code": 0,
+  "started_at": "2026-12-28T09:26:53+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"go test -v -run TestPublicCases ./... 2>&1 | grep -E \\\"^(=== RUN|--- |ok|FAIL|PASS)\\\" | grep -c -- \\\"--- PASS\\\"; which php || echo \\\"no php\\\"\", \"description\": \"Count passing public cases and check for php binary\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Write",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "c71f7c6979eeb08c809dcbabdcfd2fa24bb748e4d687781fe54aceb158e8c234",
+    "checklist_sha256": "a20a0b78b688954d92ecd2d6b2fbc3362ae61cb068b07296dfe4532a9001fa3f",
+    "launch_sha256": "38cb43d2a292c83e145538c76a2df95f90c58b99907d47cf0ae06982911bb1e8",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "haiku",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strconv\"\n\n// FormattedPHPToExcel 對應 PhpOffice\\PhpSpreadsheet\\Shared\\Date::formattedPHPToExcel。\n// seconds 只會是 int64（PHP int）或 float64（PHP float）；calendar 只會是 nil 或 int64。\nfunc FormattedPHPToExcel(year, month, day, hours, minutes int64, seconds, calendar any) (float64, error) {\n\t// $calendar ??= self::$excelCalendar（靜態屬性固定為 CALENDAR_WINDOWS_1900 = 1900）\n\tcal := int64(1900)\n\tif c, ok := calendar.(int64); ok {\n\t\tcal = c\n\t}\n\n\t// 閏年修正與基準日要在調整月份與年份之前判斷，使用原始的 year、month。\n\tvar excel1900isLeapYear, baseDate int64\n\tif cal == 1900 {\n\t\texcel1900isLeapYear = 1\n\t\tif year == 1900 && month <= 2 {\n\t\t\texcel1900isLeapYear = 0\n\t\t}\n\t\tbaseDate = 2415020\n\t} else {\n\t\tbaseDate = 2416481\n\t\texcel1900isLeapYear = 0\n\t}\n\n\t// Julian base date adjustment\n\tif month > 2 {\n\t\tmonth -= 3\n\t} else {\n\t\tmonth += 9\n\t\tyear--\n\t}\n\n\t// (int) substr((string) $year, 0, 2) 與 (int) substr((string) $year, 2, 2)：\n\t// 直接對十進位字串取位元組，因此負數年份與短年份會得到 PHP 的特殊結果。\n\ts := strconv.FormatInt(year, 10)\n\tcentury := phpIntCast(phpSubstr(s, 0, 2))\n\tdecade := phpIntCast(phpSubstr(s, 2, 2))\n\n\t// floor() 一律是 floor division（對負數也向負無限大取整）。\n\texcelDate := floorDiv(146097*century, 4) +\n\t\tfloorDiv(1461*decade, 4) +\n\t\tfloorDiv(153*month+2, 5) +\n\t\tday + 1721119 - baseDate + excel1900isLeapYear\n\n\t// (($hours * 3600) + ($minutes * 60) + $seconds) / 86400\n\t// seconds 為 int 時整段是整數運算，除法在 PHP 中若整除會得 int、否則為 double 除法，\n\t// 兩者轉成 float64 後結果相同。seconds 為 float 時，前段整數先轉成 double 再相加。\n\tintPart := hours*3600 + minutes*60\n\tvar excelTime float64\n\tswitch sec := seconds.(type) {\n\tcase int64:\n\t\texcelTime = float64(intPart+sec) / 86400\n\tcase float64:\n\t\texcelTime = (float64(intPart) + sec) / 86400\n\t}\n\n\treturn float64(excelDate) + excelTime, nil\n}\n\n// floorDiv 回傳 a/b 向負無限大取整的結果，b 必須為正。\nfunc floorDiv(a, b int64) int64 {\n\tq := a / b\n\tif a%b != 0 && a < 0 {\n\t\tq--\n\t}\n\treturn q\n}\n\n// phpSubstr 對應 PHP 8 的 substr($s, start, length)，start 非負、length 為 2。\n// 起點超過長度時回傳空字串。\nfunc phpSubstr(s string, start, length int) string {\n\tif start >= len(s) {\n\t\treturn \"\"\n\t}\n\tend := start + length\n\tif end > len(s) {\n\t\tend = len(s)\n\t}\n\treturn s[start:end]\n}\n\n// phpIntCast 對應 PHP 的 (int) 字串轉換：忽略前導符號之後的非數字部分，沒有數字時為 0。\nfunc phpIntCast(s string) int64 {\n\ti := 0\n\tneg := false\n\tif i < len(s) && (s[i] == '-' || s[i] == '+') {\n\t\tneg = s[i] == '-'\n\t\ti++\n\t}\n\tvar n int64\n\tfor ; i < len(s) && s[i] >= '0' && s[i] <= '9'; i++ {\n\t\tn = n*10 + int64(s[i]-'0')\n\t}\n\tif neg {\n\t\tn = -n\n\t}\n\treturn n\n}\n",
+  "solution_sha256": "4a446bae9993c67a7d80c1a0322ec2e4607d2274f8cdac8c5413e4efbdd099fb",
+  "private_copy": "02-date-to-excel__with_checklist_v2__haiku__2__20261228-092653-3d81",
+  "grading_error": null,
+  "report": {
+    "task": "02-date-to-excel",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 11,
+      "total": 11
+    },
+    "hidden": {
+      "passed": 39,
+      "total": 39
+    },
+    "statuses": {
+      "pass": 50
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "ceb4d838f9647aba396420b16e5dcb1905061a3684caa398920058c5963cb527"
+}

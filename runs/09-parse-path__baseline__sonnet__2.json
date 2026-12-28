@@ -1,0 +1,265 @@
+{
+  "task": "09-parse-path",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 2,
+  "seed": 655194692,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 20,
+      "outputTokens": 8850,
+      "cacheReadInputTokens": 232760,
+      "cacheCreationInputTokens": 26333,
+      "webSearchRequests": 0,
+      "costUSD": 0.217148,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4581,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26333,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 26333,
+    "cache_read_input_tokens": 232760,
+    "output_tokens": 8850,
+    "output_tokens_details": {
+      "thinking_tokens": 4581
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26333,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.217148,
+  "max_run_usd": 0.6,
+  "num_turns": 10,
+  "seconds": 74.91,
+  "exit_code": 0,
+  "started_at": "2026-12-28T10:25:04+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"which php pcre2test; pcre2-config --version 2>/dev/null; ls /opt/homebrew/lib/libpcre2-8* /usr/local/lib/libpcre2-8* /opt/homebrew/include/pcre2.h 2>/dev/null; which cc python3\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "95a8a32afd1a9649c036b21c6f103aaffcfcf049910c395d8fd501e12278ed93",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport \"strings\"\n\n// PHP 的 PCRE JIT stack 上限為 192 KiB；`((?>EE)*)` 每重複一次都佔用堆疊，\n// 超過這個對數時 preg_split 回傳 false。此值以 PCRE2 10.49 (arm64 JIT) 實測。\nconst maxEscapePairs = 24571\n\n// ParsePath 對應 Yiisoft\\Strings\\StringHelper::parsePath。\n// 回傳的 list 依序放進 []string。\nfunc ParsePath(path string, delimiter string, escapeCharacter string, preserveDelimiterEscaping bool) ([]string, error) {\n\tinvalid := func(msg string) ([]string, error) {\n\t\treturn nil, &PHPException{Class: \"InvalidArgumentException\", Message: msg}\n\t}\n\tif len(delimiter) != 1 {\n\t\treturn invalid(\"Only 1 character is allowed for delimiter.\")\n\t}\n\tif len(escapeCharacter) != 1 {\n\t\treturn invalid(\"Only 1 escape character is allowed.\")\n\t}\n\tif delimiter == escapeCharacter {\n\t\treturn invalid(\"Delimiter and escape character must be different.\")\n\t}\n\tif path == \"\" {\n\t\treturn []string{\"\"}, nil\n\t}\n\n\td, e := delimiter[0], escapeCharacter[0]\n\tdouble := escapeCharacter + escapeCharacter\n\tlast := strings.LastIndexByte(path, d)\n\tif last < 0 {\n\t\tif preserveDelimiterEscaping {\n\t\t\treturn []string{path}, nil\n\t\t}\n\t\treturn []string{strings.ReplaceAll(path, double, escapeCharacter)}, nil\n\t}\n\n\tvar result []string\n\tstart, run := 0, 0 // run：目前位置之前連續的跳脫字元數\n\tfor i := 0; i < len(path); i++ {\n\t\tif path[i] == e {\n\t\t\trun++\n\t\t\t// 最後一個分隔字元之後的內容，PCRE 不會嘗試比對。\n\t\t\tif i < last && run/2 > maxEscapePairs {\n\t\t\t\treturn nil, &PHPException{\n\t\t\t\t\tClass:   \"TypeError\",\n\t\t\t\t\tMessage: \"count(): Argument #1 ($value) must be of type Countable|array, false given\",\n\t\t\t\t}\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\t// 分隔字元前面有偶數個跳脫字元才切開。\n\t\tif path[i] == d && run%2 == 0 {\n\t\t\tresult = append(result, path[start:i])\n\t\t\tstart = i + 1\n\t\t}\n\t\trun = 0\n\t}\n\tresult = append(result, path[start:])\n\n\tif !preserveDelimiterEscaping {\n\t\tfor i, key := range result {\n\t\t\tkey = strings.ReplaceAll(key, double, escapeCharacter)\n\t\t\tresult[i] = strings.ReplaceAll(key, escapeCharacter+delimiter, delimiter)\n\t\t}\n\t}\n\treturn result, nil\n}\n",
+  "solution_sha256": "a9122c25995fae0fe9c6ab405113a224d4588e91ea050ca269ad23fc0f177874",
+  "private_copy": "09-parse-path__baseline__sonnet__2__20261228-102504-f28d",
+  "grading_error": null,
+  "report": {
+    "task": "09-parse-path",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 35,
+      "total": 35
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 73
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "743b0c55e421668165b9fa4fbb3649cf4b2e860fa934c6d2b04877833970bdb4"
+}

@@ -1,0 +1,255 @@
+{
+  "task": "05-query-parse",
+  "condition": "with_checklist",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 655194692,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 6099,
+      "cacheReadInputTokens": 93906,
+      "cacheCreationInputTokens": 27817,
+      "webSearchRequests": 0,
+      "costUSD": 0.1816686,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27817,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 27817,
+    "cache_read_input_tokens": 93906,
+    "output_tokens": 6099,
+    "output_tokens_details": {
+      "thinking_tokens": 2234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27817,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.1816686,
+  "max_run_usd": 0.6,
+  "num_turns": 5,
+  "seconds": 63.3,
+  "exit_code": 0,
+  "started_at": "2026-12-28T10:44:56+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 0,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "4ba86f7d81f800f579f6ffe46a7d826a355ca52447aff829ca1ba9aed3c108dd",
+    "task_sha256": "c8dae4dea2da09b29f476888f184b9873e0940b7913c8a08e1584d5976472859",
+    "checklist_sha256": "846a8b44735f4a1a933715e02e4bde59da180538f94382052e51308d9c3fba43",
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\n// PHP 內建常數的值。\nconst (\n\tPHPQueryRFC1738 int64 = 1 // PHP_QUERY_RFC1738\n\tPHPQueryRFC3986 int64 = 2 // PHP_QUERY_RFC3986\n)\n\n// Parse 對應 GuzzleHttp\\Psr7\\Query::parse。\n// urlEncoding 只會是 bool 或 int64。\nfunc Parse(str string, urlEncoding any) (Array, error) {\n\tif str == \"\" {\n\t\treturn Array{}, nil\n\t}\n\n\t// 與 PHP 的 === 相同：型別和值都要一致，其他值一律不解碼。\n\tvar decode, plusAsSpace bool\n\tswitch urlEncoding {\n\tcase true, PHPQueryRFC1738:\n\t\tdecode, plusAsSpace = true, true\n\tcase PHPQueryRFC3986:\n\t\tdecode = true\n\t}\n\n\t// 先把每一對的值記下來，同一鍵的值用 next 串起來；最後依實際個數一次\n\t// 配足陣列，避免重複鍵很多時反覆擴充。\n\ttype pair struct {\n\t\tvalue any\n\t\tnext  int // 同一鍵的下一對在 pairs 的位置，0 表示沒有\n\t}\n\ttype item struct {\n\t\tkey                string\n\t\tfirst, last, count int\n\t}\n\tpairs := make([]pair, 0, strings.Count(str, \"&\")+1)\n\tvar items []item // 依鍵首次出現的順序\n\tindex := map[string]int{}\n\n\tfor rest, more := str, true; more; {\n\t\tvar kvp string\n\t\tkvp, rest, more = strings.Cut(rest, \"&\")\n\n\t\tkey, raw, hasValue := strings.Cut(kvp, \"=\")\n\t\tif decode {\n\t\t\tkey = urlDecode(key, plusAsSpace)\n\t\t}\n\t\tvar value any\n\t\tif hasValue {\n\t\t\tif decode {\n\t\t\t\traw = urlDecode(raw, plusAsSpace)\n\t\t\t}\n\t\t\tvalue = raw\n\t\t}\n\n\t\tn := len(pairs)\n\t\tpairs = append(pairs, pair{value: value})\n\t\tif i, ok := index[key]; ok {\n\t\t\tit := &items[i]\n\t\t\tpairs[it.last].next = n\n\t\t\tit.last = n\n\t\t\tit.count++\n\t\t} else {\n\t\t\tindex[key] = len(items)\n\t\t\titems = append(items, item{key: key, first: n, last: n, count: 1})\n\t\t}\n\t}\n\n\tresult := Array{Entries: make([]Entry, len(items))}\n\tfor i, it := range items {\n\t\tvalue := pairs[it.first].value\n\t\tif it.count > 1 {\n\t\t\tlist := make([]Entry, it.count)\n\t\t\tfor j, p := 0, it.first; j < it.count; j, p = j+1, pairs[p].next {\n\t\t\t\tlist[j] = Entry{Key: int64(j), Value: pairs[p].value}\n\t\t\t}\n\t\t\tvalue = Array{Entries: list}\n\t\t}\n\t\tresult.Entries[i] = Entry{Key: arrayKey(it.key), Value: value}\n\t}\n\treturn result, nil\n}\n\n// arrayKey 模擬 PHP 陣列鍵的轉型：標準寫法的十進位 int64 字串會變成 int 鍵。\n// 這個轉換是一對一的，所以比對重複鍵時用原字串即可。\nfunc arrayKey(s string) any {\n\tn, err := strconv.ParseInt(s, 10, 64)\n\tif err != nil || strconv.FormatInt(n, 10) != s {\n\t\treturn s\n\t}\n\treturn n\n}\n\n// urlDecode 對應 rawurldecode；plusAsSpace 為真時對應 urldecode。\n// 不完整或無效的 % 序列原樣保留。\nfunc urlDecode(s string, plusAsSpace bool) string {\n\tif strings.IndexByte(s, '%') < 0 && (!plusAsSpace || strings.IndexByte(s, '+') < 0) {\n\t\treturn s\n\t}\n\tout := make([]byte, 0, len(s))\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c == '+' && plusAsSpace {\n\t\t\tc = ' '\n\t\t} else if c == '%' && i+2 < len(s) {\n\t\t\thi, okHi := unhex(s[i+1])\n\t\t\tlo, okLo := unhex(s[i+2])\n\t\t\tif okHi && okLo {\n\t\t\t\tc = hi<<4 | lo\n\t\t\t\ti += 2\n\t\t\t}\n\t\t}\n\t\tout = append(out, c)\n\t}\n\treturn string(out)\n}\n\nfunc unhex(c byte) (byte, bool) {\n\tswitch {\n\tcase '0' <= c && c <= '9':\n\t\treturn c - '0', true\n\tcase 'a' <= c && c <= 'f':\n\t\treturn c - 'a' + 10, true\n\tcase 'A' <= c && c <= 'F':\n\t\treturn c - 'A' + 10, true\n\t}\n\treturn 0, false\n}\n",
+  "solution_sha256": "d2a8b8f016e0c8324687209f67342e410216e53f925fccb779f52987a4c85574",
+  "private_copy": "05-query-parse__with_checklist__sonnet__3__20261228-104456-2105",
+  "grading_error": null,
+  "report": {
+    "task": "05-query-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 21,
+      "total": 21
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 59
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "2402879e134911a738d2ae3142c4e3d88dd8afa8a1ac47b86ae8c94639d2b8e5"
+}
