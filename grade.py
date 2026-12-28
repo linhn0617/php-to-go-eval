@@ -270,7 +270,10 @@ class Sandbox:
     @staticmethod
     def docker(*args):
         try:
-            done = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=60)
+            # 自己一個 session：終端機的 Ctrl-C 會送給整個前景行程群組，docker 指令就算繼承了「忽略」也照樣結束，
+            # 清理列容器時會被打斷。
+            done = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=60,
+                                  start_new_session=True)
         except (OSError, subprocess.SubprocessError) as error:
             raise GraderError(f"docker is not usable, refusing to run without isolation: {error}") from error
         if done.returncode != 0:

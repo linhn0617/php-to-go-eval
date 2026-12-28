@@ -901,6 +901,8 @@ class CommandLine(unittest.TestCase):
     def stuck_build(self, before=None):
         """實際執行 grade.py，停在 go build；docker ps（清理時列容器）會慢兩秒並留下開始與做完的記號。
 
+        假的 docker ps 和真的一樣：就算繼承了「忽略」，收到 SIGINT、SIGTERM 照樣結束。
+
         交出 (行程, 目錄)。離開時確認行程已結束、暫存目錄清空、go 的子行程不在。
         """
         real_go, real_docker = shutil.which("go"), shutil.which("docker")
@@ -908,10 +910,15 @@ class CommandLine(unittest.TestCase):
             directory = Path(directory).resolve()
             temporary, pid_file = directory / "tmp", directory / "pid"
             temporary.mkdir()
+            slow_ps = directory / "slow_ps.py"
+            slow_ps.write_text("import signal, time\nfrom pathlib import Path\n"
+                               "for s in (signal.SIGINT, signal.SIGTERM):\n    signal.signal(s, signal.SIG_DFL)\n"
+                               f"Path({str(directory / 'cleaning')!r}).touch()\ntime.sleep(2)\n"
+                               f"Path({str(directory / 'cleaned')!r}).touch()\n")
             for name, script in (
                     ("go", f'[ "$1" = build ] || exec {real_go} "$@"\nsleep 300 &\necho $! > {pid_file}\nwait\n'),
-                    ("docker", f'[ "$1" = ps ] || exec {real_docker} "$@"\n: > {directory}/cleaning\nsleep 2\n'
-                               f': > {directory}/cleaned\nexec {real_docker} "$@"\n')):
+                    ("docker", f'[ "$1" = ps ] || exec {real_docker} "$@"\n{sys.executable} {slow_ps} || exit\n'
+                               f'exec {real_docker} "$@"\n')):
                 (directory / name).write_text("#!/bin/sh\n" + script)
                 (directory / name).chmod(0o755)
             env = {**os.environ, "PATH": f"{directory}:{os.environ['PATH']}", "TMPDIR": str(temporary)}
@@ -967,7 +974,7 @@ class CommandLine(unittest.TestCase):
                 process.send_signal(signal.SIGHUP)
                 self.wait_for((directory / "cleaning").exists, "the cleanup never started")
                 self.assertFalse((directory / "cleaned").exists())
-                process.send_signal(second)
+                os.killpg(process.pid, second)  # 終端機是送給整個前景行程群組，不只 grade.py
                 self.assertEqual(process.wait(60), 2)
                 self.assertTrue((directory / "cleaned").exists(), "the cleanup was interrupted")
 
