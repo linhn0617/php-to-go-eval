@@ -3,6 +3,7 @@
 
     python3 tests/run_all.py            # 4 個同時
     python3 tests/run_all.py --jobs 1   # 逐一
+    python3 tests/run_all.py test_tasks test_grade   # 只跑這幾個檔案
 
 測試之間沒有共用的可寫檔案：暫存目錄各自建立，容器用各自的 run id 分辨。
 執行途中不要改 repo 的檔案，有些測試會比對前後的雜湊。
@@ -37,8 +38,12 @@ def run_one(name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--jobs", type=int, default=4, choices=range(1, 5))
-    jobs = parser.parse_args().jobs
-    modules = [f"tests.{p.stem}" for p in sorted((ROOT / "tests").glob("test_*.py"))]
+    files = [p.stem for p in sorted((ROOT / "tests").glob("test_*.py"))]
+    parser.add_argument("files", nargs="*", metavar="測試檔", help="不寫就是全部：" + "、".join(files))
+    options = parser.parse_args()
+    if unknown := set(options.files) - set(files):
+        parser.error(f"沒有這個測試檔：{'、'.join(sorted(unknown))}")
+    jobs, modules = options.jobs, [f"tests.{name}" for name in options.files or files]
     tests = list(names(unittest.defaultTestLoader.loadTestsFromNames(modules)))
     start, failed, skipped, slowest = time.monotonic(), [], [], []
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:

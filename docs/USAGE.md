@@ -55,6 +55,7 @@ python3 grade.py 07-format-time references/07-format-time/wrong_round/solution.g
 
 ```sh
 python3 tests/run_all.py                # 全部，4 個行程同時跑，約 11 到 26 分鐘，看機器負載
+python3 tests/run_all.py test_tasks test_grade   # 只跑這幾個檔案，GitHub 上的自動測試就是跑這兩個
 python3 -m unittest tests.test_run      # 只跑一個檔案
 python3 sandbox_check.py                # 列出沙盒每一項檢查的結果
 ```

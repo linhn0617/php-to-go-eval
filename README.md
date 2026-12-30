@@ -4,6 +4,10 @@
 
 這個專案請 AI 改寫 10 段開源專案的 PHP 函式，再用它沒看過的輸入，逐筆和原本的 PHP 比對。360 次作答裡有 344 次完全一致；沒過的 16 次，有 15 次連一筆公開測試都沒錯，靠隱藏案例才抓得到。
 
+[English](./README_en.md) | 繁體中文
+
+[![CI](https://github.com/linhn0617/php-to-go-eval/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/linhn0617/php-to-go-eval/actions/workflows/ci.yml)
+
 ![同一筆輸入分別交給原本的 PHP 和 AI 改寫的 Go，逐筆比對輸出](./docs/how-it-works.svg)
 
 ## 抓到了什麼？
@@ -43,12 +47,13 @@
 
 - **擋住 AI 偷看答案。** 作答時關在沙盒裡，設定成不能連網、不能讀家目錄、不能用 Docker 或 PHP；工具輸出裡一旦出現標準答案，那次就作廢。360 次沒有一次作廢。沙盒不是滴水不漏，擋不住的部分寫在[已知限制](./docs/RESULTS.md#已知限制)。
 - **評分器本身被測過。** 每題有一份正確的實作，全部 10 題共有 60 份故意寫錯的，確認該過的會過、該錯的會錯。
+- **標準答案可以重現。** 每次更新 GitHub 上的主分支，都會重新執行 PHP，產生的答案要和 repo 裡的逐位元相同，評分器的測試也會跑一遍。讓模型作答的部分只支援 macOS，在作者的電腦上測。
 - **每次作答都留著。** 程式、花費、評分結果都在 `runs/`，可以自己重新評分。
 - **做得不夠好的地方也寫出來。** 作答前會請模型實際試一次能不能偷看答案；7 次檢查當下都沒有完整通過，不是模型拒絕執行，就是有項目沒測到（其中一次改了判讀規則後重判才全過），細節在[開發紀錄](./docs/DEVLOG.md)與[使用說明](./docs/USAGE.md#讓模型作答)。有些條件是看過前面結果才加的，列在[完整結果](./docs/RESULTS.md)。
 
 ## 自己跑跑看
 
-需要 Python 3.12、Go 1.27、Docker 與 `jq`。評分不會呼叫 AI，不用花錢。目前只在 Apple 晶片的 Mac 上跑過。
+需要 Python 3.12、Go 1.27、Docker 與 `jq`。評分不會呼叫 AI，不用花錢。在 Apple 晶片的 Mac 與 ARM 的 Linux 上測過。
 
 **1. 下載專案和 PHP 映像檔**
 
@@ -112,4 +117,4 @@ python3 grade.py 03-size-to-bytes /tmp/solution.go
 
 ## 授權
 
-`tasks/` 裡的 PHP 節錄屬於各自的上游專案，授權見每題的 `LICENSE`，出處見 `source.json`。
+[MIT](./LICENSE)，適用於作者自己寫的部分。PHP 節錄，以及取自上游測試的公開案例與期望值（在 `tasks/` 與 `oracle/upstream_assertions.json`），屬於各自的上游專案（MIT 或 BSD-3），授權見每題的 `LICENSE`，出處見 `source.json`；`references/` 與 `runs/` 裡的 Go 是照著這些函式改寫的，使用時也要遵守上游授權。

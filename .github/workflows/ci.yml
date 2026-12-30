@@ -1,0 +1,44 @@
+name: CI
+
+# 不呼叫模型、不用任何密鑰。只跑評分器、題目與標準答案；作答流程（run.py、probe.py、沙盒）只支援 macOS，在本機測。
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PHP_IMAGE: php:8.4.29-cli-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e
+
+jobs:
+  # 題目檔案、洩題檢查、60 份寫錯的實作、評分器的隔離與清理
+  test:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: docker pull "$PHP_IMAGE"
+      - run: python3 tests/run_all.py test_tasks test_grade
+
+  # 重新執行 PHP，產生的標準答案要和 repo 裡的逐位元相同；節錄要和上游固定 commit 相同
+  answers:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: docker pull "$PHP_IMAGE"
+      - run: ./oracle/generate.sh
+      - run: git diff --exit-code
+      - run: python3 -I oracle/upstream.py check

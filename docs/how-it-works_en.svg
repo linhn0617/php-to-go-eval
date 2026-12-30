@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="The same input goes to the original PHP and to the Go written by AI, and the outputs are compared" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Noto Sans TC',Helvetica,Arial,sans-serif" text-anchor="middle">
+  <rect width="960" height="340" rx="16" fill="#f8f5ee"/>
+  <g stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+    <rect x="50" y="100" width="190" height="76" rx="12" fill="#ffd98a"/>
+    <rect x="340" y="46" width="250" height="76" rx="12" fill="#cfe3ff"/>
+    <rect x="340" y="154" width="250" height="76" rx="12" fill="#f3b79b"/>
+    <rect x="720" y="100" width="190" height="76" rx="12" fill="#2b2b2b"/>
+    <path d="M240 138h46m0-54v108m0-108h48m-13-11l13 11-13 11M286 192h48m-13-11l13 11-13 11M590 84h64m-64 108h64m0-108v108m0-54h60m-13-11l13 11-13 11" fill="none" stroke-linecap="round"/>
+  </g>
+  <g fill="#2b2b2b">
+    <text x="145" y="145" font-size="21" font-weight="600">input " 2.5G"</text>
+    <text x="465" y="78" font-size="20" font-weight="600">Original PHP</text>
+    <text x="465" y="106" font-size="19">2684354560</text>
+    <text x="465" y="186" font-size="20" font-weight="600">Go written by AI</text>
+    <text x="465" y="214" font-size="19">0</text>
+    <text x="815" y="145" font-size="21" font-weight="600" fill="#fff">differs: fail</text>
+    <g font-size="21" font-weight="700"><text x="145" y="276">Inputs the AI never saw</text><text x="465" y="276">Run both</text><text x="815" y="276">Compare each case</text></g>
+    <g font-size="17" fill="#55524b"><text x="145" y="304">35 to 40 per task</text><text x="465" y="304">what PHP prints is the right answer</text><text x="815" y="304">all must match to pass</text></g>
+  </g>
+</svg>
