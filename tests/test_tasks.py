@@ -41,7 +41,7 @@ UPSTREAM_TEXT = {"02-date-to-excel": {"original.php": _EXCEL_1900,
 # 原函式對只有空引號的項目會取空字串的第 0 個字元：PHP 發 warning 後照常往下跑，結果仍由原始碼決定。
 WARNINGS = {("08-header-split", case_id): ["2: Uninitialized string offset 0"]
             for case_id in ("hid-01", "hid-02", "hid-03")}
-# 清單的通用例值剛好和隱藏輸入相同的地方，題目不改（README「已知限制」）。新的重疊不要往這裡加，改題目或案例。
+# 清單的通用例值剛好和隱藏輸入相同的地方，題目不改（docs/RESULTS.md「已知限制」）。新的重疊不要往這裡加，改題目或案例。
 KNOWN_OVERLAPS = {
     ("01-compare-rules", "hid-05", "true"),
     ("01-compare-rules", "hid-06", "1.00"),  # 按數值等於清單的 1.0
@@ -164,7 +164,11 @@ def overlaps(task, hidden, examples):
     for case in hidden:
         for value in (p for a in case["args"] for p in parts(a) if p["t"] in ("int", "float", "str")):
             raw = raw_bytes(value).decode("utf-8", "replace")
-            items = {v for v in (raw, *(item.strip() for item in raw.split(","))) if len(v) > 2}
+            items = {raw}
+            for item in raw.split(","):
+                bare = item.strip(_PHP_SPACE)  # 只去掉 PHP 也會跳過的空白；去掉後只剩一兩個字的（" 42"）連空白一起比
+                items.add(bare if len(bare) > 2 else item)
+            items = {v for v in items if len(v) > 2}
             hits = {v for v in items if v in examples or numeric_key(v) in long_numbers}
             if value["t"] == "float" and len(raw) > 2 and repr(float(raw)) in numbers:
                 hits.add(raw)
@@ -244,7 +248,8 @@ class Tasks(unittest.TestCase):
                                 ("float", "1000000000000000.0", "1000000000000000.0"),
                                 # 寫法不同但數值相同：指數形式、前後空白、整數型別、逗號分隔的其中一項
                                 ("str", "1e15", "1e15"), ("str", "42\t\f\v", "42\t\f\v"), ("str", "\n 42", "\n 42"), ("str", "42.00", "42.00"),
-                                ("int", "1000000000000000", "1000000000000000"), ("str", "a,1e15 ,b", "1e15")):
+                                ("int", "1000000000000000", "1000000000000000"), ("str", "a,1e15 ,b", "1e15"),
+                                ("str", "9, 42", " 42"), ("str", "9,42\t,x", "42\t")):
             with self.subTest(text):
                 value = {"t": kind, "v": text}
                 self.assertEqual(overlaps("t", [{"id": "c", "args": [value]}], examples), {("t", "c", hit)})
@@ -252,18 +257,20 @@ class Tasks(unittest.TestCase):
     def test_values_that_only_look_like_a_checklist_example_are_not_reported(self):
         """一兩個字的例值（7、12）不拿來比數值；PHP 不當成數字的寫法也不比。"""
         examples = example_values('比較 `(int)" 42"` 與 `1.0E+15`，另有 `7/2` 與 12。')
-        for text in ("007", "12.0", "0012", "4_2.0", "0x2A", "42abc", "42\u00a0", "1.0E+15x", "1e16", "-42.0"):
+        for text in ("007", "12.0", "0012", "4_2.0", "0x2A", "42abc", "42\u00a0", "1e15\u00a0", "9,1e15\u00a0", "9, 7", "1.0E+15x", "1e16", "-42.0"):
             with self.subTest(text):
                 self.assertEqual(overlaps("t", [{"id": "c", "args": [{"t": "str", "v": text}]}], examples), set())
 
     def test_upstream_text_is_only_excused_in_the_files_that_list_it(self):
-        """例外的範圍寫死在這裡：UPSTREAM_TEXT 多列一個檔案或多放一段字串，這個測試就要紅。"""
+        """例外的範圍寫死在這裡：UPSTREAM_TEXT 多列一個檔案或多放一段字串（含不含 1900 都一樣），這個測試就要紅。"""
         task = "02-date-to-excel"
         allowed = {"task.md": {b"CALENDAR_WINDOWS_1900"},
                    "public_cases.json": {b"FormattedPHPToExcel1900"},
                    "source.json": {b"FormattedPHPToExcel1900"}}
-        self.assertEqual(set(UPSTREAM_TEXT), {task})
-        self.assertEqual(set(UPSTREAM_TEXT[task]), {"original.php", *allowed})
+        original = {b"CALENDAR_WINDOWS_1900", b"FormattedPHPToExcel1900", b"= 1900;", b"== 1900)", b"year 1900",
+                    b"February 1900", b"Jan 1900", b"31-Dec-1899", b"excel1900"}
+        self.assertEqual({t: {name: set(texts) for name, texts in files.items()} for t, files in UPSTREAM_TEXT.items()},
+                         {task: {"original.php": original, **allowed}})
         fixed_strings = [fixed for fixed in UPSTREAM_TEXT[task]["original.php"] if b"1900" in fixed]
         self.assertGreater(len(fixed_strings), 2)
         for fixed in fixed_strings:

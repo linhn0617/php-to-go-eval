@@ -1037,13 +1037,19 @@ sys.exit(run.main(sys.argv[5:]))
 """
 
     def interrupt(self, number, before=None):
+        def start():
+            # 測試本身在背景或用 nohup 執行時，「忽略」狀態會傳給子行程；先設回預設，每個測試再各自調整。
+            for s in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
+                signal.signal(s, signal.SIG_DFL)
+            if before:
+                before()
+
         self.scenario(sleep=120, solution=reference(TASK, "correct"))
         runner = subprocess.Popen(
             [sys.executable, "-c", self.DRIVER, str(ROOT), str(self.runs), str(self.private), str(self.cli),
              "--task", TASK, "--model", "sonnet", "--execute", "--max-total-usd", "50"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            # 測試本身在背景執行時，SIGINT 會是忽略狀態並傳給子行程
-            preexec_fn=before or (lambda: signal.signal(signal.SIGINT, signal.SIG_DFL)))
+            preexec_fn=start)
         self.addCleanup(self.kill_everything, runner)
         deadline = time.monotonic() + 30
         while not (self.bin / "child.pid").exists() or not (self.bin / "child.pid").read_text():

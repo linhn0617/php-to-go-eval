@@ -640,17 +640,23 @@ class BuildCache(unittest.TestCase):
         self.assertEqual(report["statuses"], {grade.TIMEOUT: 1})
         self.assert_cleaned(*rest)
 
-    def test_removed_after_a_container_is_killed_from_outside(self):
-        """容器內的計時器沒有回報、從外面強制結束的那條路。"""
-        real = grade.Sandbox.run
+    def test_a_live_container_is_killed_from_outside(self):
+        """容器內的計時器還沒到、外面先等不下去：容器這時還在跑，要由 grade.py 強制結束。"""
+        source = solution(self.TASK, "correct").decode().replace("func FormatTime(", "func correct(")
+        source += "\nfunc FormatTime(secs any, precision int64) (string, error) { for {} }\n"
+        real, states = grade.Sandbox.docker, []
 
-        def stuck(sandbox, binary, args, timeout):
-            result = real(sandbox, binary, args, timeout)
-            return result if binary.name == "starter" else (None, *result[1:])
+        def docker(*args):
+            if args[:2] == ("rm", "-f"):
+                states.extend(real("inspect", "--format", "{{.State.Running}}", *args[2:]).split())
+            return real(*args)
 
-        with mock.patch.object(grade.Sandbox, "run", stuck):
-            report, *rest = self.grade_watching()
+        # 容器內 30 秒才逾時，外面只等 15 秒；兩邊都留寬，機器忙、容器起得慢時才不會誤判。
+        with mock.patch.object(grade.Sandbox, "docker", staticmethod(docker)), \
+                mock.patch.object(grade, "STARTUP_GRACE", -15):
+            report, *rest = self.grade_watching(source.encode(), timeout=30.0)
         self.assertEqual(report["statuses"], {grade.TIMEOUT: 1})
+        self.assertEqual(states, ["true", "true"])  # 第一次與定案前重跑的那次，結束時都還活著
         self.assert_cleaned(*rest)
 
     def test_removed_after_the_build_times_out(self):
@@ -905,6 +911,13 @@ class CommandLine(unittest.TestCase):
 
         交出 (行程, 目錄)。離開時確認行程已結束、暫存目錄清空、go 的子行程不在。
         """
+        def start():
+            # 測試本身可能是用 nohup 跑的，「忽略 SIGHUP」會傳給子行程；先設回預設，每個測試再各自調整。
+            for s in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
+                signal.signal(s, signal.SIG_DFL)
+            if before:
+                before()
+
         real_go, real_docker = shutil.which("go"), shutil.which("docker")
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory).resolve()
@@ -926,7 +939,7 @@ class CommandLine(unittest.TestCase):
                 [sys.executable, str(ROOT / "grade.py"), "07-format-time",
                  str(ROOT / "references" / "07-format-time" / "correct" / "solution.go")],
                 env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
-                preexec_fn=before)
+                preexec_fn=start)
             try:
                 self.wait_for(lambda: pid_file.exists() and pid_file.read_text().strip(), "the build never started")
                 [work] = list(temporary.iterdir())
@@ -977,6 +990,39 @@ class CommandLine(unittest.TestCase):
                 os.killpg(process.pid, second)  # 終端機是送給整個前景行程群組，不只 grade.py
                 self.assertEqual(process.wait(60), 2)
                 self.assertTrue((directory / "cleaned").exists(), "the cleanup was interrupted")
+
+    def test_hangup_while_containers_are_running(self):
+        """受測程式的容器還在跑時收到 SIGHUP：離開碼 2，容器與暫存目錄都不留。"""
+        source = solution("07-format-time", "correct").decode().replace("func FormatTime(", "func correct(")
+        source += "\nfunc FormatTime(secs any, precision int64) (string, error) { for {} }\n"
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory).resolve()
+            temporary, answer = directory / "tmp", directory / "solution.go"
+            temporary.mkdir()
+            answer.write_text(source)
+            works = set()
+
+            def running():
+                """只認這次的容器：掛進去的執行檔在這次的暫存目錄裡。目錄刪掉之後仍記得它，才查得到有沒有殘留。"""
+                works.update(temporary.glob("php-to-go-*"))
+                return [c for work in works for c in subprocess.run(
+                    ["docker", "ps", "-aq", "--filter", f"volume={work / 'runner'}"],
+                    capture_output=True, text=True, check=True).stdout.split()]
+
+            process = subprocess.Popen(
+                [sys.executable, str(ROOT / "grade.py"), "07-format-time", str(answer), "--timeout", "8"],
+                env={**os.environ, "TMPDIR": str(temporary)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                start_new_session=True, preexec_fn=lambda: signal.signal(signal.SIGHUP, signal.SIG_DFL))
+            try:
+                self.wait_for(running, "no container started", 180)
+                process.send_signal(signal.SIGHUP)
+                self.assertEqual(process.wait(90), 2)
+                self.assertEqual(running(), [], "container left behind")
+                self.assertEqual(list(temporary.iterdir()), [], "temporary directory left behind")
+            finally:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
 
     def test_nohup_is_respected(self):
         """nohup 執行時 SIGHUP 原本就被忽略，不能改回會結束；SIGTERM 照樣有效。"""
