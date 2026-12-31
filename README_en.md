@@ -112,7 +112,7 @@ Sonnet got all 10 of these right, so they cannot show where its limit is. Three 
 | `12-multisort` | yiisoft/arrays | how PHP's built-in sort compares values of different types |
 | `13-number-format` | PhpSpreadsheet | printing numbers in Excel formats, where several steps affect each other |
 
-Because those failures all involved large integers, two more tasks cover time zones and text parsing (287 public and 78 hidden cases, none of them using large integers). **No model has attempted these two yet**:
+Because those failures all involved large integers, two more tasks cover time zones and text parsing (287 public and 78 hidden cases, none of them using large integers). Sonnet again made 3 attempts at each: all 3 passed on dotenv parsing, and all 3 failed on cron run dates while passing every public case. All three made the same mistake: on the day daylight saving ends, one clock time happens twice, and searching backwards missed one of them. This is also a small trial and is not included in the results above:
 
 | Task | From | Easy to get wrong |
 |---|---|---|

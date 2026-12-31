@@ -1,0 +1,314 @@
+{
+  "task": "14-cron-run-dates",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 2662917023,
+  "status": "failed",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 26397,
+      "cacheReadInputTokens": 135483,
+      "cacheCreationInputTokens": 64751,
+      "webSearchRequests": 0,
+      "costUSD": 0.5365423,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15079,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 64751,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 64751,
+    "cache_read_input_tokens": 135483,
+    "output_tokens": 26397,
+    "output_tokens_details": {
+      "thinking_tokens": 15079
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 64751,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.5365423,
+  "max_run_usd": 2.0,
+  "num_turns": 8,
+  "seconds": 178.6,
+  "exit_code": 0,
+  "started_at": "2026-12-31T14:27:07+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "0f06ed94b30a3360d57645c7fe01678a1cc7761fa27b093fcf3e0cbec20f3dc4",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"math\"\n\t\"slices\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\n// RunDates 對應 task.md 裡的 runDates：建立 Cron\\CronExpression，再呼叫 getMultipleRunDates。\nfunc RunDates(expression, currentTime, timeZone string, total int64, invert, allowCurrentDate bool) (res Array, err error) {\n\tcur, perr := time.Parse(\"2006-01-02 15:04:05-07:00\", currentTime)\n\tif perr != nil {\n\t\treturn Array{}, &PHPException{\"Exception\", perr.Error()}\n\t}\n\tloc, lerr := time.LoadLocation(timeZone)\n\tif lerr != nil {\n\t\treturn Array{}, &PHPException{\"DateInvalidTimeZoneException\", \"DateTimeZone::__construct(): Unknown or bad timezone (\" + timeZone + \")\"}\n\t}\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\te, ok := r.(*PHPException)\n\t\t\tif !ok {\n\t\t\t\tpanic(r)\n\t\t\t}\n\t\t\tres, err = Array{}, e\n\t\t}\n\t}()\n\tc := newCron(expression)\n\tfor i, d := range c.multiple(total, cur.Unix(), loc, invert, allowCurrentDate) {\n\t\tres.Entries = append(res.Entries, Entry{int64(i), time.Unix(d, 0).In(loc).Format(\"2006-01-02 15:04:05-07:00\")})\n\t}\n\treturn res, nil\n}\n\nfunc throw(class, msg string) { panic(&PHPException{class, msg}) }\n\n// ---- PHP 字串與數值語意 ----\n\nconst phpSpace = \" \\t\\n\\r\\v\\f\"\n\nfunc phpTrim(s string) string { return strings.Trim(s, \" \\t\\n\\r\\x00\\v\") }\n\nfunc digits(s string, i int) int {\n\tfor i < len(s) && s[i] >= '0' && s[i] <= '9' {\n\t\ti++\n\t}\n\treturn i\n}\n\n// numPrefix 回傳開頭數值部分的起訖位置；end==start 表示沒有數值。\nfunc numPrefix(s string) (start, end int) {\n\tfor start < len(s) && strings.IndexByte(phpSpace, s[start]) >= 0 {\n\t\tstart++\n\t}\n\ti := start\n\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\ti++\n\t}\n\tj := digits(s, i)\n\tn := j - i\n\tif j < len(s) && s[j] == '.' {\n\t\tk := digits(s, j+1)\n\t\tn += k - j - 1\n\t\tj = k\n\t}\n\tif n == 0 {\n\t\treturn start, start\n\t}\n\tif j < len(s) && (s[j] == 'e' || s[j] == 'E') {\n\t\tk := j + 1\n\t\tif k < len(s) && (s[k] == '+' || s[k] == '-') {\n\t\t\tk++\n\t\t}\n\t\tif l := digits(s, k); l > k {\n\t\t\tj = l\n\t\t}\n\t}\n\treturn start, j\n}\n\nfunc isNumeric(s string) bool {\n\ta, b := numPrefix(s)\n\treturn b > a && strings.Trim(s[b:], phpSpace) == \"\"\n}\n\nfunc toFloat(s string) float64 {\n\ta, b := numPrefix(s)\n\tif a == b {\n\t\treturn 0\n\t}\n\tf, _ := strconv.ParseFloat(s[a:b], 64)\n\treturn f\n}\n\nfunc toInt(s string) int64 {\n\ta, b := numPrefix(s)\n\tif a == b {\n\t\treturn 0\n\t}\n\tif v, err := strconv.ParseInt(s[a:b], 10, 64); err == nil {\n\t\treturn v\n\t}\n\tf := toFloat(s)\n\tswitch {\n\tcase math.IsInf(f, 0) || math.IsNaN(f):\n\t\treturn 0\n\tcase f >= math.MaxInt64:\n\t\treturn math.MaxInt64\n\tcase f <= math.MinInt64:\n\t\treturn math.MinInt64\n\t}\n\treturn int64(f)\n}\n\nfunc cmpStr(a, b string) int {\n\tif isNumeric(a) && isNumeric(b) {\n\t\tx, y := toFloat(a), toFloat(b)\n\t\tif x < y {\n\t\t\treturn -1\n\t\t} else if x > y {\n\t\t\treturn 1\n\t\t}\n\t\treturn 0\n\t}\n\treturn strings.Compare(a, b)\n}\n\nfunc cmpInt(a int64, s string) int { return cmpStr(strconv.FormatInt(a, 10), s) }\n\n// ---- 欄位 ----\n\nconst (\n\tfMinute = iota\n\tfHour\n\tfDay\n\tfMonth\n\tfWeekday\n)\n\nvar fieldMin = [5]int64{0, 0, 1, 1, 0}\nvar fieldMax = [5]int64{59, 23, 31, 12, 7}\nvar literals = [5][]string{\n\tfMonth:   {\"JAN\", \"FEB\", \"MAR\", \"APR\", \"MAY\", \"JUN\", \"JUL\", \"AUG\", \"SEP\", \"OCT\", \"NOV\", \"DEC\"},\n\tfWeekday: {\"MON\", \"TUE\", \"WED\", \"THU\", \"FRI\", \"SAT\", \"SUN\"},\n}\n\nfunc conv(f int, v string) string {\n\tif i := slices.Index(literals[f], strings.ToUpper(v)); i >= 0 {\n\t\treturn strconv.Itoa(i + 1)\n\t}\n\treturn v\n}\n\nfunc validInt(s string) bool {\n\ts = strings.Trim(s, \" \\t\\r\\v\\n\")\n\tif s != \"\" && (s[0] == '+' || s[0] == '-') {\n\t\ts = s[1:]\n\t}\n\tif s == \"\" || s[0] == '0' || digits(s, 0) != len(s) {\n\t\treturn false // 0 本身轉成 bool 也是 false\n\t}\n\t_, err := strconv.ParseInt(s, 10, 64)\n\treturn err == nil\n}\n\nfunc validate(f int, v string, depth int) bool {\n\tswitch f {\n\tcase fDay:\n\t\tbasic := validateBase(f, v, depth)\n\t\tif strings.Contains(v, \",\") && strings.ContainsAny(v, \"WL\") {\n\t\t\treturn false\n\t\t}\n\t\tif basic || v == \"?\" || v == \"L\" {\n\t\t\treturn true\n\t\t}\n\t\tif m, ok := strings.CutSuffix(v, \"W\"); ok {\n\t\t\treturn validate(f, m, depth+1)\n\t\t}\n\t\treturn false\n\tcase fWeekday:\n\t\tif validateBase(f, v, depth) || v == \"?\" {\n\t\t\treturn true\n\t\t}\n\t\tif strings.Contains(v, \"#\") {\n\t\t\tch := strings.Split(v, \"#\")\n\t\t\tif validateBase(f, conv(f, ch[0]), depth+1) && isNumeric(ch[1]) {\n\t\t\t\tif n := toInt(ch[1]); n >= 1 && n <= 5 {\n\t\t\t\t\treturn true\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif m, ok := strings.CutSuffix(v, \"L\"); ok {\n\t\t\treturn validate(f, m, depth+1)\n\t\t}\n\t\treturn false\n\t}\n\treturn validateBase(f, v, depth)\n}\n\nfunc validateBase(f int, v string, depth int) bool {\n\t// 防止超長輸入造成過深遞迴\n\tif depth > 2000 {\n\t\tthrow(\"Error\", \"Maximum call stack size reached\")\n\t}\n\tv = conv(f, v)\n\tif v == \"*\" {\n\t\treturn true\n\t}\n\tif strings.Contains(v, \",\") {\n\t\tfor _, it := range strings.Split(v, \",\") {\n\t\t\tif !validate(f, it, depth+1) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}\n\tif strings.Contains(v, \"/\") {\n\t\tp := strings.Split(v, \"/\")\n\t\tif isNumeric(p[0]) {\n\t\t\treturn false\n\t\t}\n\t\treturn validate(f, p[0], depth+1) && validInt(p[1])\n\t}\n\tif strings.Contains(v, \"-\") {\n\t\tif strings.Count(v, \"-\") > 1 {\n\t\t\treturn false\n\t\t}\n\t\tp := strings.Split(v, \"-\")\n\t\ta, b := conv(f, p[0]), conv(f, p[1])\n\t\tif a == \"*\" || b == \"*\" {\n\t\t\treturn false\n\t\t}\n\t\treturn validate(f, a, depth+1) && validate(f, b, depth+1)\n\t}\n\tif !isNumeric(v) || strings.Contains(v, \".\") {\n\t\treturn false\n\t}\n\tn := toInt(v)\n\treturn n >= fieldMin[f] && n <= fieldMax[f]\n}\n\nfunc satisfied(f int, d int64, v string) bool {\n\tif strings.Contains(v, \"/\") {\n\t\treturn inSteps(f, d, v)\n\t}\n\tif strings.Contains(v, \"-\") {\n\t\ta, b, _ := strings.Cut(v, \"-\")\n\t\treturn cmpInt(d, conv(f, phpTrim(a))) >= 0 && cmpInt(d, conv(f, phpTrim(b))) <= 0\n\t}\n\treturn v == \"*\" || d == toInt(v)\n}\n\nfunc inSteps(f int, d int64, v string) bool {\n\trng, step, _ := strings.Cut(v, \"/\")\n\trng, step = phpTrim(rng), phpTrim(step)\n\tif step == \"0\" {\n\t\treturn false\n\t}\n\tlo, hi := fieldMin[f], fieldMax[f]\n\tif rng == \"*\" {\n\t\trng = strconv.FormatInt(lo, 10) + \"-\" + strconv.FormatInt(hi, 10)\n\t}\n\ta, b, has := strings.Cut(rng, \"-\")\n\tstart := toInt(a)\n\tend := start\n\tif has {\n\t\tend = toInt(b)\n\t}\n\tif start < lo || start > hi || start > end {\n\t\tthrow(\"OutOfRangeException\", \"Invalid range start requested\")\n\t}\n\tif end < lo || end > hi {\n\t\tthrow(\"OutOfRangeException\", \"Invalid range end requested\")\n\t}\n\tst := toInt(step)\n\tif cmpInt(hi, step) < 0 {\n\t\tn := hi - lo + 1\n\t\ti := st % n\n\t\tif i < 0 {\n\t\t\treturn false\n\t\t}\n\t\treturn d == lo+i\n\t}\n\tif cmpInt(end-start, step) < 0 {\n\t\treturn d == start\n\t}\n\tif st < 0 {\n\t\tst = -st\n\t}\n\tif st == 0 {\n\t\tif start != end {\n\t\t\tthrow(\"ValueError\", \"range(): Argument #3 ($step) cannot be 0\")\n\t\t}\n\t\treturn d == start\n\t}\n\treturn d >= start && d <= end && (d-start)%st == 0\n}\n\n// expand 對應 getRangeForExpression（只用於分鐘與小時）。\nfunc expand(f int, e string) []string {\n\tif strings.Contains(e, \",\") {\n\t\tvar out []string\n\t\tfor _, p := range strings.Split(e, \",\") {\n\t\t\tout = append(out, expand(f, p)...)\n\t\t}\n\t\treturn out\n\t}\n\thasStep := strings.Contains(e, \"/\")\n\tif !hasStep && !strings.Contains(e, \"-\") {\n\t\treturn []string{e}\n\t}\n\tvar offset, to, step string\n\tif !hasStep {\n\t\tp := strings.Split(e, \"-\")\n\t\toffset, to, step = p[0], p[1], \"1\"\n\t} else {\n\t\tr, s, _ := strings.Cut(e, \"/\")\n\t\tr, step = phpTrim(r), phpTrim(s)\n\t\ta, b, has := strings.Cut(r, \"-\")\n\t\toffset, to = a, b\n\t\tif !has {\n\t\t\tto = strconv.FormatInt(fieldMax[f], 10)\n\t\t}\n\t}\n\tif offset == \"*\" {\n\t\toffset = strconv.FormatInt(fieldMin[f], 10)\n\t}\n\tif cmpInt(fieldMax[f], step) <= 0 {\n\t\tn := fieldMax[f] - fieldMin[f] + 1\n\t\treturn []string{strconv.FormatInt(fieldMin[f]+((toInt(step)%n)+n)%n, 10)}\n\t}\n\tvar vals []int64\n\tinc := toFloat(step)\n\ti := offset\n\tfor cmpStr(i, to) <= 0 {\n\t\tvals = append(vals, toInt(i))\n\t\tif inc <= 0 || len(vals) > 1000 {\n\t\t\tthrow(\"Error\", \"Allowed memory size exhausted\")\n\t\t}\n\t\ti = strconv.FormatFloat(toFloat(i)+inc, 'f', -1, 64)\n\t}\n\tslices.Sort(vals)\n\tout := make([]string, len(vals))\n\tfor k, x := range vals {\n\t\tout[k] = strconv.FormatInt(x, 10)\n\t}\n\treturn out\n}\n\n// ---- 時間（模擬 timelib） ----\n\ntype clock struct {\n\tt   int64\n\tloc *time.Location\n}\n\nfunc (c *clock) local() time.Time { return time.Unix(c.t, 0).In(c.loc) }\n\nfunc (c *clock) offsetAt(t int64) (int64, int64) {\n\tx := time.Unix(t, 0).In(c.loc)\n\t_, off := x.Zone()\n\tstart, _ := x.ZoneBounds()\n\tif start.IsZero() {\n\t\treturn int64(off), math.MinInt64 / 4\n\t}\n\treturn int64(off), start.Unix()\n}\n\nfunc (c *clock) offset() int64 { o, _ := c.offsetAt(c.t); return o }\n\n// setWall 把「當成 UTC 的當地秒數」換成時間戳，規則同 timelib 的 do_adjust_timezone。\nfunc (c *clock) setWall(w int64) {\n\tcur, _ := c.offsetAt(w)\n\tafter, tr := c.offsetAt(w - cur)\n\tinTr := w-after >= tr+(cur-after) && w-after < tr\n\tif cur != after && !inTr {\n\t\tc.t = w - after\n\t} else {\n\t\tc.t = w - cur\n\t}\n}\n\nfunc (c *clock) set(y int, m time.Month, d, h, i, s int) {\n\tc.setWall(time.Date(y, m, d, h, i, s, 0, time.UTC).Unix())\n}\n\nfunc (c *clock) setTime(h, i int) {\n\ty, m, d := c.local().Date()\n\tc.set(y, m, d, h, i, 0)\n}\n\nfunc (c *clock) hour() int64   { return int64(c.local().Hour()) }\nfunc (c *clock) minute() int64 { return int64(c.local().Minute()) }\n\n// ---- 各欄位的 isSatisfiedBy / increment ----\n\nfunc isSatisfiedBy(f int, c *clock, v string, invert bool) bool {\n\tx := c.local()\n\tswitch f {\n\tcase fMinute:\n\t\treturn v == \"?\" || satisfied(f, c.minute(), v)\n\tcase fHour:\n\t\tcheck := c.hour()\n\t\tif satisfied(f, check, v) {\n\t\t\treturn true\n\t\t}\n\t\tif _, tr := c.offsetAt(c.t); tr > c.t-3600 {\n\t\t\tlast, _ := c.offsetAt(c.t - 3600)\n\t\t\tnext, _ := c.offsetAt(c.t + 3600)\n\t\t\tchange := next - last\n\t\t\tif change >= 3600 {\n\t\t\t\treturn satisfied(f, check-1, v)\n\t\t\t}\n\t\t\tif !invert && change <= -3600 {\n\t\t\t\treturn satisfied(f, check+1, v)\n\t\t\t}\n\t\t}\n\t\treturn false\n\tcase fDay:\n\t\tif v == \"?\" {\n\t\t\treturn true\n\t\t}\n\t\tlast := time.Date(x.Year(), x.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()\n\t\tif v == \"L\" {\n\t\t\treturn x.Day() == last\n\t\t}\n\t\tif p := strings.IndexByte(v, 'W'); p > 0 {\n\t\t\tn, ok := nearestWeekday(x.Year(), x.Month(), toInt(v[:p]))\n\t\t\tif !ok {\n\t\t\t\tthrow(\"RuntimeException\", \"Unable to return nearest weekday\")\n\t\t\t}\n\t\t\treturn x.Day() == n\n\t\t}\n\t\treturn satisfied(f, int64(x.Day()), v)\n\tcase fMonth:\n\t\treturn v == \"?\" || satisfied(f, int64(x.Month()), conv(f, v))\n\t}\n\treturn weekdaySatisfied(x, v)\n}\n\nfunc isoDay(t time.Time) int64 {\n\tif t.Weekday() == time.Sunday {\n\t\treturn 7\n\t}\n\treturn int64(t.Weekday())\n}\n\nfunc nearestWeekday(y int, m time.Month, day int64) (int, bool) {\n\tif day < 0 || day > 99 {\n\t\treturn 0, false\n\t}\n\tt := time.Date(y, m, int(day), 0, 0, 0, 0, time.UTC)\n\tif isoDay(t) < 6 {\n\t\treturn t.Day(), true\n\t}\n\tlast := int64(time.Date(t.Year(), t.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day())\n\tfor _, i := range []int64{-1, 1, -2, 2} {\n\t\ta := day + i\n\t\tif a > 0 && a <= last {\n\t\t\tu := time.Date(y, m, int(a), 0, 0, 0, 0, time.UTC)\n\t\t\tif isoDay(u) < 6 && u.Month() == m {\n\t\t\t\treturn u.Day(), true\n\t\t\t}\n\t\t}\n\t}\n\treturn 0, false\n}\n\nfunc weekdaySatisfied(x time.Time, v string) bool {\n\tconst f = fWeekday\n\tif v == \"?\" {\n\t\treturn true\n\t}\n\tv = conv(f, v)\n\tlast := time.Date(x.Year(), x.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()\n\tif p := strings.IndexByte(v, 'L'); p > 0 {\n\t\twd := toInt(conv(f, v[:p])) % 7\n\t\treturn wd == int64(x.Weekday()) && last-x.Day() < 7\n\t}\n\tif strings.IndexByte(v, '#') > 0 {\n\t\tp := strings.Split(v, \"#\")\n\t\twds, nths := p[0], p[1]\n\t\tif !isNumeric(nths) {\n\t\t\tthrow(\"InvalidArgumentException\", \"Hashed weekdays must be numeric, \"+nths+\" given\")\n\t\t}\n\t\tnth := toInt(nths)\n\t\tif wds == \"0\" {\n\t\t\twds = \"7\"\n\t\t}\n\t\twd := toInt(conv(f, wds))\n\t\tif wd < 0 || wd > 7 {\n\t\t\tthrow(\"InvalidArgumentException\", \"Weekday must be a value between 0 and 7. \"+strconv.FormatInt(wd, 10)+\" given\")\n\t\t}\n\t\tif nth < 1 || nth > 5 {\n\t\t\tthrow(\"InvalidArgumentException\", \"There are never more than 5 or less than 1 of a given weekday in a month, \"+strconv.FormatInt(nth, 10)+\" given\")\n\t\t}\n\t\tif isoDay(x) != wd {\n\t\t\treturn false\n\t\t}\n\t\tcount := int64(0)\n\t\tday := 1\n\t\tfor day < last+1 {\n\t\t\tif isoDay(time.Date(x.Year(), x.Month(), day, 0, 0, 0, 0, time.UTC)) == wd {\n\t\t\t\tcount++\n\t\t\t\tif count >= nth {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t\tday++\n\t\t}\n\t\treturn x.Day() == day\n\t}\n\tif strings.Contains(v, \"-\") {\n\t\tp := strings.Split(v, \"-\")\n\t\tif p[0] == \"7\" {\n\t\t\tp[0] = \"0\"\n\t\t} else if p[1] == \"0\" {\n\t\t\tp[1] = \"7\"\n\t\t}\n\t\tv = strings.Join(p, \"-\")\n\t}\n\td := int64(x.Weekday())\n\tif strings.Contains(v, \"7\") {\n\t\td = isoDay(x)\n\t}\n\treturn satisfied(f, d, v)\n}\n\n// position 是 minute/hour increment 共用的目標挑選。\nfunc position(vals []string, cur int64, invert bool) int {\n\tpos := 0\n\tif invert {\n\t\tpos = len(vals) - 1\n\t}\n\tfor i := 0; i < len(vals)-1; i++ {\n\t\tif (!invert && cmpInt(cur, vals[i]) >= 0 && cmpInt(cur, vals[i+1]) < 0) ||\n\t\t\t(invert && cmpInt(cur, vals[i]) > 0 && cmpInt(cur, vals[i+1]) <= 0) {\n\t\t\tif invert {\n\t\t\t\treturn i\n\t\t\t}\n\t\t\treturn i + 1\n\t\t}\n\t}\n\treturn pos\n}\n\n// increment 的 part 為空字串代表 null（只會發生在分鐘欄）。\nfunc increment(f int, c *clock, invert bool, part string) {\n\tx := c.local()\n\ty, m, d := x.Date()\n\tsign := int64(1)\n\tif invert {\n\t\tsign = -1\n\t}\n\tswitch f {\n\tcase fMinute:\n\t\tif part == \"\" {\n\t\t\tc.t += sign * 60\n\t\t\treturn\n\t\t}\n\t\tcur := c.minute()\n\t\tparts := strings.Split(part, \",\")\n\t\tslices.SortStableFunc(parts, cmpStr)\n\t\tvar vals []string\n\t\tfor _, p := range parts {\n\t\t\tvals = append(vals, expand(f, p)...)\n\t\t}\n\t\ttarget := toInt(vals[position(vals, cur, invert)])\n\t\tom := cur\n\t\tif !invert {\n\t\t\tif om >= target {\n\t\t\t\tc.t += (60 - om) * 60\n\t\t\t\tom = c.minute()\n\t\t\t\tif om > target {\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t}\n\t\t\tc.t += (target - om) * 60\n\t\t} else {\n\t\t\tif om <= target {\n\t\t\t\tc.t -= (om + 1) * 60\n\t\t\t\tom = c.minute()\n\t\t\t}\n\t\t\tc.t -= (om - target) * 60\n\t\t}\n\tcase fHour:\n\t\toriginal := c.t\n\t\tvar vals []string\n\t\tfor _, p := range strings.Split(part, \",\") {\n\t\t\tvals = append(vals, expand(f, p)...)\n\t\t}\n\t\ttarget := toInt(vals[position(vals, c.hour(), invert)])\n\t\toh := c.hour()\n\t\tdst := x.IsDST()\n\t\tod := int64(d)\n\t\tprev := c.offset()\n\t\tif !invert {\n\t\t\tif oh >= target {\n\t\t\t\tc.t += (24 - oh) * 3600\n\t\t\t\tif int64(c.local().Day()) != od+1 && c.hour() != 0 {\n\t\t\t\t\tc.t += prev - c.offset()\n\t\t\t\t}\n\t\t\t\toh = c.hour()\n\t\t\t}\n\t\t\tc.t += (target - oh) * 3600\n\t\t} else {\n\t\t\tif oh <= target {\n\t\t\t\tc.t -= (oh + 1) * 3600\n\t\t\t\tif int64(c.local().Day()) != od-1 && c.hour() != 23 {\n\t\t\t\t\tc.t += prev - c.offset()\n\t\t\t\t}\n\t\t\t\toh = c.hour()\n\t\t\t}\n\t\t\tc.t -= (oh - target) * 3600\n\t\t}\n\t\tif !dst && c.local().IsDST() {\n\t\t\tc.t -= 3600\n\t\t}\n\t\t// setTimeHour\n\t\tif invert {\n\t\t\tc.setTime(int(c.hour()), 59)\n\t\t\tif c.t >= original {\n\t\t\t\tc.t -= 3600\n\t\t\t}\n\t\t} else {\n\t\t\tc.setTime(int(c.hour()), 0)\n\t\t\tif c.t <= original {\n\t\t\t\tc.t += 3600\n\t\t\t}\n\t\t}\n\t\th := c.hour()\n\t\tif invert && (h == target-1 || (h == 23 && target == 0)) {\n\t\t\tc.t += 3600\n\t\t\tif c.hour() != target {\n\t\t\t\tc.setTime(int(target), 59)\n\t\t\t}\n\t\t}\n\tcase fDay, fWeekday:\n\t\tc.set(y, m, d+int(sign), x.Hour(), x.Minute(), x.Second())\n\t\tif invert {\n\t\t\tc.setTime(23, 59)\n\t\t} else {\n\t\t\tc.setTime(0, 0)\n\t\t}\n\tcase fMonth:\n\t\tif invert {\n\t\t\tc.set(y, m, 0, x.Hour(), x.Minute(), x.Second())\n\t\t\tc.setTime(23, 59)\n\t\t} else {\n\t\t\tc.set(y, m+1, 1, x.Hour(), x.Minute(), x.Second())\n\t\t\tc.setTime(0, 0)\n\t\t}\n\t}\n}\n\n// ---- CronExpression ----\n\ntype cron struct{ parts []string }\n\nfunc newCron(expr string) *cron {\n\tswitch strings.ToLower(expr) {\n\tcase \"@yearly\", \"@annually\":\n\t\texpr = \"0 0 1 1 *\"\n\tcase \"@monthly\":\n\t\texpr = \"0 0 1 * *\"\n\tcase \"@weekly\":\n\t\texpr = \"0 0 * * 0\"\n\tcase \"@daily\", \"@midnight\":\n\t\texpr = \"0 0 * * *\"\n\tcase \"@hourly\":\n\t\texpr = \"0 * * * *\"\n\t}\n\ts := strings.FieldsFunc(expr, func(r rune) bool { return strings.ContainsRune(phpSpace, r) })\n\tq := func(i int) bool { return i < len(s) && s[i] == \"?\" }\n\tif len(s) < 5 || q(0) || q(1) || q(3) || (q(2) && q(4)) {\n\t\tthrow(\"InvalidArgumentException\", expr+\" is not a valid CRON expression\")\n\t}\n\tfor i, p := range s {\n\t\tif i > 4 {\n\t\t\tthrow(\"InvalidArgumentException\", strconv.Itoa(i+1)+\" is not a valid position\")\n\t\t}\n\t\tif !validate(i, p, 0) {\n\t\t\tthrow(\"InvalidArgumentException\", \"Invalid CRON field value \"+p+\" at position \"+strconv.Itoa(i))\n\t\t}\n\t}\n\treturn &cron{s}\n}\n\nfunc (cr *cron) multiple(total int64, cur int64, loc *time.Location, invert, allow bool) []int64 {\n\tvar out []int64\n\tfor i := int64(0); i < total; i++ {\n\t\tr, ok := cr.tryRun(cur, loc, invert, allow)\n\t\tif !ok {\n\t\t\tbreak\n\t\t}\n\t\tallow = false\n\t\tcur = r\n\t\tout = append(out, r)\n\t}\n\treturn out\n}\n\n// tryRun 對應 try { getRunDate } catch (RuntimeException)。\nfunc (cr *cron) tryRun(cur int64, loc *time.Location, invert, allow bool) (res int64, ok bool) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\te, is := r.(*PHPException)\n\t\t\tif !is || (e.Class != \"RuntimeException\" && e.Class != \"OutOfRangeException\") {\n\t\t\t\tpanic(r)\n\t\t\t}\n\t\t\tok = false\n\t\t}\n\t}()\n\treturn cr.runDate(cur, loc, invert, allow), true\n}\n\nfunc (cr *cron) runDate(currentTime int64, loc *time.Location, invert, allow bool) int64 {\n\tcur := &clock{currentTime, loc}\n\t// 捨去秒數\n\toff := cur.offset()\n\twall := cur.t + off\n\tcur.t = wall - ((wall%60)+60)%60 - off\n\tnext := &clock{cur.t, loc}\n\n\tp := cr.parts\n\tif p[fDay] != \"*\" && p[fWeekday] != \"*\" {\n\t\tdom := newCron(strings.Join([]string{p[0], p[1], p[2], p[3], \"*\"}, \" \"))\n\t\tdow := newCron(strings.Join([]string{p[0], p[1], \"*\", p[3], p[4]}, \" \"))\n\t\ta := dom.multiple(1, currentTime, loc, invert, allow)\n\t\tb := dow.multiple(1, currentTime, loc, invert, allow)\n\t\tif p[fDay] == \"?\" {\n\t\t\ta = nil\n\t\t}\n\t\tif p[fWeekday] == \"?\" {\n\t\t\tb = nil\n\t\t}\n\t\tall := append(append([]int64{}, a...), b...)\n\t\tslices.SortStableFunc(all, func(x, y int64) int {\n\t\t\tconst l = \"2006-01-02 15:04:05\"\n\t\t\treturn strings.Compare(time.Unix(x, 0).In(loc).Format(l), time.Unix(y, 0).In(loc).Format(l))\n\t\t})\n\t\tif invert {\n\t\t\tslices.Reverse(all)\n\t\t}\n\t\tif len(all) == 0 {\n\t\t\tthrow(\"TypeError\", `Cron\\CronExpression::getRunDate(): Return value must be of type DateTime, null returned`)\n\t\t}\n\t\treturn all[0]\n\t}\n\n\ttype active struct {\n\t\tf     int\n\t\tpart  string\n\t\titems []string\n\t}\n\tvar act []active\n\tfor _, f := range []int{fMonth, fDay, fWeekday, fHour, fMinute} {\n\t\tif p[f] == \"*\" {\n\t\t\tcontinue\n\t\t}\n\t\titems := []string{p[f]}\n\t\tif strings.Contains(p[f], \",\") {\n\t\t\titems = strings.Split(p[f], \",\")\n\t\t\tfor i := range items {\n\t\t\t\titems[i] = phpTrim(items[i])\n\t\t\t}\n\t\t}\n\t\tact = append(act, active{f, p[f], items})\n\t}\n\tminutePart := p[fMinute]\n\tif minutePart == \"*\" {\n\t\tminutePart = \"\"\n\t}\n\t// 防止超長清單拖垮執行時間\n\twork := 0\n\nouter:\n\tfor i := 0; i < 1000; i++ {\n\t\tfor _, a := range act {\n\t\t\tok := false\n\t\t\tfor _, it := range a.items {\n\t\t\t\twork++\n\t\t\t\tif work > 5_000_000 {\n\t\t\t\t\tthrow(\"Error\", \"Maximum execution time exceeded\")\n\t\t\t\t}\n\t\t\t\tif isSatisfiedBy(a.f, next, it, invert) {\n\t\t\t\t\tok = true\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t\tif !ok {\n\t\t\t\tincrement(a.f, next, invert, a.part)\n\t\t\t\tcontinue outer\n\t\t\t}\n\t\t}\n\t\tif !allow && next.t == cur.t {\n\t\t\tincrement(fMinute, next, invert, minutePart)\n\t\t\tcontinue\n\t\t}\n\t\treturn next.t\n\t}\n\tthrow(\"RuntimeException\", \"Impossible CRON expression\")\n\treturn 0\n}\n",
+  "solution_sha256": "df0d02427d9ef17ae778b09768187ca0cb2e8f044b9dbae0ac519e21c47e18d2",
+  "private_copy": "14-cron-run-dates__baseline__sonnet__3__20261231-142707-8bb3",
+  "grading_error": null,
+  "report": {
+    "task": "14-cron-run-dates",
+    "official": true,
+    "solved": false,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 130,
+      "total": 130
+    },
+    "hidden": {
+      "passed": 36,
+      "total": 39
+    },
+    "statuses": {
+      "pass": 166,
+      "mismatch": 3
+    },
+    "failed_behaviors": {
+      "repeated_time": 2,
+      "named_step": 1
+    },
+    "failures": [
+      {
+        "set": "hidden",
+        "id": "hid-08",
+        "status": "mismatch",
+        "behavior": "repeated_time",
+        "note": "出現兩次的時間，往前找",
+        "args": [
+          "\"35 1 * * *\"",
+          "\"2023-11-06 12:00:00-08:00\"",
+          "\"America/Los_Angeles\"",
+          "3",
+          "true",
+          "false"
+        ],
+        "expected": "[0 => \"2023-11-06 01:35:00-08:00\", 1 => \"2023-11-05 01:35:00-08:00\", 2 => \"2023-11-05 01:35:00-07:00\"]",
+        "actual": "[0 => \"2023-11-06 01:35:00-08:00\", 1 => \"2023-11-05 01:35:00-07:00\", 2 => \"2023-11-04 01:35:00-07:00\"]",
+        "detail": null
+      },
+      {
+        "set": "hidden",
+        "id": "hid-11",
+        "status": "mismatch",
+        "behavior": "repeated_time",
+        "note": "零點出現兩次，往前找",
+        "args": [
+          "\"20 0 * * *\"",
+          "\"2021-11-01 12:00:00-01:00\"",
+          "\"Atlantic/Azores\"",
+          "3",
+          "true",
+          "false"
+        ],
+        "expected": "[0 => \"2021-11-01 00:20:00-01:00\", 1 => \"2021-10-31 00:20:00-01:00\", 2 => \"2021-10-31 00:20:00+00:00\"]",
+        "actual": "[0 => \"2021-11-01 00:20:00-01:00\", 1 => \"2021-10-31 00:20:00+00:00\", 2 => \"2021-10-30 00:20:00+00:00\"]",
+        "detail": null
+      },
+      {
+        "set": "hidden",
+        "id": "hid-19",
+        "status": "mismatch",
+        "behavior": "named_step",
+        "note": "月份名稱後面接步長",
+        "args": [
+          "\"0 6 1 FEB/2 *\"",
+          "\"2024-05-01 00:00:00+00:00\"",
+          "\"UTC\"",
+          "1",
+          "false",
+          "false"
+        ],
+        "expected": "throw OutOfRangeException(\"Invalid range start requested\")",
+        "actual": "[]",
+        "detail": null
+      }
+    ]
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "6e9e1e0740b00edad6525ae34e087ee14f980b9195e700faab43fe1bf3362d0a"
+}

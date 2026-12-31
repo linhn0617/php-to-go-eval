@@ -1,0 +1,274 @@
+{
+  "task": "15-dotenv-parse",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 2662917023,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 18,
+      "outputTokens": 26901,
+      "cacheReadInputTokens": 306523,
+      "cacheCreationInputTokens": 53042,
+      "webSearchRequests": 0,
+      "costUSD": 0.5118663,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15431,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 53042,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 53042,
+    "cache_read_input_tokens": 306523,
+    "output_tokens": 26901,
+    "output_tokens_details": {
+      "thinking_tokens": 15431
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 53042,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.5118663,
+  "max_run_usd": 2.0,
+  "num_turns": 10,
+  "seconds": 213.59,
+  "exit_code": 0,
+  "started_at": "2026-12-31T14:17:56+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"which php pcre2test; python3 -I -c '\\nimport json\\nc=json.load(open(\\\"public_cases.json\\\"))[\\\"cases\\\"];e=json.load(open(\\\"public_expected.json\\\"))[\\\"results\\\"]\\nprint(len(c), max(len(x[\\\"args\\\"][0][\\\"v\\\"]) for x in c))\\nfor x in c:\\n    r=e[x[\\\"id\\\"]]\\n    if \\\"throw\\\" in r and r[\\\"throw\\\"][\\\"class\\\"]!=\\\"Symfony\\\\\\\\Component\\\\\\\\Dotenv\\\\\\\\Exception\\\\\\\\FormatException\\\" or len(x[\\\"args\\"
+    },
+    {
+      "tool": "Bash",
+      "programs": [
+        "open"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat > solution.go <<'EOF'\\npackage phpport\\n\\nimport (\\n\\t\\\"strconv\\\"\\n\\t\\\"strings\\\"\\n)\\n\\nconst (\\n\\t// PHP 的 PCRE JIT 堆疊（192 KiB）實際可用的位元組數，超過時 preg_replace_callback 回傳 null。\\n\\tjitStackLimit = 196520\\n\\t// ${...} 巢狀到這個深度時 JIT 堆疊用完。\\n\\tmaxNestedBraces = 4912\\n)\\n\\ntype dotenv struct {\\n\\tdata   string\\n\\tcursor int\\n\\tend    int\\n\\tlineno int\\n\\tkeys   []string\\n\\tvalues map[string]s"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "1b5170b007b7f0b42a060ffb8d742381023a7b23bd7eda5e1361993fbc4e35b9",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nconst (\n\t// PHP 的 PCRE JIT 堆疊（192 KiB）實際可用的位元組數，超過時 preg_replace_callback 回傳 null。\n\tjitStackLimit = 196520\n\t// ${...} 巢狀到這個深度時 JIT 堆疊用完。\n\tmaxNestedBraces = 4912\n)\n\ntype dotenv struct {\n\tdata   string\n\tcursor int\n\tend    int\n\tlineno int\n\tkeys   []string\n\tvalues map[string]string\n}\n\n// Parse 對應 Symfony\\Component\\Dotenv\\Dotenv::parse，只有第一個參數，$path 用預設值 \".env\"。\nfunc Parse(data string) (Array, error) {\n\tdata = strings.ReplaceAll(strings.ReplaceAll(data, \"\\r\\n\", \"\\n\"), \"\\r\", \"\\n\")\n\tp := &dotenv{data: data, end: len(data), lineno: 1, values: map[string]string{}}\n\tname := \"\"\n\twantValue := false\n\n\tp.skipEmptyLines()\n\tfor p.cursor < p.end {\n\t\tif !wantValue {\n\t\t\tn, err := p.lexVarname()\n\t\t\tif err != nil {\n\t\t\t\treturn Array{}, err\n\t\t\t}\n\t\t\tname = n\n\t\t} else {\n\t\t\traw, err := p.lexValue()\n\t\t\tif err != nil {\n\t\t\t\treturn Array{}, err\n\t\t\t}\n\t\t\tv, err := p.resolveValue(raw)\n\t\t\tif err != nil {\n\t\t\t\treturn Array{}, err\n\t\t\t}\n\t\t\tp.set(name, v)\n\t\t}\n\t\twantValue = !wantValue\n\t}\n\tif wantValue {\n\t\tp.set(name, \"\")\n\t}\n\n\tvar out Array\n\tfor _, k := range p.keys {\n\t\tout.Entries = append(out.Entries, Entry{Key: k, Value: p.values[k]})\n\t}\n\treturn out, nil\n}\n\nfunc (p *dotenv) set(name, value string) {\n\tif _, ok := p.values[name]; !ok {\n\t\tp.keys = append(p.keys, name)\n\t}\n\tp.values[name] = value\n}\n\nfunc (p *dotenv) formatError(message string) error {\n\tstart := max(0, p.cursor-20)\n\tstop := min(p.end, start+min(20, p.cursor))\n\tbefore := strings.ReplaceAll(p.data[start:stop], \"\\n\", `\\n`)\n\tafter := strings.ReplaceAll(p.data[p.cursor:min(p.end, p.cursor+20)], \"\\n\", `\\n`)\n\tline := strconv.Itoa(p.lineno)\n\tdetails := \"...\" + before + after + \"...\\n\" + strings.Repeat(\" \", len(before)+2) + \"^ line \" + line + \" offset \" + strconv.Itoa(p.cursor)\n\treturn &PHPException{\n\t\tClass:   `Symfony\\Component\\Dotenv\\Exception\\FormatException`,\n\t\tMessage: message + \" in \\\".env\\\" at line \" + line + \".\\n\" + details,\n\t}\n}\n\nfunc typeError(method string) error {\n\treturn &PHPException{\n\t\tClass:   \"TypeError\",\n\t\tMessage: `Symfony\\Component\\Dotenv\\Dotenv::` + method + \"(): Return value must be of type string, null returned\",\n\t}\n}\n\nfunc isAlpha(c byte) bool { return c|0x20 >= 'a' && c|0x20 <= 'z' }\n\n// PCRE 的 \\s\nfunc isSpace(c byte) bool { return c == ' ' || (c >= '\\t' && c <= '\\r') }\n\nfunc isBlank(c byte) bool { return c == ' ' || c == '\\t' }\n\n// varnameEnd 回傳從 i 開始的變數名稱結尾；沒有名稱時回傳 -1。\nfunc varnameEnd(s string, i int) int {\n\tfor i < len(s) && s[i] == '_' {\n\t\ti++\n\t}\n\tif i >= len(s) || !isAlpha(s[i]) {\n\t\treturn -1\n\t}\n\tfor i < len(s) && (isAlpha(s[i]) || s[i] == '_' || (s[i] >= '0' && s[i] <= '9')) {\n\t\ti++\n\t}\n\treturn i\n}\n\nfunc (p *dotenv) moveTo(i int) {\n\tp.lineno += strings.Count(p.data[p.cursor:i], \"\\n\")\n\tp.cursor = i\n}\n\nfunc (p *dotenv) lexVarname() (string, error) {\n\ts := p.data\n\tstart, stop := p.cursor, -1\n\texported := false\n\tif strings.HasPrefix(s[p.cursor:], \"export\") {\n\t\ti := p.cursor + 6\n\t\tfor i < p.end && isBlank(s[i]) {\n\t\t\ti++\n\t\t}\n\t\tif i > p.cursor+6 {\n\t\t\tif e := varnameEnd(s, i); e >= 0 {\n\t\t\t\tstart, stop, exported = i, e, true\n\t\t\t}\n\t\t}\n\t}\n\tif stop < 0 {\n\t\tstop = varnameEnd(s, start)\n\t}\n\tif stop < 0 {\n\t\treturn \"\", p.formatError(\"Invalid character in variable name\")\n\t}\n\tp.moveTo(stop)\n\n\tif p.cursor == p.end || s[p.cursor] == '\\n' || s[p.cursor] == '#' {\n\t\tif exported {\n\t\t\treturn \"\", p.formatError(\"Unable to unset an environment variable\")\n\t\t}\n\t\treturn \"\", p.formatError(\"Missing = in the environment variable declaration\")\n\t}\n\tif isBlank(s[p.cursor]) {\n\t\treturn \"\", p.formatError(\"Whitespace characters are not supported after the variable name\")\n\t}\n\tif s[p.cursor] != '=' {\n\t\treturn \"\", p.formatError(\"Missing = in the environment variable declaration\")\n\t}\n\tp.cursor++\n\treturn s[start:stop], nil\n}\n\n// emptyValueEnd 對應 lexValue 開頭的正規表示式；不符合時回傳 -1。\nfunc (p *dotenv) emptyValueEnd() int {\n\ts := p.data\n\ti := p.cursor\n\tif i < p.end && s[i] == '#' {\n\t\tj := i + 1\n\t\tfor j < p.end && !isSpace(s[j]) && s[j] != '\\'' && s[j] != '\"' {\n\t\t\tj++\n\t\t}\n\t\tfor j < p.end && isBlank(s[j]) {\n\t\t\tj++\n\t\t}\n\t\tif j == p.end || s[j] == '#' || s[j] == '\\n' {\n\t\t\treturn -1\n\t\t}\n\t}\n\tfor i < p.end && isBlank(s[i]) {\n\t\ti++\n\t}\n\tif i < p.end && s[i] == '#' {\n\t\tfor i < p.end && s[i] != '\\n' {\n\t\t\ti++\n\t\t}\n\t}\n\tif i == p.end || s[i] == '\\n' {\n\t\treturn i\n\t}\n\treturn -1\n}\n\nfunc (p *dotenv) lexValue() (string, error) {\n\ts := p.data\n\tif e := p.emptyValueEnd(); e >= 0 {\n\t\tp.moveTo(e)\n\t\tp.skipEmptyLines()\n\t\treturn \"\", nil\n\t}\n\tif isBlank(s[p.cursor]) {\n\t\treturn \"\", p.formatError(\"Whitespace are not supported before the value\")\n\t}\n\n\tvar v segments\n\n\tfor {\n\t\tswitch s[p.cursor] {\n\t\tcase '\\'':\n\t\t\tq := strings.IndexByte(s[p.cursor+1:], '\\'')\n\t\t\tif q < 0 {\n\t\t\t\tp.cursor = p.end\n\t\t\t\treturn \"\", p.formatError(\"Missing quote to end the value\")\n\t\t\t}\n\t\t\tquote := p.cursor + 1 + q\n\t\t\tseg := strings.ReplaceAll(s[p.cursor+1:quote], `\\`, `\\\\`)\n\t\t\tv.append(strings.ReplaceAll(seg, \"$\", \"\\x00\"))\n\t\t\tp.moveTo(quote + 1)\n\n\t\tcase '\"':\n\t\t\tp.cursor++\n\t\t\tstart := p.cursor\n\t\t\tquote := -1\n\t\t\tbackslashes := 0\n\t\t\tfor i := start; i < p.end; i++ {\n\t\t\t\tif s[i] == '\"' && backslashes%2 == 0 {\n\t\t\t\t\tquote = i\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tif s[i] == '\\\\' {\n\t\t\t\t\tbackslashes++\n\t\t\t\t} else {\n\t\t\t\t\tbackslashes = 0\n\t\t\t\t}\n\t\t\t}\n\t\t\tif quote < 0 {\n\t\t\t\tp.cursor = p.end\n\t\t\t\treturn \"\", p.formatError(\"Missing quote to end the value\")\n\t\t\t}\n\t\t\tvalue := s[start:quote]\n\t\t\tp.cursor = quote + 1\n\t\t\tp.lineno += strings.Count(value, \"\\n\")\n\t\t\tvalue = strings.NewReplacer(`\\\\`, `\\\\`, `\\\"`, `\"`, `\\r`, \"\\r\", `\\n`, \"\\n\").Replace(value)\n\t\t\tv.append(protectEscapedDollars(value))\n\n\t\tdefault:\n\t\t\tvar b strings.Builder\n\t\t\ti := p.cursor\n\t\t\tfor i < p.end && strings.IndexByte(\"\\n\\\"'\\\\$ \\t#\", s[i]) < 0 {\n\t\t\t\ti++\n\t\t\t}\n\t\t\tb.WriteString(s[p.cursor:i])\n\t\t\tp.cursor = i\n\t\t\tprev := s[p.cursor-1]\n\t\t\tfor p.cursor < p.end {\n\t\t\t\tc := s[p.cursor]\n\t\t\t\tif c == '\\n' || c == '\"' || c == '\\'' || (isBlank(prev) && c == '#') {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tif c == '\\\\' && p.cursor+1 < p.end {\n\t\t\t\t\tif n := s[p.cursor+1]; n == '\"' || n == '\\'' || n == '\\\\' {\n\t\t\t\t\t\tp.cursor++\n\t\t\t\t\t\tif n == '\\\\' {\n\t\t\t\t\t\t\tb.WriteByte('\\\\')\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tprev = s[p.cursor]\n\t\t\t\tb.WriteByte(prev)\n\t\t\t\tif s[p.cursor] == '$' && p.cursor+1 < p.end && s[p.cursor+1] == '(' {\n\t\t\t\t\tp.cursor++\n\t\t\t\t\tinner, err := p.lexNestedExpression()\n\t\t\t\t\tif err != nil {\n\t\t\t\t\t\treturn \"\", err\n\t\t\t\t\t}\n\t\t\t\t\tb.WriteByte('(')\n\t\t\t\t\tb.WriteString(inner)\n\t\t\t\t\tb.WriteByte(')')\n\t\t\t\t}\n\t\t\t\tp.cursor++\n\t\t\t}\n\t\t\tvalue := strings.TrimRight(b.String(), \" \\t\\n\\r\\x00\\x0B\")\n\t\t\tresolved := protectEscapedDollars(value)\n\t\t\tif resolved == value && strings.IndexAny(value, \" \\t\\n\\v\\f\\r\") >= 0 && !strings.Contains(value, \"$\") {\n\t\t\t\treturn \"\", p.formatError(\"A value containing spaces must be surrounded by quotes\")\n\t\t\t}\n\t\t\tv.append(resolved)\n\t\t\tif p.cursor < p.end && s[p.cursor] == '#' {\n\t\t\t\tp.skipEmptyLines()\n\t\t\t\treturn v.String(), nil\n\t\t\t}\n\t\t}\n\n\t\tif p.cursor >= p.end || s[p.cursor] == '\\n' {\n\t\t\tbreak\n\t\t}\n\t}\n\n\tp.skipEmptyLines()\n\treturn v.String(), nil\n}\n\n// segments 對應 appendSegment 累積中的值。$ 與括號的狀態逐段累計，避免每次重掃整個值。\ntype segments struct {\n\tbuf       []byte\n\thasDollar bool\n\topen      [2]bool // 是否出現過 \"$(\" 與 \"${\"\n\tbalance   [2]int  // 從第一個 \"$(\" 或 \"${\" 起，左括號數減右括號數\n}\n\nfunc (v *segments) String() string { return string(v.buf) }\n\nfunc (v *segments) write(s string) {\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tn := len(v.buf)\n\t\tfor k, pair := range [2]string{\"()\", \"{}\"} {\n\t\t\tif c == pair[0] {\n\t\t\t\tif !v.open[k] && n > 0 && v.buf[n-1] == '$' {\n\t\t\t\t\tv.open[k] = true\n\t\t\t\t}\n\t\t\t\tif v.open[k] {\n\t\t\t\t\tv.balance[k]++\n\t\t\t\t}\n\t\t\t} else if c == pair[1] && v.open[k] {\n\t\t\t\tv.balance[k]--\n\t\t\t}\n\t\t}\n\t\tif c == '$' {\n\t\t\tv.hasDollar = true\n\t\t}\n\t\tv.buf = append(v.buf, c)\n\t}\n}\n\nfunc (v *segments) append(segment string) {\n\tif segment == \"\" || !v.hasDollar || v.balance[0] > 0 || v.balance[1] > 0 {\n\t\tv.write(segment)\n\t\treturn\n\t}\n\n\t// \"$FOO\"bar → ${FOO}bar\n\tn := len(v.buf)\n\ti := n\n\tfor i > 0 && (isAlpha(v.buf[i-1]) || v.buf[i-1] == '_' || (v.buf[i-1] >= '0' && v.buf[i-1] <= '9')) {\n\t\ti--\n\t}\n\tif i > 0 && i < n && v.buf[i-1] == '$' {\n\t\tname := string(v.buf[i:])\n\t\tif varnameEnd(name, 0) == len(name) {\n\t\t\tv.buf = v.buf[:i]\n\t\t\tv.write(\"{\" + name + \"}\")\n\t\t}\n\t}\n\n\t// \"$\"FOO → 字面的 $ 後面接 FOO\n\tif n = len(v.buf); n > 0 && v.buf[n-1] == '$' {\n\t\tif c := segment[0]; isAlpha(c) || c == '_' || c == '{' || c == '(' {\n\t\t\tv.buf[n-1] = 0\n\t\t}\n\t}\n\tv.write(segment)\n}\n\nfunc protectEscapedDollars(value string) string {\n\tif !strings.Contains(value, \"$\") {\n\t\treturn value\n\t}\n\tout := make([]byte, 0, len(value))\n\tbackslashes := 0\n\tfor i := 0; i < len(value); i++ {\n\t\tc := value[i]\n\t\tif c == '$' && backslashes%2 == 1 {\n\t\t\tout[len(out)-1] = 0\n\t\t} else {\n\t\t\tout = append(out, c)\n\t\t}\n\t\tif c == '\\\\' {\n\t\t\tbackslashes++\n\t\t} else {\n\t\t\tbackslashes = 0\n\t\t}\n\t}\n\treturn string(out)\n}\n\n// lexNestedExpression 進入時 cursor 在 \"(\"，回傳時在對應的 \")\"。\nfunc (p *dotenv) lexNestedExpression() (string, error) {\n\tp.cursor++\n\tstart, depth := p.cursor, 0\n\tfor ; p.cursor < p.end && p.data[p.cursor] != '\\n'; p.cursor++ {\n\t\tswitch p.data[p.cursor] {\n\t\tcase '(':\n\t\t\tdepth++\n\t\tcase ')':\n\t\t\tif depth == 0 {\n\t\t\t\treturn p.data[start:p.cursor], nil\n\t\t\t}\n\t\t\tdepth--\n\t\t}\n\t}\n\treturn \"\", p.formatError(\"Missing closing parenthesis.\")\n}\n\nfunc (p *dotenv) skipEmptyLines() {\n\ti := p.cursor\n\tfor i < p.end {\n\t\tif isSpace(p.data[i]) {\n\t\t\ti++\n\t\t} else if p.data[i] == '#' {\n\t\t\tfor i < p.end && p.data[i] != '\\n' {\n\t\t\t\ti++\n\t\t\t}\n\t\t} else {\n\t\t\tbreak\n\t\t}\n\t}\n\tp.moveTo(i)\n}\n\nfunc (p *dotenv) resolveValue(value string) (string, error) {\n\tif strings.IndexAny(value, \"$\\\\\\x00\") < 0 {\n\t\treturn value, nil\n\t}\n\tresolved, err := resolveCommands(value)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tresolved, err = p.resolveVariables(resolved)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tresolved = strings.ReplaceAll(resolved, `\\\\`, `\\`)\n\treturn strings.ReplaceAll(resolved, \"\\x00\", \"$\"), nil\n}\n\n// matchCommand 比對從 s[open]（即 \"(\"）開始的 cmd 群組，並估算 JIT 堆疊用量。\n// 回傳結尾位置（不符合時為 -1），以及堆疊是否用完。\nfunc matchCommand(s string, open int) (int, bool) {\n\tused, depth := 0, 0\n\tfor i := open + 1; i < len(s); i++ {\n\t\tswitch s[i] {\n\t\tcase '(':\n\t\t\tdepth++\n\t\t\tused += 56\n\t\tcase ')':\n\t\t\tif s[i-1] == '(' {\n\t\t\t\treturn -1, false\n\t\t\t}\n\t\t\tif depth == 0 {\n\t\t\t\treturn i + 1, false\n\t\t\t}\n\t\t\tdepth--\n\t\t\tused += 16\n\t\tdefault:\n\t\t\tused += 32\n\t\t}\n\t\tif used > jitStackLimit {\n\t\t\treturn -1, true\n\t\t}\n\t}\n\treturn -1, false\n}\n\n// 輸入保證不會執行指令，所以這裡只需要處理被跳脫的 $(...)。\nfunc resolveCommands(value string) (string, error) {\n\tif !strings.Contains(value, \"$(\") {\n\t\treturn value, nil\n\t}\n\tlastClose := strings.LastIndexByte(value, ')')\n\tvar out strings.Builder\n\tlast := 0\n\tfor i := 0; i < len(value); {\n\t\tif (value[i] != '\\\\' && value[i] != '$') || (i > 0 && value[i-1] == '\\\\') {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tj := i\n\t\tfor j < len(value) && value[j] == '\\\\' {\n\t\t\tj++\n\t\t}\n\t\tif j+1 >= len(value) || value[j] != '$' || value[j+1] != '(' || lastClose < j+2 {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\te, overflow := matchCommand(value, j+1)\n\t\tif overflow {\n\t\t\treturn \"\", typeError(\"resolveCommands\")\n\t\t}\n\t\tif e < 0 {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tif (j-i)%2 == 1 {\n\t\t\tout.WriteString(value[last:i])\n\t\t\tout.WriteString(value[i+1 : e])\n\t\t\tlast = e\n\t\t}\n\t\ti = e\n\t}\n\tout.WriteString(value[last:])\n\treturn out.String(), nil\n}\n\n// nestedEnd 比對從 i 開始的 ${...}（括號成對）；不符合時回傳 -1。\nfunc nestedEnd(s string, i int) (int, bool) {\n\tdepth := 0\n\tfor i < len(s) {\n\t\tif s[i] == '$' && i+1 < len(s) && s[i+1] == '{' {\n\t\t\tdepth++\n\t\t\tif depth >= maxNestedBraces {\n\t\t\t\treturn -1, true\n\t\t\t}\n\t\t\ti += 2\n\t\t\tcontinue\n\t\t}\n\t\tif s[i] == '}' {\n\t\t\tdepth--\n\t\t\tif depth == 0 {\n\t\t\t\treturn i + 1, false\n\t\t\t}\n\t\t}\n\t\ti++\n\t}\n\treturn -1, false\n}\n\nfunc (p *dotenv) resolveVariables(value string) (string, error) {\n\tif !strings.Contains(value, \"$\") {\n\t\treturn value, nil\n\t}\n\tn := len(value)\n\tvar out strings.Builder\n\tlast := 0\n\tfor i := 0; i < n; {\n\t\tif (value[i] != '\\\\' && value[i] != '$') || (i > 0 && value[i-1] == '\\\\') {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tj := i\n\t\tfor j < n && value[j] == '\\\\' {\n\t\t\tj++\n\t\t}\n\t\tif j >= n || value[j] != '$' || (j+1 < n && value[j+1] == '(') {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\te := j + 1\n\t\tbrace := e < n && value[e] == '{'\n\t\tif brace {\n\t\t\te++\n\t\t}\n\t\tname, def := \"\", \"\"\n\t\tclosing, literal := false, false\n\t\tif ne := varnameEnd(value, e); ne >= 0 {\n\t\t\tname = value[e:ne]\n\t\t\te = ne\n\t\t\tif e+1 < n && value[e] == ':' && (value[e+1] == '-' || value[e+1] == '=') {\n\t\t\t\tstart := e\n\t\t\t\te += 2\n\t\t\t\tfor e < n && value[e] != '}' {\n\t\t\t\t\tif strings.HasPrefix(value[e:], \"${\") {\n\t\t\t\t\t\tge, overflow := nestedEnd(value, e)\n\t\t\t\t\t\tif overflow {\n\t\t\t\t\t\t\treturn \"\", typeError(\"resolveVariables\")\n\t\t\t\t\t\t}\n\t\t\t\t\t\tif ge >= 0 {\n\t\t\t\t\t\t\te = ge\n\t\t\t\t\t\t\tcontinue\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\te++\n\t\t\t\t}\n\t\t\t\tdef = value[start:e]\n\t\t\t}\n\t\t\tif e < n && value[e] == '}' {\n\t\t\t\tclosing = true\n\t\t\t\te++\n\t\t\t}\n\t\t} else if e < n && value[e] == '$' {\n\t\t\tk := e + 1\n\t\t\tif k < n && value[k] == '{' {\n\t\t\t\tk++\n\t\t\t}\n\t\t\tliteral = varnameEnd(value, k) >= 0\n\t\t}\n\n\t\tvar repl string\n\t\tmatch := value[i:e]\n\t\tswitch {\n\t\tcase (j-i)%2 == 1:\n\t\t\trepl = match[1:]\n\t\tcase name == \"\":\n\t\t\trepl = match\n\t\t\tif literal {\n\t\t\t\trepl = strings.ReplaceAll(match, \"$\", \"\\x00\")\n\t\t\t}\n\t\tdefault:\n\t\t\tif brace && !closing {\n\t\t\t\treturn \"\", p.formatError(\"Unclosed braces on variable expansion\")\n\t\t\t}\n\t\t\tv := p.values[name]\n\t\t\tif v != \"\" {\n\t\t\t\tv = strings.ReplaceAll(strings.ReplaceAll(v, `\\`, `\\\\`), \"$\", \"\\x00\")\n\t\t\t} else if def != \"\" {\n\t\t\t\tif u := strings.IndexAny(def, \"'\\\"{$\"); u >= 0 {\n\t\t\t\t\treturn \"\", p.formatError(\"Unsupported character \\\"\" + def[u:u+1] + \"\\\" found in the default value of variable \\\"$\" + name + \"\\\".\")\n\t\t\t\t}\n\t\t\t\tv = def[2:]\n\t\t\t\tif def[1] == '=' {\n\t\t\t\t\tp.set(name, strings.ReplaceAll(strings.ReplaceAll(v, \"\\x00\", \"$\"), `\\\\`, `\\`))\n\t\t\t\t}\n\t\t\t}\n\t\t\tif !brace && closing {\n\t\t\t\tv += \"}\"\n\t\t\t}\n\t\t\trepl = value[i:j] + v\n\t\t}\n\t\tout.WriteString(value[last:i])\n\t\tout.WriteString(repl)\n\t\tlast = e\n\t\ti = e\n\t}\n\tout.WriteString(value[last:])\n\treturn out.String(), nil\n}\n",
+  "solution_sha256": "68c5129b900b408ad56062da704030ed55dd62f71e721e5f8cd4957ab6df4265",
+  "private_copy": "15-dotenv-parse__baseline__sonnet__3__20261231-141756-d6eb",
+  "grading_error": null,
+  "report": {
+    "task": "15-dotenv-parse",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 157,
+      "total": 157
+    },
+    "hidden": {
+      "passed": 39,
+      "total": 39
+    },
+    "statuses": {
+      "pass": 196
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "eee820a453b771b29ed0613e2dc8e1ad6b40d7c18737a640a080d0bbe4416c97"
+}
