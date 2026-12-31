@@ -1,0 +1,284 @@
+{
+  "task": "13-number-format",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 1,
+  "seed": 3180631019,
+  "status": "failed",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 21939,
+      "cacheReadInputTokens": 255426,
+      "cacheCreationInputTokens": 46275,
+      "webSearchRequests": 0,
+      "costUSD": 0.4300646,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13274,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 46275,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 46275,
+    "cache_read_input_tokens": 255426,
+    "output_tokens": 21939,
+    "output_tokens_details": {
+      "thinking_tokens": 13274
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 46275,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.4300646,
+  "max_run_usd": 1.0,
+  "num_turns": 9,
+  "seconds": 168.15,
+  "exit_code": 0,
+  "started_at": "2026-12-31T10:57:19+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat original.php dependency.php; cat public_cases.json | head -c 5000; echo; cat public_expected.json; go version; which php\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "PreToolUse:Read",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "d31a2f9160a031c4bdf18b4dbadc083a6b17645f586b621e68527917a695e7df",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"math/big\"\n\t\"math/bits\"\n\t\"regexp\"\n\t\"strconv\"\n\t\"strings\"\n\t\"unicode/utf8\"\n)\n\nvar (\n\treThousands   = regexp.MustCompile(`([#\\?0]),([#\\?0])`)\n\treScale       = regexp.MustCompile(`(#|0|\\?)(,+)`)\n\treScaleStrip  = regexp.MustCompile(`([#\\?0]),+`)\n\treLocale      = regexp.MustCompile(`\\[\\$\\-.*\\]`)\n\treBracket     = regexp.MustCompile(`\\[[^\\]]+\\]`)\n\treNumber      = regexp.MustCompile(`(0+)(\\.?)(0*)`)\n\treScientific  = regexp.MustCompile(`(?i)[0#]E[+-]0`)\n\treComplex     = regexp.MustCompile(`0([^0-9\\.]+)0`)\n\treCurrency    = regexp.MustCompile(`\\[\\$(.*)\\]`)\n\treMinusZero   = regexp.MustCompile(`-0+( |\\x{a0})?\\[`)\n\treCurrencyTag = regexp.MustCompile(`\\[\\$([^\\]]*)\\]`)\n\treLeadingZero = regexp.MustCompile(`(\\b)0\\.|([^0-9])0\\.`)\n\treSci         = regexp.MustCompile(`^([+-])?([1-9])([.]([0-9]+))?[eE]([+-]?[0-9]+)$`)\n)\n\n// Format 對應 PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat\\NumberFormatter::format。\nfunc Format(value any, format string) (string, error) {\n\tbaseFormat := format\n\n\tuseThousands := reThousands.MatchString(format)\n\tif useThousands {\n\t\tformat = reThousands.ReplaceAllString(format, \"${1}${2}\")\n\t}\n\tscale := int64(1)\n\tif m := reScale.FindStringSubmatch(format); m != nil {\n\t\tfor range len(m[2]) {\n\t\t\tscale *= 1000\n\t\t}\n\t\tformat = reScaleStrip.ReplaceAllString(format, \"${1}\")\n\t}\n\n\t// value / scale\n\tswitch v := value.(type) {\n\tcase int64:\n\t\tif v%scale == 0 {\n\t\t\tvalue = v / scale\n\t\t} else {\n\t\t\tvalue = float64(v) / float64(scale)\n\t\t}\n\tcase float64:\n\t\tvalue = v / float64(scale)\n\t}\n\n\tpadding := strings.Contains(format, \"?\")\n\n\t// 後面有偶數個引號的 # 與 ? 換成 0\n\tb := []byte(format)\n\tquotes := 0\n\tfor i := len(b) - 1; i >= 0; i-- {\n\t\tif b[i] == '\"' {\n\t\t\tquotes++\n\t\t} else if (b[i] == '#' || b[i] == '?') && quotes%2 == 0 {\n\t\t\tb[i] = '0'\n\t\t}\n\t}\n\tformat = reLocale.ReplaceAllLiteralString(string(b), \"\")\n\tm := reBracket.ReplaceAllLiteralString(format, \"\")\n\tformat = strings.ReplaceAll(strings.ReplaceAll(format, `\"`, \"\"), \"*\", \"\")\n\n\tif matches := reNumber.FindStringSubmatch(m); matches != nil {\n\t\ts, err := straight(value, format, matches, useThousands)\n\t\tif err != nil {\n\t\t\treturn \"\", err\n\t\t}\n\t\tif padding {\n\t\t\ts = padValue(s, baseFormat)\n\t\t}\n\t\tvalue = s\n\t} else if format != \"General\" {\n\t\tvalue = strings.ReplaceAll(format, \"?\", \"\")\n\t}\n\n\tvar out string\n\tswitch v := value.(type) {\n\tcase string:\n\t\tout = v\n\tcase int64:\n\t\tout = strconv.FormatInt(v, 10)\n\tcase float64:\n\t\tout = floatString(v)\n\t}\n\n\tif utf8.ValidString(format) {\n\t\tif cm := reCurrency.FindStringSubmatch(format); cm != nil {\n\t\t\tout = reMinusZero.ReplaceAllLiteralString(out, \"- [\")\n\t\t\tcode, _, _ := strings.Cut(cm[1], \"-\")\n\t\t\tif code == \"\" {\n\t\t\t\tcode = \"$\"\n\t\t\t}\n\t\t\tif utf8.ValidString(out) {\n\t\t\t\tout = replaceWithRefs(reCurrencyTag, code, out)\n\t\t\t} else {\n\t\t\t\tout = \"\"\n\t\t\t}\n\t\t}\n\t}\n\n\tif strings.Contains(out, \"0.\") && (strings.Contains(baseFormat, \"#.\") || strings.Contains(baseFormat, \"?.\")) {\n\t\tout = reLeadingZero.ReplaceAllString(out, \"${2}.\")\n\t}\n\treturn out, nil\n}\n\n// replaceWithRefs 依 preg_replace 的規則解讀替換字串中的反向參照。\nfunc replaceWithRefs(re *regexp.Regexp, repl, subject string) string {\n\tvar out []byte\n\tlast := 0\n\tdigit := func(i int) bool { return i < len(repl) && repl[i] >= '0' && repl[i] <= '9' }\n\tfor _, loc := range re.FindAllStringSubmatchIndex(subject, -1) {\n\t\tout = append(out, subject[last:loc[0]]...)\n\t\tlast = loc[1]\n\t\tvar prev byte\n\t\tfor i := 0; i < len(repl); {\n\t\t\tc := repl[i]\n\t\t\tif c == '\\\\' || c == '$' {\n\t\t\t\tif prev == '\\\\' {\n\t\t\t\t\tout[len(out)-1] = c\n\t\t\t\t\ti++\n\t\t\t\t\tprev = 0\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tj := i + 1\n\t\t\t\tbrace := c == '$' && j < len(repl) && repl[j] == '{'\n\t\t\t\tif brace {\n\t\t\t\t\tj++\n\t\t\t\t}\n\t\t\t\tif digit(j) {\n\t\t\t\t\tref := int(repl[j] - '0')\n\t\t\t\t\tj++\n\t\t\t\t\tif digit(j) {\n\t\t\t\t\t\tref = ref*10 + int(repl[j]-'0')\n\t\t\t\t\t\tj++\n\t\t\t\t\t}\n\t\t\t\t\tok := true\n\t\t\t\t\tif brace {\n\t\t\t\t\t\tif j < len(repl) && repl[j] == '}' {\n\t\t\t\t\t\t\tj++\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tok = false\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tif ok {\n\t\t\t\t\t\tif 2*ref+1 < len(loc) && loc[2*ref] >= 0 {\n\t\t\t\t\t\t\tout = append(out, subject[loc[2*ref]:loc[2*ref+1]]...)\n\t\t\t\t\t\t}\n\t\t\t\t\t\ti = j\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tout = append(out, c)\n\t\t\tprev = c\n\t\t\ti++\n\t\t}\n\t}\n\treturn string(append(out, subject[last:]...))\n}\n\nfunc toFloat(v any) float64 {\n\tswitch x := v.(type) {\n\tcase int64:\n\t\treturn float64(x)\n\tcase float64:\n\t\treturn x\n\t}\n\treturn 0\n}\n\n// floatString 等同 PHP 在 precision=14 下的 (string) $float。\nfunc floatString(f float64) string {\n\tswitch {\n\tcase math.IsNaN(f):\n\t\treturn \"NAN\"\n\tcase math.IsInf(f, 1):\n\t\treturn \"INF\"\n\tcase math.IsInf(f, -1):\n\t\treturn \"-INF\"\n\tcase f == 0:\n\t\tif math.Signbit(f) {\n\t\t\treturn \"-0\"\n\t\t}\n\t\treturn \"0\"\n\t}\n\ts := strconv.FormatFloat(f, 'e', 13, 64)\n\tsign := \"\"\n\tif s[0] == '-' {\n\t\tsign, s = \"-\", s[1:]\n\t}\n\tmant, es, _ := strings.Cut(s, \"e\")\n\texp, _ := strconv.Atoi(es)\n\tdigits := strings.TrimRight(mant[:1]+mant[2:], \"0\")\n\tdecpt := exp + 1\n\tswitch {\n\tcase decpt < -3 || decpt > 14:\n\t\tfrac := digits[1:]\n\t\tif frac == \"\" {\n\t\t\tfrac = \"0\"\n\t\t}\n\t\treturn fmt.Sprintf(\"%s%s.%sE%+d\", sign, digits[:1], frac, exp)\n\tcase decpt <= 0:\n\t\treturn sign + \"0.\" + strings.Repeat(\"0\", -decpt) + digits\n\tcase len(digits) <= decpt:\n\t\treturn sign + digits + strings.Repeat(\"0\", decpt-len(digits))\n\t}\n\treturn sign + digits[:decpt] + \".\" + digits[decpt:]\n}\n\nfunc f2s(f float64) string {\n\ts := floatString(f)\n\tm := reSci.FindStringSubmatch(s)\n\tif m == nil {\n\t\treturn s\n\t}\n\texp, _ := strconv.Atoi(m[5])\n\tsign := \"\"\n\tif m[1] == \"-\" {\n\t\tsign = \"-\"\n\t}\n\tif exp < 0 {\n\t\treturn sign + \"0.\" + strings.Repeat(\"0\", -exp-1) + m[2] + m[4]\n\t}\n\tn := exp + 1\n\tout := m[2] + m[4]\n\tif len(out) < n {\n\t\tout += strings.Repeat(\"0\", n-len(out))\n\t}\n\tif len(out) == n {\n\t\treturn sign + out\n\t}\n\treturn sign + out[:n] + \".\" + out[n:]\n}\n\n// phpRound 等同 PHP 8.4 的 round()（PHP_ROUND_HALF_UP，places >= 0）。\nfunc phpRound(value float64, places int) float64 {\n\tif math.IsInf(value, 0) || math.IsNaN(value) || value == 0 {\n\t\treturn value\n\t}\n\texponent, _ := strconv.ParseFloat(\"1e\"+strconv.Itoa(places), 64) // 超出範圍時為 +Inf\n\ttmp := float64(value * exponent)\n\tif value >= 0 {\n\t\ttmp = math.Floor(tmp)\n\t} else {\n\t\ttmp = math.Ceil(tmp)\n\t}\n\tif math.IsInf(tmp, 0) || math.IsNaN(tmp) || math.Abs(tmp) >= 1e16 {\n\t\treturn value\n\t}\n\tedge := math.Abs((tmp + math.Copysign(0.5, tmp)) / exponent)\n\tif math.Abs(value) >= edge {\n\t\ttmp += math.Copysign(1, tmp)\n\t}\n\tif places < 23 {\n\t\treturn tmp / exponent\n\t}\n\ts := strings.TrimSpace(fmt.Sprintf(\"%15f\", tmp)) + \"e\" + strconv.Itoa(-places)\n\tr, _ := strconv.ParseFloat(s, 64)\n\treturn r\n}\n\n// pow10 等同 PHP 的 10 ** n（整數溢位時轉成 float）。\nfunc pow10(n int) any {\n\tif n == 0 {\n\t\treturn int64(1)\n\t}\n\tmul := func(a, b int64) (int64, bool) { // 兩者皆為正數\n\t\thi, lo := bits.Mul64(uint64(a), uint64(b))\n\t\treturn int64(lo), hi == 0 && lo <= math.MaxInt64\n\t}\n\tl1, l2, i := int64(1), int64(10), n\n\tfor i >= 1 {\n\t\tif i%2 != 0 {\n\t\t\ti--\n\t\t\tp, ok := mul(l1, l2)\n\t\t\tif !ok {\n\t\t\t\treturn float64(float64(l1)*float64(l2)) * powExact(float64(l2), i)\n\t\t\t}\n\t\t\tl1 = p\n\t\t} else {\n\t\t\ti /= 2\n\t\t\tp, ok := mul(l2, l2)\n\t\t\tif !ok {\n\t\t\t\treturn float64(l1) * powExact(float64(float64(l2)*float64(l2)), i)\n\t\t\t}\n\t\t\tl2 = p\n\t\t}\n\t}\n\treturn l1\n}\n\n// powExact 取正確捨入的 base**n（對應 libc 的 pow）。\nfunc powExact(base float64, n int) float64 {\n\tr := new(big.Float).SetPrec(2000).SetInt64(1)\n\tx := big.NewFloat(base)\n\tfor range n {\n\t\tr.Mul(r, x)\n\t\tif f, _ := r.Float64(); math.IsInf(f, 0) {\n\t\t\treturn f\n\t\t}\n\t}\n\tf, _ := r.Float64()\n\treturn f\n}\n\nfunc multiply(value any, p any) any {\n\ta, aok := value.(int64)\n\tb, bok := p.(int64)\n\tif aok && bok {\n\t\tabs := uint64(a)\n\t\tif a < 0 {\n\t\t\tabs = -abs\n\t\t}\n\t\thi, lo := bits.Mul64(abs, uint64(b))\n\t\tif hi == 0 && lo <= math.MaxInt64 {\n\t\t\treturn a * b\n\t\t}\n\t\tif hi == 0 && a < 0 && lo == 1<<63 {\n\t\t\treturn int64(math.MinInt64)\n\t\t}\n\t}\n\treturn toFloat(value) * toFloat(p)\n}\n\nfunc processMask(number, mask string) (string, error) {\n\tvar blocks [][2]int\n\tfor i := 0; i < len(mask); {\n\t\tif mask[i] != '0' {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tj := i\n\t\tfor j < len(mask) && mask[j] == '0' {\n\t\t\tj++\n\t\t}\n\t\tblocks = append(blocks, [2]int{i, j - i})\n\t\ti = j\n\t}\n\tif len(blocks) <= 1 {\n\t\treturn number, nil\n\t}\n\tf, err := strconv.ParseFloat(number, 64)\n\t// \"INF\"、\"NAN\" 在 PHP 不是數值字串\n\tif err != nil || math.IsInf(f, 0) || math.IsNaN(f) {\n\t\treturn \"\", &PHPException{Class: \"TypeError\", Message: \"fmod(): Argument #1 ($num1) must be of type float, string given\"}\n\t}\n\toffset := 0\n\tfor k := len(blocks) - 1; k >= 0; k-- {\n\t\tvar size int\n\t\toffset, size = blocks[k][0], blocks[k][1]\n\t\tdivisor := toFloat(pow10(size))\n\t\tblock := fmt.Sprintf(\"%0*d\", size, int64(math.Mod(f, divisor)))\n\t\tf = math.Floor(f / divisor)\n\t\tmask = mask[:offset] + block + mask[offset+size:]\n\t}\n\tif f > 0 {\n\t\tmask = mask[:offset] + floatString(f) + mask[offset:]\n\t}\n\treturn mask, nil\n}\n\n// maskNumber 是不在小數點分割時的 complexNumberFormatMask。\nfunc maskNumber(x float64, mask string) (string, error) {\n\tsign := \"\"\n\tif x < 0 {\n\t\tsign = \"-\"\n\t}\n\tnumber := f2s(math.Abs(x))\n\tif len(number) < len(mask) {\n\t\tnumber = strings.Repeat(\"0\", len(mask)-len(number)) + number\n\t}\n\tr, err := processMask(number, mask)\n\treturn sign + r, err\n}\n\nfunc complexMask(value any, mask string) (string, error) {\n\tx := toFloat(value)\n\tmasks := strings.Split(mask, \".\")\n\tif len(masks) <= 2 {\n\t\tplaces := 0\n\t\tif len(masks) == 2 {\n\t\t\tplaces = strings.Count(masks[1], \"0\")\n\t\t}\n\t\tx = phpRound(x, places)\n\t}\n\tsign := \"\"\n\tif x < 0 {\n\t\tsign = \"-\"\n\t}\n\tnumber := f2s(math.Abs(x))\n\tintDigits, decDigits, hasPoint := strings.Cut(number, \".\")\n\tif !hasPoint || len(masks) < 2 {\n\t\treturn maskNumber(x, mask)\n\t}\n\tif len(masks) > 2 {\n\t\tcount := len(decDigits)\n\t\tcut := len(masks)\n\t\tfor cut > 0 {\n\t\t\tcut--\n\t\t\tcount -= len(masks[cut])\n\t\t\tif count <= 0 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tmasks = []string{strings.Join(masks[:cut], \".\"), strings.Join(masks[cut:], \".\")}\n\t}\n\tn, _ := strconv.ParseFloat(intDigits, 64)\n\tintegerPart, err := maskNumber(n, masks[0])\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tmsklen := len(masks[1])\n\tif len(decDigits) < msklen {\n\t\tdecDigits += strings.Repeat(\"0\", msklen-len(decDigits))\n\t}\n\tn, _ = strconv.ParseFloat(reverse(decDigits), 64)\n\tdec, err := maskNumber(n, reverse(masks[1]))\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tdec = reverse(dec)\n\tif len(dec) > msklen {\n\t\tdec = dec[:msklen]\n\t}\n\treturn sign + integerPart + \".\" + dec, nil\n}\n\nfunc reverse(s string) string {\n\tb := []byte(s)\n\tfor i, j := 0, len(b)-1; i < j; i, j = i+1, j-1 {\n\t\tb[i], b[j] = b[j], b[i]\n\t}\n\treturn string(b)\n}\n\nfunc straight(value any, format string, matches []string, useThousands bool) (string, error) {\n\tf := toFloat(value)\n\tleft, dec, right := matches[1], matches[2], matches[3]\n\tminWidth := len(left) + len(dec) + len(right)\n\tdecimals := len(right)\n\n\tif useThousands {\n\t\treturn reNumber.ReplaceAllLiteralString(format, numberFormat(f, decimals)), nil\n\t}\n\n\tif reScientific.MatchString(format) {\n\t\ts := fmt.Sprintf(\"%.*E\", min(decimals, 53), phpZero(f))\n\t\t// PHP 的指數不補零\n\t\ti := strings.LastIndexByte(s, 'E')\n\t\texp, _ := strconv.Atoi(s[i+1:])\n\t\ts = fmt.Sprintf(\"%sE%+d\", s[:i], exp)\n\t\treturn fmt.Sprintf(\"%*s\", decimals+3, s), nil\n\t}\n\n\tif reComplex.MatchString(format) || strings.Count(format, \".\") > 1 {\n\t\tif f == math.Floor(f) && strings.Count(format, \".\") == 1 {\n\t\t\t_, after, _ := strings.Cut(format, \".\")\n\t\t\tvalue = multiply(value, pow10(len(after)))\n\t\t}\n\t\tresult, err := complexMask(value, format)\n\t\tif err != nil {\n\t\t\treturn \"\", err\n\t\t}\n\t\tif strings.Contains(result, \"E\") {\n\t\t\tresult = f2s(f)\n\t\t}\n\t\treturn result, nil\n\t}\n\n\ts := fmt.Sprintf(\"%0*.*f\", minWidth, min(decimals, 53), phpZero(phpRound(f, decimals)))\n\treturn reNumber.ReplaceAllLiteralString(format, s), nil\n}\n\n// phpZero：PHP 的 sprintf 不會替 -0.0 加負號。\nfunc phpZero(f float64) float64 {\n\tif f == 0 {\n\t\treturn 0\n\t}\n\treturn f\n}\n\nfunc numberFormat(f float64, decimals int) string {\n\tf = phpRound(f, decimals)\n\ts := strconv.FormatFloat(math.Abs(f), 'f', decimals, 64)\n\tintPart, frac := s, \"\"\n\tif i := strings.IndexByte(s, '.'); i >= 0 {\n\t\tintPart, frac = s[:i], s[i:]\n\t}\n\tvar b strings.Builder\n\tif f < 0 {\n\t\tb.WriteByte('-')\n\t}\n\tfor i := range len(intPart) {\n\t\tif i > 0 && (len(intPart)-i)%3 == 0 {\n\t\t\tb.WriteByte(',')\n\t\t}\n\t\tb.WriteByte(intPart[i])\n\t}\n\tb.WriteString(frac)\n\treturn b.String()\n}\n\n// padValue 以後面有偶數個引號的 '.' 分段，取前兩段決定要補哪一側的空白。\nfunc padValue(value, baseFormat string) string {\n\ts := baseFormat + \".?\"\n\tremaining := strings.Count(s, `\"`)\n\tvar parts []string\n\tstart := 0\n\tfor i := 0; i < len(s) && len(parts) < 2; i++ {\n\t\tswitch s[i] {\n\t\tcase '\"':\n\t\t\tremaining--\n\t\tcase '.':\n\t\t\tif remaining%2 == 0 {\n\t\t\t\tparts = append(parts, s[start:i])\n\t\t\t\tstart = i + 1\n\t\t\t}\n\t\t}\n\t}\n\tparts = append(parts, s[start:], \"\")\n\tpre, post := parts[0], parts[1]\n\n\tlength := len(value)\n\tif strings.Contains(post, \"?\") {\n\t\tvalue = strings.TrimRight(value, \"0. \")\n\t\tvalue += strings.Repeat(\" \", max(0, length-len(value)))\n\t}\n\tif strings.Contains(pre, \"?\") {\n\t\tvalue = strings.TrimLeft(value, \"0, \")\n\t\tvalue = strings.Repeat(\" \", max(0, length-len(value))) + value\n\t}\n\treturn value\n}\n",
+  "solution_sha256": "1fe60de97376d4e0459be518a7cfc31e59452fe8cf3d46a744d3f1dd95a002b1",
+  "private_copy": "13-number-format__baseline__sonnet__1__20261231-105719-b3fd",
+  "grading_error": null,
+  "report": {
+    "task": "13-number-format",
+    "official": true,
+    "solved": false,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 65,
+      "total": 65
+    },
+    "hidden": {
+      "passed": 39,
+      "total": 40
+    },
+    "statuses": {
+      "pass": 104,
+      "mismatch": 1
+    },
+    "failed_behaviors": {
+      "large_value": 1
+    },
+    "failures": [
+      {
+        "set": "hidden",
+        "id": "hid-39",
+        "status": "mismatch",
+        "behavior": "large_value",
+        "note": "整數的千分位不會先變成浮點數",
+        "args": [
+          "8123456789012345671",
+          "\"#,##0\""
+        ],
+        "expected": "\"8,123,456,789,012,345,671\"",
+        "actual": "\"8,123,456,789,012,345,856\"",
+        "detail": null
+      }
+    ]
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "20078b55db6a513d0a01c0abb51cf4c245297c882c1ed0c9a5558a46c2e2233b"
+}

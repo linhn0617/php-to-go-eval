@@ -104,7 +104,7 @@ To run the models yourself, regenerate the answers or run the tests, see the [us
 | `09-parse-path` | yiisoft/strings | escape characters and byte positions |
 | `10-fraction-format` | PhpSpreadsheet | printing and rounding floats |
 
-Sonnet got all 10 of these right, so they cannot show where its limit is. Three longer tasks (190 public and 116 hidden cases) were added. **So far there is only a partial trial**: 7 Sonnet attempts, 4 passed and 3 failed. Each failure got every public case right and missed a single hidden one. The planned 9 attempts are not finished, and the results above do not include them:
+Sonnet got all 10 of these right, so they cannot show where its limit is. Three longer tasks (190 public and 116 hidden cases) were added. **So far there is only a small trial**: 3 Sonnet attempts per task, 9 in all; 4 passed and 5 failed. Each failure got every public case right and missed a single hidden one, always involving very large integers. The results above do not include them:
 
 | Task | From | Easy to get wrong |
 |---|---|---|
