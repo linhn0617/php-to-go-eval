@@ -1,0 +1,31 @@
+{
+  "repo": "PHPOffice/PhpSpreadsheet",
+  "commit": "def352a2654012f85e79c0a77fef1a76d5988a16",
+  "file": "src/PhpSpreadsheet/Style/NumberFormat/NumberFormatter.php",
+  "lines": [
+    10,
+    321
+  ],
+  "url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Style/NumberFormat/NumberFormatter.php#L10-L321",
+  "test_url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/tests/data/Style/NumberFormat.php",
+  "file_context": [
+    "namespace PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat;",
+    "class NumberFormatter extends BaseFormatter"
+  ],
+  "excerpt_sha256": "f04851e3cf339ec6c170d9400cca963f215602283d540189eb80ddd3a08d4ea3",
+  "full_file_sha256": "72e9fe9e5e8bc7415456b49113392ff3ca5cd99a634b2bb09e3157ec4d678761",
+  "dependency": {
+    "file": "src/PhpSpreadsheet/Style/NumberFormat/BaseFormatter.php",
+    "lines": [
+      15,
+      24
+    ],
+    "url": "https://github.com/PHPOffice/PhpSpreadsheet/blob/def352a2654012f85e79c0a77fef1a76d5988a16/src/PhpSpreadsheet/Style/NumberFormat/BaseFormatter.php#L15-L24",
+    "file_context": [
+      "namespace PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat;",
+      "abstract class BaseFormatter"
+    ],
+    "excerpt_sha256": "2fcbeb794c33448081d0bd60fcbbbfb1bce9efb2b376ff87f6f052033d3078f3",
+    "full_file_sha256": "94693bda349d6244474206a0d6fefdda8eb3bfc65e173a3a3197b79b89642755"
+  }
+}

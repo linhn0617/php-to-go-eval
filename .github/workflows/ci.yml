@@ -13,7 +13,7 @@ env:
   PHP_IMAGE: php:8.4.29-cli-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e
 
 jobs:
-  # 題目檔案、洩題檢查、60 份寫錯的實作、評分器的隔離與清理
+  # 題目檔案、洩題檢查、86 份寫錯的實作、評分器的隔離與清理
   test:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
@@ -40,5 +40,9 @@ jobs:
           python-version: "3.12"
       - run: docker pull "$PHP_IMAGE"
       - run: ./oracle/generate.sh
-      - run: git diff --exit-code
+      - name: 產生的檔案要和 repo 裡的逐位元相同，也不能多出沒加進 git 的檔案
+        run: |
+          git status --porcelain
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
       - run: python3 -I oracle/upstream.py check

@@ -3329,5 +3329,3015 @@
     "v": "7"
    }
   }
+ },
+ "11-yaml-inline": {
+  "pub-01": {
+   "return": {
+    "t": "str",
+    "v": ""
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "null"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "int",
+    "v": "12"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "int",
+    "v": "-12"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "int",
+    "v": "12"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "int",
+    "v": "12"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "str",
+    "v": "_12"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "int",
+    "v": "12"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "str",
+    "v": "quoted string"
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "str",
+    "v": "quoted string"
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "float",
+    "v": "1234.0"
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "float",
+    "v": "1230.0"
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "float",
+    "v": "123.4567"
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "int",
+    "v": "1234"
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "int",
+    "v": "1234"
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "str",
+    "v": "0X4D2"
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "int",
+    "v": "1243"
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "int",
+    "v": "1243"
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "float",
+    "v": "INF"
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "float",
+    "v": "INF"
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "float",
+    "v": "INF"
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "float",
+    "v": "INF"
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "float",
+    "v": "-INF"
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "str",
+    "v": "686e444"
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "float",
+    "v": "INF"
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "str",
+    "v": "123456789123456789123456789123456789"
+   }
+  },
+  "pub-29": {
+   "return": {
+    "t": "str",
+    "v": "foo\r\nbar"
+   }
+  },
+  "pub-30": {
+   "return": {
+    "t": "str",
+    "v": "foo#bar"
+   }
+  },
+  "pub-31": {
+   "return": {
+    "t": "str",
+    "v": "foo # bar"
+   }
+  },
+  "pub-32": {
+   "return": {
+    "t": "str",
+    "v": "#cfcfcf"
+   }
+  },
+  "pub-33": {
+   "return": {
+    "t": "str",
+    "v": "::form_base.html.twig"
+   }
+  },
+  "pub-34": {
+   "return": {
+    "t": "str",
+    "v": "y"
+   }
+  },
+  "pub-35": {
+   "return": {
+    "t": "str",
+    "v": "n"
+   }
+  },
+  "pub-36": {
+   "return": {
+    "t": "str",
+    "v": "yes"
+   }
+  },
+  "pub-37": {
+   "return": {
+    "t": "str",
+    "v": "no"
+   }
+  },
+  "pub-38": {
+   "return": {
+    "t": "str",
+    "v": "on"
+   }
+  },
+  "pub-39": {
+   "return": {
+    "t": "str",
+    "v": "off"
+   }
+  },
+  "pub-40": {
+   "return": {
+    "t": "int",
+    "v": "1193702400"
+   }
+  },
+  "pub-41": {
+   "return": {
+    "t": "int",
+    "v": "1193713183"
+   }
+  },
+  "pub-42": {
+   "return": {
+    "t": "int",
+    "v": "1193713183"
+   }
+  },
+  "pub-43": {
+   "return": {
+    "t": "int",
+    "v": "-289429217"
+   }
+  },
+  "pub-44": {
+   "return": {
+    "t": "int",
+    "v": "-7547547617"
+   }
+  },
+  "pub-45": {
+   "return": {
+    "t": "str",
+    "v": "a \"string\" with 'quoted strings inside'"
+   }
+  },
+  "pub-46": {
+   "return": {
+    "t": "str",
+    "v": "a \"string\" with 'quoted strings inside'"
+   }
+  },
+  "pub-47": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "str",
+      "v": "http://urls.are/no/mappings"
+     },
+     {
+      "t": "bool",
+      "v": false
+     },
+     {
+      "t": "null"
+     },
+     {
+      "t": "int",
+      "v": "12"
+     }
+    ]
+   }
+  },
+  "pub-48": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "str",
+      "v": "bar"
+     },
+     {
+      "t": "bool",
+      "v": false
+     },
+     {
+      "t": "null"
+     },
+     {
+      "t": "int",
+      "v": "12"
+     }
+    ]
+   }
+  },
+  "pub-49": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo,bar"
+     },
+     {
+      "t": "str",
+      "v": "foo bar"
+     }
+    ]
+   }
+  },
+  "pub-50": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "bar"
+      },
+      {
+       "t": "str",
+       "v": "foo"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "false"
+      },
+      {
+       "t": "bool",
+       "v": false
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "null"
+      },
+      {
+       "t": "null"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "integer"
+      },
+      {
+       "t": "int",
+       "v": "12"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-51": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "bar"
+      },
+      {
+       "t": "str",
+       "v": "foo"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "false"
+      },
+      {
+       "t": "bool",
+       "v": false
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "null"
+      },
+      {
+       "t": "null"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "integer"
+      },
+      {
+       "t": "int",
+       "v": "12"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-52": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "bar"
+      },
+      {
+       "t": "str",
+       "v": "foo: bar"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-53": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "bar"
+      },
+      {
+       "t": "str",
+       "v": "foo: bar"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-54": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo'"
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "bar\""
+      },
+      {
+       "t": "str",
+       "v": "foo: bar"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-55": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo: "
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "bar: "
+      },
+      {
+       "t": "str",
+       "v": "foo: bar"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-56": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo:bar"
+      },
+      {
+       "t": "str",
+       "v": "baz"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-57": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "str",
+       "v": "bar"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-58": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo bar"
+      },
+      {
+       "t": "str",
+       "v": "baz"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "foo qux"
+      },
+      {
+       "t": "str",
+       "v": "quux"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-59": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "str",
+       "v": ":bar"
+      }
+     ],
+     [
+      {
+       "t": "str",
+       "v": "baz"
+      },
+      {
+       "t": "str",
+       "v": ":qux"
+      }
+     ]
+    ]
+   }
+  },
+  "pub-60": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "bar"
+       },
+       {
+        "t": "str",
+        "v": "foo"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pub-61": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "bar"
+        },
+        {
+         "t": "str",
+         "v": "foo"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-62": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "map",
+       "v": [
+        [
+         {
+          "t": "str",
+          "v": "bar"
+         },
+         {
+          "t": "str",
+          "v": "foo"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "pub-63": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "bar"
+        },
+        {
+         "t": "str",
+         "v": "foo"
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "pub-64": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "map",
+       "v": [
+        [
+         {
+          "t": "str",
+          "v": "bar"
+         },
+         {
+          "t": "str",
+          "v": "foo"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "pub-65": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "foo"
+      },
+      {
+       "t": "list",
+       "v": [
+        {
+         "t": "str",
+         "v": "bar"
+        },
+        {
+         "t": "str",
+         "v": "foo"
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "pub-66": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "bar"
+       },
+       {
+        "t": "str",
+        "v": "foo"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pub-67": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "map",
+         "v": [
+          [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "str",
+            "v": "foo"
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-68": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "bar"
+       },
+       {
+        "t": "list",
+        "v": [
+         {
+          "t": "str",
+          "v": "foo"
+         },
+         {
+          "t": "list",
+          "v": [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "str",
+            "v": "foo"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "str",
+        "v": "foo"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pub-69": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "bar"
+        },
+        {
+         "t": "str",
+         "v": "foo"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "foo"
+          },
+          {
+           "t": "map",
+           "v": [
+            [
+             {
+              "t": "str",
+              "v": "bar"
+             },
+             {
+              "t": "str",
+              "v": "foo"
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "str",
+        "v": "foo"
+       },
+       {
+        "t": "map",
+        "v": [
+         [
+          {
+           "t": "str",
+           "v": "bar"
+          },
+          {
+           "t": "str",
+           "v": "foo"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pub-70": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "int",
+       "v": "0"
+      },
+      {
+       "t": "str",
+       "v": "foo"
+      }
+     ],
+     [
+      {
+       "t": "int",
+       "v": "1"
+      },
+      {
+       "t": "map",
+       "v": [
+        [
+         {
+          "t": "str",
+          "v": "bar"
+         },
+         {
+          "t": "map",
+          "v": [
+           [
+            {
+             "t": "str",
+             "v": "foo"
+            },
+            {
+             "t": "str",
+             "v": "bar"
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "pub-71": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "str",
+      "v": "foo"
+     },
+     {
+      "t": "str",
+      "v": "@foo.baz"
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "%foo%"
+        },
+        {
+         "t": "str",
+         "v": "foo is %foo%"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "bar"
+        },
+        {
+         "t": "str",
+         "v": "%foo%"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "bool",
+      "v": true
+     },
+     {
+      "t": "str",
+      "v": "@service_container"
+     }
+    ]
+   }
+  },
+  "pub-72": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "map",
+         "v": [
+          [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "list",
+            "v": [
+             {
+              "t": "str",
+              "v": "foobar"
+             },
+             {
+              "t": "int",
+              "v": "12"
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-73": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "map",
+         "v": [
+          [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "str",
+            "v": "foobar"
+           }
+          ],
+          [
+           {
+            "t": "str",
+            "v": "baz"
+           },
+           {
+            "t": "bool",
+            "v": false
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-74": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "map",
+         "v": [
+          [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "list",
+            "v": [
+             {
+              "t": "str",
+              "v": "foobar"
+             },
+             {
+              "t": "int",
+              "v": "12"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "str",
+            "v": "baz"
+           },
+           {
+            "t": "bool",
+            "v": true
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-75": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "bar"
+          },
+          {
+           "t": "str",
+           "v": "baz, qux"
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "baz"
+        },
+        {
+         "t": "null"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-76": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "bar"
+          },
+          {
+           "t": "null"
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-77": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "map",
+         "v": [
+          [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "str",
+            "v": "baz, ]"
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "str",
+      "v": "qux"
+     }
+    ]
+   }
+  },
+  "pub-78": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "bar, ]"
+          },
+          {
+           "t": "str",
+           "v": "baz, ]"
+          },
+          {
+           "t": "str",
+           "v": "qux\"quux's"
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-79": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "bar's, baz"
+          },
+          {
+           "t": "str",
+           "v": "qux\", quux"
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-80": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "map",
+           "v": [
+            [
+             {
+              "t": "str",
+              "v": "bar"
+             },
+             {
+              "t": "str",
+              "v": "baz"
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "qux"
+        },
+        {
+         "t": "str",
+         "v": "baz"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-81": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:bar:baz\"qux"
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-82": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": ":bar"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "baz"
+        },
+        {
+         "t": "str",
+         "v": ":qux"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-83": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-84": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-85": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-86": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "str",
+      "v": "baz"
+     }
+    ]
+   }
+  },
+  "pub-87": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "baz"
+        },
+        {
+         "t": "str",
+         "v": "qux"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-88": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "list",
+         "v": [
+          {
+           "t": "str",
+           "v": "bar"
+          },
+          {
+           "t": "str",
+           "v": "baz"
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "str",
+      "v": "qux"
+     }
+    ]
+   }
+  },
+  "pub-89": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "map",
+         "v": [
+          [
+           {
+            "t": "str",
+            "v": "bar"
+           },
+           {
+            "t": "str",
+            "v": "baz"
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "qux"
+        },
+        {
+         "t": "str",
+         "v": "quux"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-90": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-91": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo, bar"
+        },
+        {
+         "t": "str",
+         "v": "baz"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "list",
+      "v": [
+       {
+        "t": "map",
+        "v": [
+         [
+          {
+           "t": "str",
+           "v": "qux"
+          },
+          {
+           "t": "str",
+           "v": "quux"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pub-92": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "foo"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "baz"
+        },
+        {
+         "t": "str",
+         "v": "bar"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-93": {
+   "return": {
+    "t": "map",
+    "v": [
+     [
+      {
+       "t": "str",
+       "v": "uid"
+      },
+      {
+       "t": "str",
+       "b64": "Ju0Yh+uqSXOagJZFTlUt8g=="
+      }
+     ]
+    ]
+   }
+  },
+  "pub-94": {
+   "return": {
+    "t": "float",
+    "v": "NAN"
+   }
+  },
+  "pub-95": {
+   "return": {
+    "t": "float",
+    "v": "NAN"
+   }
+  },
+  "pub-96": {
+   "return": {
+    "t": "float",
+    "v": "NAN"
+   }
+  },
+  "pub-97": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Unexpected characters near \"0\""
+    }
+   }
+  },
+  "pub-98": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Found unknown escape character \"\\V\"."
+    }
+   }
+  },
+  "pub-99": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Colons must be followed by a space or an indication character (i.e. \" \", \",\", \"[\", \"]\", \"{\", \"}\")"
+    }
+   }
+  },
+  "pub-100": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Unexpected characters ( b]) at line 1 (near \"['a' b]\")."
+    }
+   }
+  },
+  "pub-101": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "A reference must contain at least one character at line 1."
+    }
+   }
+  },
+  "pub-102": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "A reference must contain at least one character at line 1."
+    }
+   }
+  },
+  "pub-103": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Malformed inline YAML string: \"{this, is not, supported}\" at line 1."
+    }
+   }
+  },
+  "pub-104": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Malformed inline YAML string: \"{foo, bar: baz}\" at line 1."
+    }
+   }
+  },
+  "pub-105": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Malformed inline YAML string: \"[{foo}, {bar: baz}]\" at line 1."
+    }
+   }
+  },
+  "pub-106": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Complex mappings are not supported at line 1 (near \"{? foo: bar}\")."
+    }
+   }
+  },
+  "pub-107": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Complex mappings are not supported at line 1 (near \"{[foo]: bar}\")."
+    }
+   }
+  },
+  "pub-108": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Complex mappings are not supported at line 1 (near \"{&a {foo: bar}: baz}\")."
+    }
+   }
+  },
+  "pub-109": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Malformed inline YAML string: \"[&:\""
+    }
+   }
+  },
+  "pub-110": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Malformed inline YAML string: \"{foo: &bar\""
+    }
+   }
+  },
+  "pub-111": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Malformed inline YAML string: \"{&foo\""
+    }
+   }
+  },
+  "pub-112": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Missing mapping key"
+    }
+   }
+  },
+  "pub-113": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Implicit casting of incompatible mapping keys to strings is not supported. Quote your evaluable mapping keys instead"
+    }
+   }
+  },
+  "pub-114": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Unexpected end of line, expected one of \",}\n\" at line 1 (near \"{abc: 'def'\")."
+    }
+   }
+  },
+  "pub-115": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "YAML merge keys used with a scalar value instead of an array"
+    }
+   }
+  },
+  "pub-116": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Merge items must be arrays"
+    }
+   }
+  },
+  "pub-117": {
+   "throw": {
+    "class": "Symfony\\Component\\Yaml\\Exception\\ParseException",
+    "message_part": {
+     "t": "str",
+     "v": "Non-string keys are not supported"
+    }
+   }
+  }
+ },
+ "12-multisort": {
+  "pub-01": {
+   "return": {
+    "t": "list",
+    "v": []
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "3"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "c"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "3"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "A"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "B"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "4"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "3"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "A"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "3"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "B"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "4"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "3"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "c"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "list",
+    "v": [
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "map",
+      "v": [
+       [
+        {
+         "t": "str",
+         "v": "name"
+        },
+        {
+         "t": "str",
+         "v": "b"
+        }
+       ],
+       [
+        {
+         "t": "str",
+         "v": "age"
+        },
+        {
+         "t": "int",
+         "v": "3"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "pub-08": {
+   "throw": {
+    "class": "InvalidArgumentException",
+    "message": {
+     "t": "str",
+     "v": "The length of $direction parameter must be the same as that of $keys."
+    }
+   }
+  }
+ },
+ "13-number-format": {
+  "pub-01": {
+   "return": {
+    "t": "str",
+    "v": "0.0"
+   }
+  },
+  "pub-02": {
+   "return": {
+    "t": "str",
+    "v": "0"
+   }
+  },
+  "pub-03": {
+   "return": {
+    "t": "str",
+    "v": "0.0"
+   }
+  },
+  "pub-04": {
+   "return": {
+    "t": "str",
+    "v": "0"
+   }
+  },
+  "pub-05": {
+   "return": {
+    "t": "str",
+    "v": "000"
+   }
+  },
+  "pub-06": {
+   "return": {
+    "t": "str",
+    "v": "12.00"
+   }
+  },
+  "pub-07": {
+   "return": {
+    "t": "str",
+    "v": "0.1"
+   }
+  },
+  "pub-08": {
+   "return": {
+    "t": "str",
+    "v": "0"
+   }
+  },
+  "pub-09": {
+   "return": {
+    "t": "str",
+    "v": "5.556"
+   }
+  },
+  "pub-10": {
+   "return": {
+    "t": "str",
+    "v": "5.556"
+   }
+  },
+  "pub-11": {
+   "return": {
+    "t": "str",
+    "v": "5.556"
+   }
+  },
+  "pub-12": {
+   "return": {
+    "t": "str",
+    "v": "5.556"
+   }
+  },
+  "pub-13": {
+   "return": {
+    "t": "str",
+    "v": "5.5555"
+   }
+  },
+  "pub-14": {
+   "return": {
+    "t": "str",
+    "v": "12,345.68"
+   }
+  },
+  "pub-15": {
+   "return": {
+    "t": "str",
+    "v": "12,345.679"
+   }
+  },
+  "pub-16": {
+   "return": {
+    "t": "str",
+    "v": "12.34 kg"
+   }
+  },
+  "pub-17": {
+   "return": {
+    "t": "str",
+    "v": "kg 12.34"
+   }
+  },
+  "pub-18": {
+   "return": {
+    "t": "str",
+    "v": "£ 12,345.68"
+   }
+  },
+  "pub-19": {
+   "return": {
+    "t": "str",
+    "v": "$ 12,345.679"
+   }
+  },
+  "pub-20": {
+   "return": {
+    "t": "str",
+    "v": "5.68"
+   }
+  },
+  "pub-21": {
+   "return": {
+    "t": "str",
+    "v": "12,000"
+   }
+  },
+  "pub-22": {
+   "return": {
+    "t": "str",
+    "v": "12"
+   }
+  },
+  "pub-23": {
+   "return": {
+    "t": "str",
+    "v": "12.2"
+   }
+  },
+  "pub-24": {
+   "return": {
+    "t": "str",
+    "v": "(001) 2-3456-789"
+   }
+  },
+  "pub-25": {
+   "return": {
+    "t": "str",
+    "v": "0 (+00) 0123 45 67 89"
+   }
+  },
+  "pub-26": {
+   "return": {
+    "t": "str",
+    "v": "002-01-0035-7"
+   }
+  },
+  "pub-27": {
+   "return": {
+    "t": "str",
+    "v": "002-01-00.35-7"
+   }
+  },
+  "pub-28": {
+   "return": {
+    "t": "str",
+    "v": "12345:67:89"
+   }
+  },
+  "pub-29": {
+   "return": {
+    "t": "str",
+    "v": "-12345:67:89"
+   }
+  },
+  "pub-30": {
+   "return": {
+    "t": "str",
+    "v": "12345:67.89"
+   }
+  },
+  "pub-31": {
+   "return": {
+    "t": "str",
+    "v": "-12345:67.89"
+   }
+  },
+  "pub-32": {
+   "return": {
+    "t": "str",
+    "v": "0 000.0"
+   }
+  },
+  "pub-33": {
+   "return": {
+    "t": "str",
+    "v": "-0 000.000027"
+   }
+  },
+  "pub-34": {
+   "return": {
+    "t": "str",
+    "v": "-0 000.000040"
+   }
+  },
+  "pub-35": {
+   "return": {
+    "t": "str",
+    "v": "920000000000000 000.0"
+   }
+  },
+  "pub-36": {
+   "return": {
+    "t": "str",
+    "v": "1000000000000000000"
+   }
+  },
+  "pub-37": {
+   "return": {
+    "t": "str",
+    "v": "4300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "pub-38": {
+   "return": {
+    "t": "str",
+    "v": "000 0.000 01"
+   }
+  },
+  "pub-39": {
+   "return": {
+    "t": "str",
+    "v": "000 0.000 02"
+   }
+  },
+  "pub-40": {
+   "return": {
+    "t": "str",
+    "v": "009 8"
+   }
+  },
+  "pub-41": {
+   "return": {
+    "t": "str",
+    "v": "009 7.2"
+   }
+  },
+  "pub-42": {
+   "return": {
+    "t": "str",
+    "v": "009 7"
+   }
+  },
+  "pub-43": {
+   "return": {
+    "t": "str",
+    "v": "009 7.1"
+   }
+  },
+  "pub-44": {
+   "return": {
+    "t": "str",
+    "v": "000 0.000 00"
+   }
+  },
+  "pub-45": {
+   "return": {
+    "t": "str",
+    "v": "000 0.000 00"
+   }
+  },
+  "pub-46": {
+   "return": {
+    "t": "str",
+    "v": "-1.2E+4"
+   }
+  },
+  "pub-47": {
+   "return": {
+    "t": "str",
+    "v": "-1.23E+4"
+   }
+  },
+  "pub-48": {
+   "return": {
+    "t": "str",
+    "v": "-1.235E+4"
+   }
+  },
+  "pub-49": {
+   "return": {
+    "t": "str",
+    "v": "Product SKU #12345"
+   }
+  },
+  "pub-50": {
+   "return": {
+    "t": "str",
+    "v": "Product SKU #12-345"
+   }
+  },
+  "pub-51": {
+   "return": {
+    "t": "str",
+    "v": "0"
+   }
+  },
+  "pub-52": {
+   "return": {
+    "t": "str",
+    "v": "0.12"
+   }
+  },
+  "pub-53": {
+   "return": {
+    "t": "str",
+    "v": "12k"
+   }
+  },
+  "pub-54": {
+   "return": {
+    "t": "str",
+    "v": "1,025.13"
+   }
+  },
+  "pub-55": {
+   "return": {
+    "t": "str",
+    "v": ".05"
+   }
+  },
+  "pub-56": {
+   "return": {
+    "t": "str",
+    "v": "50.05"
+   }
+  },
+  "pub-57": {
+   "return": {
+    "t": "str",
+    "v": "555.50"
+   }
+  },
+  "pub-58": {
+   "return": {
+    "t": "str",
+    "v": ".56"
+   }
+  },
+  "pub-59": {
+   "return": {
+    "t": "str",
+    "v": " 44.398"
+   }
+  },
+  "pub-60": {
+   "return": {
+    "t": "str",
+    "v": "102.65 "
+   }
+  },
+  "pub-61": {
+   "return": {
+    "t": "str",
+    "v": "  2.8  "
+   }
+  },
+  "pub-62": {
+   "return": {
+    "t": "str",
+    "v": "  3"
+   }
+  },
+  "pub-63": {
+   "return": {
+    "t": "str",
+    "v": "12,345"
+   }
+  },
+  "pub-64": {
+   "return": {
+    "t": "str",
+    "v": "123"
+   }
+  },
+  "pub-65": {
+   "return": {
+    "t": "str",
+    "v": "$.50"
+   }
+  }
  }
 }

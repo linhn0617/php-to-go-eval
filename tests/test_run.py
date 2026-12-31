@@ -360,7 +360,7 @@ class Invalid(Case):
                 with self.subTest(path.parent.name):
                     self.assertIn("saw_answers", codes)
             count += 1
-        self.assertEqual(count, 70)
+        self.assertEqual(count, 99)
 
     def test_code_without_the_comments_is_noticed_too(self):
         for path in sorted((ROOT / "references").glob("*/*/solution.go")):

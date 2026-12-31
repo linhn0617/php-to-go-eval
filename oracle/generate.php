@@ -54,6 +54,64 @@ const TASKS = [
         'before' => 'namespace PhpOffice\PhpSpreadsheet\Style\NumberFormat; class FractionFormatter extends BaseFormatter {',
         'call' => ['PhpOffice\PhpSpreadsheet\Style\NumberFormat\FractionFormatter', 'format'],
     ],
+    '11-yaml-inline' => [
+        // dependency.php 是三個完整的類別，自帶命名空間與外殼。這裡補上它們用到、但沒有節錄的部分：
+        // Parser 的兩個常數與 preg_match、Yaml 的常數照抄上游；其餘是空殼（不帶旗標時不會建立 TaggedValue）。
+        'dependency' => <<<'PHP'
+            namespace Symfony\Component\Yaml\Tag; final class TaggedValue {}
+            namespace Symfony\Component\Yaml\Exception; class RuntimeException extends \RuntimeException {}
+            namespace Symfony\Component\Yaml;
+            use Symfony\Component\Yaml\Exception\ParseException;
+            class Yaml {
+                public const PARSE_EXCEPTION_ON_INVALID_TYPE = 2;
+                public const PARSE_OBJECT = 4;
+                public const PARSE_OBJECT_FOR_MAP = 8;
+                public const PARSE_DATETIME = 32;
+                public const PARSE_CONSTANT = 256;
+                public const PARSE_CUSTOM_TAGS = 512;
+            }
+            class Parser {
+                public const DEFAULT_MAX_NESTING_LEVEL = 128;
+                public const DEFAULT_MAX_ALIASES_FOR_COLLECTIONS = 128;
+                public static function preg_match(string $pattern, string $subject, ?array &$matches = null, int $flags = 0, int $offset = 0): int
+                {
+                    if (false === $ret = preg_match($pattern, $subject, $matches, $flags, $offset)) {
+                        throw new ParseException(preg_last_error_msg());
+                    }
+
+                    return $ret;
+                }
+            }
+            PHP,
+        'whole_classes' => true,
+        'before' => 'namespace Symfony\Component\Yaml; use Symfony\Component\Yaml\Exception\ParseException; use Symfony\Component\Yaml\Tag\TaggedValue; class Inline {',
+        // 上游測試的 setUp()：行號從 0 起算，所以例外訊息寫的是第 1 行。
+        'init' => ['Symfony\Component\Yaml\Inline', 'initialize', [0, 0]],
+        'call' => ['Symfony\Component\Yaml\Inline', 'parse'],
+    ],
+    '12-multisort' => [
+        'dependency' => 'declare(strict_types=1); namespace Yiisoft\Arrays; use Closure; use Throwable; final class ArrayHelper {',
+        'before' => 'declare(strict_types=1); namespace Yiisoft\Arrays; use Closure; use InvalidArgumentException; use function array_multisort; use function count; use function is_array; use const SORT_ASC; use const SORT_NUMERIC; use const SORT_REGULAR; final class ArraySorter {',
+        // 原函式直接改第一個參數、沒有回傳值；這裡回傳改過的陣列。
+        'by_reference' => true,
+        'call' => ['Yiisoft\Arrays\ArraySorter', 'multisort'],
+    ],
+    '13-number-format' => [
+        // StringHelper 的三個方法回傳沒有設定過地區時的預設值；FractionFormatter 只在格式含 / 時用到，這一題不會。
+        'dependency' => <<<'PHP'
+            namespace PhpOffice\PhpSpreadsheet\Shared; class StringHelper {
+                public static function getDecimalSeparator(): string { return '.'; }
+                public static function getThousandsSeparator(): string { return ','; }
+                public static function getCurrencyCode(): string { return '$'; }
+            }
+            namespace PhpOffice\PhpSpreadsheet\Style; class NumberFormat { const FORMAT_GENERAL = 'General'; }
+            namespace PhpOffice\PhpSpreadsheet\Style\NumberFormat;
+            use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
+            abstract class BaseFormatter {
+            PHP,
+        'before' => 'namespace PhpOffice\PhpSpreadsheet\Style\NumberFormat; use PhpOffice\PhpSpreadsheet\Shared\StringHelper; use PhpOffice\PhpSpreadsheet\Style\NumberFormat; class NumberFormatter extends BaseFormatter {',
+        'call' => ['PhpOffice\PhpSpreadsheet\Style\NumberFormat\NumberFormatter', 'format'],
+    ],
 ];
 
 function decode(array $value): mixed
@@ -120,13 +178,19 @@ function encode(mixed $value): array
 $spec = TASKS[$task];
 $dependencyFile = isset($spec['dependency']) ? dirname($sourceFile) . '/dependency.php' : null;
 if ($dependencyFile !== null) {
-    eval($spec['dependency'] . "\n" . file_get_contents($dependencyFile) . "\n}");
+    eval($spec['dependency'] . "\n" . file_get_contents($dependencyFile) . (isset($spec['whole_classes']) ? '' : "\n}"));
 }
 eval($spec['before'] . "\n" . file_get_contents($sourceFile) . "\n}");
 
 $call = isset($spec['instance'])
     ? static fn (string $method, mixed ...$rest): mixed => (new $spec['instance']())->$method(...$rest)
     : $spec['call'];
+if (isset($spec['by_reference'])) {
+    $call = static function (mixed $value, mixed ...$rest) use ($call): mixed {
+        $call($value, ...$rest);
+        return $value;
+    };
+}
 
 $diagnostics = [];
 set_error_handler(static function (int $level, string $message) use (&$diagnostics): bool {
@@ -136,6 +200,10 @@ set_error_handler(static function (int $level, string $message) use (&$diagnosti
 
 $results = [];
 foreach (json_decode(file_get_contents($casesFile), true, 512, JSON_THROW_ON_ERROR)['cases'] as $case) {
+    if (isset($spec['init'])) {
+        [$class, $method, $initial] = $spec['init'];
+        $class::$method(...$initial);
+    }
     $diagnostics = [];
     $args = array_map(decode(...), $case['args']);
     try {

@@ -8,6 +8,8 @@
 下載的檔案只當文字讀取，這支程式不執行任何 PHP。
 """
 import argparse
+import base64
+import calendar
 import hashlib
 import json
 import re
@@ -24,10 +26,11 @@ YII = ("yiisoft/strings", "c0c1362e16c178fcd4ee0d48cc8b8039dce99f37")
 HTTP = ("symfony/http-foundation", "7c90173051051338c49bc6bfb900b3862f6c1a6f")
 YII_ARRAYS = ("yiisoft/arrays", "5856bd14bdf408df21112666c2ff3b3e72a64086")
 SHEET = ("PHPOffice/PhpSpreadsheet", "def352a2654012f85e79c0a77fef1a76d5988a16")
+YAML = ("symfony/yaml", "fa430197397517102e6b2d70bcddf4286767b71e")
 NETTE = ("nette/utils", "a3f9e75b5f669d6fa509343d14b450a66212c7a6")
 
 # lines 是一段 (起, 迄)，或同一檔案的好幾段；好幾段時在 original.php 裡依序用一個空行隔開。
-# dependency 是另一個檔案裡、函式實際會呼叫到的部分，存成 dependency.php。
+# dependency 是另一個檔案裡、函式實際會呼叫到的部分，存成 dependency.php；好幾個檔案時是一個 list，依序用一個空行隔開。
 TASKS = {
     "01-compare-rules": {
         "repo": CODEIGNITER, "file": "system/Validation/Rules.php", "lines": [(83, 104), (140, 149), (225, 246)],
@@ -92,6 +95,41 @@ TASKS = {
         },
         "test": "tests/data/Style/NumberFormatFractions.php", "license": "LICENSE",
     },
+    "11-yaml-inline": {
+        "repo": YAML, "file": "Inline.php", "lines": [(27, 107), (284, 1178)],
+        "context": ["namespace Symfony\\Component\\Yaml;", "use Symfony\\Component\\Yaml\\Exception\\ParseException;",
+                    "use Symfony\\Component\\Yaml\\Tag\\TaggedValue;", "class Inline"],
+        # 三個檔案都從 namespace 那一行取到檔尾，連同類別的宣告。
+        "dependency": [
+            {"file": "Exception/ParseException.php", "lines": (12, 121),
+             "context": ["namespace Symfony\\Component\\Yaml\\Exception;", "class ParseException extends RuntimeException"]},
+            {"file": "Unescaper.php", "lines": (12, 116),
+             "context": ["namespace Symfony\\Component\\Yaml;", "class Unescaper"]},
+            {"file": "ParserState.php", "lines": (12, 87),
+             "context": ["namespace Symfony\\Component\\Yaml;", "final class ParserState"]},
+        ],
+        "test": "Tests/InlineTest.php", "license": "LICENSE",
+    },
+    "12-multisort": {
+        "repo": YII_ARRAYS, "file": "src/ArraySorter.php", "lines": (60, 105),
+        "context": ["declare(strict_types=1);", "namespace Yiisoft\\Arrays;", "use InvalidArgumentException;", "use function array_multisort;",
+                    "final class ArraySorter"],
+        "dependency": {
+            "file": "src/ArrayHelper.php", "lines": [(210, 234), (782, 796), (1278, 1305), (1425, 1429)],
+            "context": ["declare(strict_types=1);", "namespace Yiisoft\\Arrays;", "final class ArrayHelper"],
+        },
+        "test": "tests/ArraySorterTest.php", "license": "LICENSE.md",
+    },
+    "13-number-format": {
+        "repo": SHEET, "file": "src/PhpSpreadsheet/Style/NumberFormat/NumberFormatter.php", "lines": (10, 321),
+        "context": ["namespace PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat;",
+                    "class NumberFormatter extends BaseFormatter"],
+        "dependency": {
+            "file": "src/PhpSpreadsheet/Style/NumberFormat/BaseFormatter.php", "lines": (15, 24),
+            "context": ["namespace PhpOffice\\PhpSpreadsheet\\Style\\NumberFormat;", "abstract class BaseFormatter"],
+        },
+        "test": "tests/data/Style/NumberFormat.php", "license": "LICENSE",
+    },
 }
 
 
@@ -119,8 +157,10 @@ class Source:
 TOKEN = re.compile(r"""
     (?P<skip>\s+|//[^\n]*)
   | '(?P<sq>(?:[^'\\]|\\.)*)'
-  | "(?P<dq>(?:[^"\\$]|\\t)*)"
-  | (?P<float>-?\d+\.\d+)
+  | "(?P<dq>(?:[^"\\$]|\\[trn"\\])*)"
+  | hex2bin\('(?P<hex>(?:[0-9a-f]{2})*)'\)
+  | (?P<inf>-?INF)
+  | (?P<float>-?\d+(?:\.\d+(?:e[+-]?\d+)?|e[+-]?\d+))
   | (?P<int>-?\d+)
   | (?P<word>null|true|false)
   | (?P<punct>=>|\[|\]|,)
@@ -139,8 +179,13 @@ def php_literal(text):
         if kind == "sq":
             # 單引號字串只有 \\ 與 \' 兩種跳脫，其他反斜線照留。
             tokens.append(("val", {"t": "str", "v": re.sub(r"\\([\\'])", r"\1", m["sq"])}))
-        elif kind == "dq":  # 測試資料裡只用到 \t 這一種跳脫，其他一律在比對 TOKEN 時就報錯
-            tokens.append(("val", {"t": "str", "v": m["dq"].replace("\\t", "\t")}))
+        elif kind == "dq":  # 測試資料裡只用到這幾種跳脫，其他一律在比對 TOKEN 時就報錯
+            tokens.append(("val", {"t": "str", "v": re.sub(
+                r"\\(.)", lambda e: {"t": "\t", "r": "\r", "n": "\n"}.get(e[1], e[1]), m["dq"])}))
+        elif kind == "hex":
+            tokens.append(("val", {"t": "str", "b64": base64.b64encode(bytes.fromhex(m["hex"])).decode()}))
+        elif kind == "inf":
+            tokens.append(("val", {"t": "float", "v": m["inf"]}))
         elif kind in ("int", "float"):
             tokens.append(("val", {"t": kind, "v": m[kind]}))
         elif kind == "word":
@@ -266,6 +311,119 @@ def merge_cases(test):
     return rows
 
 
+def yaml_cases(test):
+    """不帶旗標、只傳一個字串給 Inline::parse 的測試：資料表、NaN，以及固定寫法的例外測試。"""
+    def swap(text, pattern, replacement, count=1):
+        text, found = re.subn(pattern, replacement, text)
+        if found != count:
+            raise ValueError(f"{pattern}: {found} matches")
+        return text
+
+    # 資料表裡的運算式換成等值的字面值。每一種都算次數，上游改了就會報錯。
+    start = test.index("function getTestsForParse(")
+    end = test.index("\n    }\n", start)
+    rows = test[start:end]
+    rows = swap(rows, r"\\PHP_INT_SIZE === 4 \? '-7547547617' : ", "")
+    rows = swap(rows, r"gmmktime\((\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\)", lambda m: str(calendar.timegm(
+        tuple(int(m[k]) for k in (6, 4, 5, 1, 2, 3)))), 5)
+    rows = swap(rows, r"'\.str_repeat\('bar:', 150\)\.'", "bar:" * 150)
+    rows = swap(rows, r"str_repeat\('bar:', 150\)\.'", "'" + "bar:" * 150)
+    rows = swap(rows, r", -log\(0\)\]", ", INF]")
+    rows = swap(rows, r", log\(0\)\]", ", -INF]")
+    rows = swap(rows, r", \\INF\]", ", INF]", 3)
+    rows = swap(rows, r", 646e444\]", ", INF]")
+    rows = swap(rows, r", 12\.30e\+02\]", ", 1230.0]")
+    rows = swap(rows, r", 0x4D2\]", ", 1234]", 2)
+    rows = swap(rows, r", 0o2333\]", ", 1243]", 2)
+    test = test[:start] + rows + test[end:]
+    cases = [(n, [r[0]], {"return": r[1]}) for n, r in table(test, "getTestsForParse")]
+
+    start = test.index("function getNanRepresentations(")
+    for m in re.compile(r"        yield \[('[^']*')\];").finditer(test, start, test.index("\n    }\n", start)):
+        cases.append((test.count("\n", 0, m.start()) + 1, [php_literal(m[1])], {"return": {"t": "float", "v": "NAN"}}))
+
+    # expectExceptionMessage 只要求訊息包含這一段，所以標成 message_part。
+    thrown = re.compile(rf"        \$this->expectException\(ParseException::class\);\n"
+                        rf"        \$this->expectExceptionMessage\(({STRING})\);\n\n?"
+                        rf"        Inline::parse\(({STRING})\);\n    }}")
+    for m in thrown.finditer(test):
+        cases.append((test.count("\n", 0, m.start(2)) + 1, [php_literal(m[2])], {"throw": {
+            "class": "Symfony\\Component\\Yaml\\Exception\\ParseException", "message_part": php_literal(m[1])}}))
+    if len(cases) != 117:
+        raise ValueError(f"expected 117 YAML cases, found {len(cases)}")
+    return cases
+
+
+SORT = {"SORT_REGULAR": 0, "SORT_NUMERIC": 1, "SORT_STRING": 2, "SORT_DESC": 3, "SORT_ASC": 4, "SORT_NATURAL": 6,
+        "SORT_FLAG_CASE": 8}
+
+
+def sort_cases(test):
+    """ArraySorterTest 裡資料是陣列、鍵是字串的呼叫，常數換成數值。物件與 Closure 的測試不收。"""
+    def flags(text):
+        text = re.sub(r"SORT_\w+(?: \| SORT_\w+)*", lambda m: str(sum(SORT[x] for x in m[0].split(" | "))), text)
+        return php_literal(f"[{text}]")["v"]
+
+    defaults = [i(SORT["SORT_ASC"]), i(SORT["SORT_REGULAR"])]
+    rows = []
+    call = re.compile(r"ArraySorter::multisort\(\$(\w+), (.+)\);")
+    for name in ("testMultisort", "testMultisortUseSort"):
+        begin = test.index(f"function {name}(")
+        body = test[begin:test.index("\n    }\n", begin)]
+        for m in call.finditer(body):
+            start = body.rindex(f"${m[1]} = [", 0, m.start())
+            data = php_literal(body[start + len(m[1]) + 4:body.index(";\n", start)])
+            wanted = m[2]
+            if "$orders" in wanted:
+                start = body.rindex("$orders = [", 0, m.start())
+                pairs = re.findall(r"'(\w+)' => (SORT_\w+)", body[start:body.index("];", start)])
+                wanted = f"[{', '.join(repr(k) for k, _ in pairs)}], [{', '.join(v for _, v in pairs)}]"
+            args = flags(wanted)
+            # 測試逐列 assertEquals；空陣列那一筆直接比整個結果。同一個 $array 連續排兩次時，第二次的輸入是第一次的結果。
+            after = body[m.end():]
+            after = after[:after.index("ArraySorter::")] if "ArraySorter::" in after else after
+            expected = [php_literal(e) for e in re.findall(r"assertEquals\((\[.*\]), \$array\[\d\]\);", after)]
+            if len(expected) != len(data["v"]):
+                raise ValueError(f"{name}: {len(expected)} assertions for {len(data['v'])} rows")
+            previous = rows[-1] if rows and rows[-1][3] == (name, start) else None
+            rows.append((test.count("\n", 0, begin + m.start()) + 1,
+                         [previous[2]["return"] if previous else data, *args, *defaults[len(args) - 1:]],
+                         {"return": {"t": "list", "v": expected}}, (name, start)))
+    begin = test.index("function testMultisortInvalidArgumentExceptionDirection(")
+    m = call.search(test, begin)
+    message = re.compile(rf"expectExceptionMessage\(({STRING})\)").search(test, begin)
+    rows.append((test.count("\n", 0, m.start()) + 1,
+                 [php_literal("['foo' => 'bar']"), *flags(m[2]), defaults[1]],
+                 {"throw": {"class": "InvalidArgumentException", "message": php_literal(message[1])}}, None))
+    if len(rows) != 8:
+        raise ValueError(f"expected 8 sort cases, found {len(rows)}")
+    return [row[:3] for row in rows]
+
+
+def number_cases(source):
+    """上游的資料表是給外層的 Formatter::toFormattedString 用的。只取外層會原封不動轉給 NumberFormatter::format 的列。
+
+    外層會先處理分段（;）、百分比、日期字元、文字（@）、底線、反斜線、顏色，以及引號裡的小數點；用到這些的都不收。
+    數值寫成字串、格式寫成常數的列也不收。預期結果用 str_repeat 補零的，先展開成一般字串。
+    """
+    source = re.sub(r"' \. str_repeat\('0', (\d+)\)(?: \. '|(?=,))",
+                    lambda m: "0" * int(m[1]) + ("" if m[0].endswith("'") else "'"), source)
+    row = re.compile(rf"^    (?:'[^'\n]*' => )?\[\s*({STRING}),\s*(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?),\s*('(?:[^'\\]|\\.)*'),?\s*(?://[^\n]*\s*)?\],", re.M)
+    cases, seen = [], set()
+    for m in row.finditer(source):
+        result, value, pattern = (php_literal(m[k]) for k in (1, 2, 3))
+        text = pattern["v"]
+        bare = re.sub(r'"[^"]*"', "", text)
+        plain = (not re.search(r"[;%@_\\/]|\"[^\"]*\.[^\"]*\"", text) and not re.search(r"\[(?!\$)|\[\$-", text)
+                 and not re.search(r"[hmsdy](?![^\[]*\])", bare, re.I) and re.search(r"[0#?]", bare))
+        if plain and (value["v"], text) not in seen:
+            seen.add((value["v"], text))
+            cases.append((source.count("\n", 0, m.start()) + 1, [value, pattern], {"return": result}))
+    if len(cases) != 65:
+        raise ValueError(f"expected 65 number cases, found {len(cases)}")
+    return cases
+
+
 def line_of(source, snippet):
     if source.count(snippet) != 1:
         raise ValueError(f"expected exactly one {snippet!r}")
@@ -319,6 +477,12 @@ def public_cases(task, test):
                    for n, r in table(test, name + "WithInvalidStrings")])
     if task == "06-array-merge":
         return merge_cases(test)
+    if task == "11-yaml-inline":
+        return yaml_cases(test)
+    if task == "12-multisort":
+        return sort_cases(test)
+    if task == "13-number-format":
+        return number_cases(test)
     if task == "08-header-split":
         return [(n, r[1:], {"return": r[0]}) for n, r in table(test, "provideHeaderToSplit")]
     if task == "10-fraction-format":
@@ -373,15 +537,20 @@ def build(source):
             "full_file_sha256": hashlib.sha256(full).hexdigest(),
         }
         if "dependency" in spec:
-            other = spec["dependency"]
-            other_full, other_excerpt, other_urls = excerpt_of(source, spec["repo"], other)
-            files[f"tasks/{task}/dependency.php"] = other_excerpt
-            meta["dependency"] = {
-                "file": other["file"], "lines": other["lines"], "url": other_urls[0],
-                "file_context": other["context"],
-                "excerpt_sha256": hashlib.sha256(other_excerpt).hexdigest(),
-                "full_file_sha256": hashlib.sha256(other_full).hexdigest(),
-            }
+            single = isinstance(spec["dependency"], dict)
+            parts, notes = [], []
+            for other in [spec["dependency"]] if single else spec["dependency"]:
+                other_full, other_excerpt, other_urls = excerpt_of(source, spec["repo"], other)
+                parts.append(other_excerpt)
+                notes.append({
+                    "file": other["file"], "lines": other["lines"],
+                    "url": other_urls if isinstance(other["lines"], list) else other_urls[0],
+                    "file_context": other["context"],
+                    "excerpt_sha256": hashlib.sha256(other_excerpt).hexdigest(),
+                    "full_file_sha256": hashlib.sha256(other_full).hexdigest(),
+                })
+            files[f"tasks/{task}/dependency.php"] = b"\n".join(parts)
+            meta["dependency"] = notes[0] if single else notes
         cases, asserted = [], {}
         for n, (line, args, outcome) in enumerate(public_cases(task, test), 1):
             case_id = f"pub-{n:02d}"
@@ -406,6 +575,7 @@ def main():
     for name, data in build(Source(options.dir, options.save)).items():
         path = ROOT / name
         if options.action == "write":
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
             print("wrote", name)
         elif path.exists() and path.read_bytes() == data:

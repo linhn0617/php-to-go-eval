@@ -1,0 +1,54 @@
+{
+  "repo": "yiisoft/arrays",
+  "commit": "5856bd14bdf408df21112666c2ff3b3e72a64086",
+  "file": "src/ArraySorter.php",
+  "lines": [
+    60,
+    105
+  ],
+  "url": "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArraySorter.php#L60-L105",
+  "test_url": "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/tests/ArraySorterTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace Yiisoft\\Arrays;",
+    "use InvalidArgumentException;",
+    "use function array_multisort;",
+    "final class ArraySorter"
+  ],
+  "excerpt_sha256": "09806acd816d365025b7fd79aa24fa8582b61fc765580d10ded647ec8cac2aa8",
+  "full_file_sha256": "552bacafe53af8bde31ec178ca19c45d5728d18a1e1a0726be264a791de1e94c",
+  "dependency": {
+    "file": "src/ArrayHelper.php",
+    "lines": [
+      [
+        210,
+        234
+      ],
+      [
+        782,
+        796
+      ],
+      [
+        1278,
+        1305
+      ],
+      [
+        1425,
+        1429
+      ]
+    ],
+    "url": [
+      "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArrayHelper.php#L210-L234",
+      "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArrayHelper.php#L782-L796",
+      "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArrayHelper.php#L1278-L1305",
+      "https://github.com/yiisoft/arrays/blob/5856bd14bdf408df21112666c2ff3b3e72a64086/src/ArrayHelper.php#L1425-L1429"
+    ],
+    "file_context": [
+      "declare(strict_types=1);",
+      "namespace Yiisoft\\Arrays;",
+      "final class ArrayHelper"
+    ],
+    "excerpt_sha256": "ca73efee914f15c8c228ff192ba7ddf759d97d93946cb9c92e0b7cd34fb2bcd6",
+    "full_file_sha256": "98dc60c20959ebfbc16a53e74a5201c51c76b58e5d533e29d1123abf96ce2c41"
+  }
+}

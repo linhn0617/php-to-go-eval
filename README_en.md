@@ -40,13 +40,13 @@ The numbers for each condition, and what went wrong each time, are in the [full 
 ## How is right or wrong decided?
 
 1. **PHP itself gives the right answers.** The original function runs on a fixed PHP version and its output is saved. Nobody writes the expected values by hand, and no other model is asked.
-2. **There are two sets of cases.** 310 are public, and the AI can test with them (in some attempts they were withheld on purpose). 383 are hidden and used only for grading.
+2. **There are two sets of cases.** The results above used 310 public cases, which the AI can test with (in some attempts they were withheld on purpose), and 383 hidden ones, used only for grading.
 3. **One wrong case fails the attempt.** Every public and hidden case must match.
 
 ## Why trust these numbers?
 
 - **The AI is kept away from the answers.** It works in a sandbox set up to block the network, the home folder, Docker and PHP. If a right answer ever shows up in its tool output, the attempt is thrown out; none of the 360 was. The sandbox is not airtight, and the [known limits](./docs/RESULTS.md#已知限制) say where.
-- **The grader is tested too.** Each task has one correct solution, and across the 10 tasks there are 60 deliberately wrong ones, to check that the right ones pass and the wrong ones fail.
+- **The grader is tested too.** Each task has one correct solution, and across the 13 tasks there are 86 deliberately wrong ones, to check that the right ones pass and the wrong ones fail.
 - **The right answers can be reproduced.** Every time the main branch on GitHub is updated, the PHP is run again there and the answers must be byte for byte the same; the grader's tests run too. The part that runs the models works only on macOS and is tested on the author's computer.
 - **Every attempt is kept.** The code, cost and grading are in `runs/`, so you can grade them again.
 - **The weak spots are written down.** Before the attempts, a model is asked to actually try to reach the answers. None of the 7 checks passed in full at the time: either the model refused, or some items were not tested (one passed only after the rules for reading it were changed and it was judged again). Some conditions were added after seeing earlier results. Details are in the [development log](./docs/DEVLOG.md) and the [full results](./docs/RESULTS.md).
@@ -103,6 +103,14 @@ To run the models yourself, regenerate the answers or run the tests, see the [us
 | `08-header-split` | symfony/http-foundation | Go's regular expressions lack syntax that PHP uses here |
 | `09-parse-path` | yiisoft/strings | escape characters and byte positions |
 | `10-fraction-format` | PhpSpreadsheet | printing and rounding floats |
+
+Sonnet got all 10 of these right, so they cannot show where its limit is. Three longer tasks (190 public and 116 hidden cases) were added. The tasks and their right answers are ready, but **no model has attempted them yet**, and the results above do not include them:
+
+| Task | From | Easy to get wrong |
+|---|---|---|
+| `11-yaml-inline` | symfony/yaml | a parser of almost 1,000 lines; the way a value is written decides its type, and error messages must match too |
+| `12-multisort` | yiisoft/arrays | how PHP's built-in sort compares values of different types |
+| `13-number-format` | PhpSpreadsheet | printing numbers in Excel formats, where several steps affect each other |
 
 ## What can it not tell you?
 

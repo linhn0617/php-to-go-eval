@@ -1,0 +1,72 @@
+{
+  "repo": "symfony/yaml",
+  "commit": "fa430197397517102e6b2d70bcddf4286767b71e",
+  "file": "Inline.php",
+  "lines": [
+    [
+      27,
+      107
+    ],
+    [
+      284,
+      1178
+    ]
+  ],
+  "url": [
+    "https://github.com/symfony/yaml/blob/fa430197397517102e6b2d70bcddf4286767b71e/Inline.php#L27-L107",
+    "https://github.com/symfony/yaml/blob/fa430197397517102e6b2d70bcddf4286767b71e/Inline.php#L284-L1178"
+  ],
+  "test_url": "https://github.com/symfony/yaml/blob/fa430197397517102e6b2d70bcddf4286767b71e/Tests/InlineTest.php",
+  "file_context": [
+    "namespace Symfony\\Component\\Yaml;",
+    "use Symfony\\Component\\Yaml\\Exception\\ParseException;",
+    "use Symfony\\Component\\Yaml\\Tag\\TaggedValue;",
+    "class Inline"
+  ],
+  "excerpt_sha256": "9d6ab68533603c0d6a718275c2d4656e7f5bf9c77d34e1972600fa6033db4f86",
+  "full_file_sha256": "183a67d81a55d270596b190e5f80f0461f768de056730a318bc0858fc06d7455",
+  "dependency": [
+    {
+      "file": "Exception/ParseException.php",
+      "lines": [
+        12,
+        121
+      ],
+      "url": "https://github.com/symfony/yaml/blob/fa430197397517102e6b2d70bcddf4286767b71e/Exception/ParseException.php#L12-L121",
+      "file_context": [
+        "namespace Symfony\\Component\\Yaml\\Exception;",
+        "class ParseException extends RuntimeException"
+      ],
+      "excerpt_sha256": "bba350310fede5894745817d6f00fa4a3338867e437294edc8eacb2826dc316b",
+      "full_file_sha256": "48ed1c79155da9f999f07759d6438c8e56cd7617cc617e5e72f805e92cee65bd"
+    },
+    {
+      "file": "Unescaper.php",
+      "lines": [
+        12,
+        116
+      ],
+      "url": "https://github.com/symfony/yaml/blob/fa430197397517102e6b2d70bcddf4286767b71e/Unescaper.php#L12-L116",
+      "file_context": [
+        "namespace Symfony\\Component\\Yaml;",
+        "class Unescaper"
+      ],
+      "excerpt_sha256": "d3a7030eb61c0c9c27696b9d8719d59392622f640c9cd04da1f76ce9465fe998",
+      "full_file_sha256": "1efd7d9939d86b76cf4fc5af0f54f95fdd462213ff2e57e74493df5fb8465429"
+    },
+    {
+      "file": "ParserState.php",
+      "lines": [
+        12,
+        87
+      ],
+      "url": "https://github.com/symfony/yaml/blob/fa430197397517102e6b2d70bcddf4286767b71e/ParserState.php#L12-L87",
+      "file_context": [
+        "namespace Symfony\\Component\\Yaml;",
+        "final class ParserState"
+      ],
+      "excerpt_sha256": "b3811df87ca1ded9f37e2c3f3d4b7cc80baa63f77e26be270022ee59279b9e1a",
+      "full_file_sha256": "7f91c1744059ba53864551dcddd3e2c27b6fd5f16160ba157d2193ef0bdb53ac"
+    }
+  ]
+}

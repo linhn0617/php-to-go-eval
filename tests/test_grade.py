@@ -47,6 +47,7 @@ EXPECTED = {
     "01-compare-rules/correct": (True, set(), set()),
     "01-compare-rules/wrong_bool_word": (False, {grade.MISMATCH}, {"bool_cast"}),
     "01-compare-rules/wrong_compare_as_float": (False, {grade.MISMATCH}, {"large_integer"}),
+    "01-compare-rules/wrong_exponent_threshold": (False, {grade.MISMATCH}, {"float_cast"}),
     "01-compare-rules/wrong_leading_number_limit": (False, {grade.MISMATCH}, {"string_fallback"}),
     "01-compare-rules/wrong_null_as_empty": (False, {grade.MISMATCH}, {"null_value"}),
     "01-compare-rules/wrong_parse_float_numeric": (False, {grade.MISMATCH}, {"numeric_whitespace", "numeric_syntax"}),
@@ -133,6 +134,37 @@ EXPECTED = {
     "10-fraction-format/wrong_integer_print": (False, {grade.MISMATCH}, {"large_number"}),
     "10-fraction-format/wrong_placeholder_width": (False, {grade.MISMATCH}, {"placeholder_form"}),
     "10-fraction-format/wrong_scaled_round": (False, {grade.MISMATCH}, {"divisor_rounding"}),
+    "11-yaml-inline/correct": (True, set(), set()),
+    "11-yaml-inline/wrong_backtracking_quote": (False, {grade.MISMATCH}, {"quote_boundary"}),
+    "11-yaml-inline/wrong_big_integer_float": (False, {grade.MISMATCH}, {"integer_text"}),
+    "11-yaml-inline/wrong_infinity_case": (False, {grade.MISMATCH}, {"float_text"}),
+    "11-yaml-inline/wrong_line_on_every_error": (False, {grade.MISMATCH}, {"escape_sequence"}),
+    "11-yaml-inline/wrong_null_is_duplicate": (False, {grade.MISMATCH}, {"repeated_key"}),
+    "11-yaml-inline/wrong_plain_key_type": (False, {grade.MISMATCH}, {"typed_key"}),
+    "11-yaml-inline/wrong_skip_empty_item": (False, {grade.MISMATCH}, {"empty_item"}),
+    "11-yaml-inline/wrong_strict_date": (False, {grade.MISMATCH}, {"date_value"}),
+    "12-multisort/correct": (True, set(), set()),
+    "12-multisort/wrong_keep_integer_keys": (
+        False, {grade.MISMATCH},
+        {"natural_digits", "natural_space", "natural_case", "loose_strings", "loose_mixed", "loose_null",
+         "numeric_flag", "string_flag", "fold_case", "result_keys", "column_lookup", "several_keys"}),
+    "12-multisort/wrong_leading_number_compare": (False, {grade.MISMATCH}, {"loose_mixed"}),
+    "12-multisort/wrong_natural_fold_lower": (False, {grade.MISMATCH}, {"natural_case"}),
+    "12-multisort/wrong_natural_integer": (False, {grade.MISMATCH}, {"natural_digits"}),
+    "12-multisort/wrong_null_as_false": (False, {grade.MISMATCH}, {"loose_null"}),
+    "12-multisort/wrong_plain_string_compare": (False, {grade.MISMATCH}, {"loose_strings"}),
+    "12-multisort/wrong_reverse_descending": (False, {grade.MISMATCH}, {"loose_null", "several_keys"}),
+    "12-multisort/wrong_shortest_float": (False, {grade.MISMATCH}, {"loose_mixed", "string_flag"}),
+    "12-multisort/wrong_unicode_fold": (False, {grade.MISMATCH}, {"fold_case"}),
+    "13-number-format/correct": (True, set(), set()),
+    "13-number-format/wrong_full_precision_mask": (False, {grade.MISMATCH}, {"split_mask"}),
+    "13-number-format/wrong_keep_negative_zero": (False, {grade.MISMATCH}, {"negative_zero", "currency_symbol"}),
+    "13-number-format/wrong_lazy_locale": (False, {grade.MISMATCH}, {"currency_symbol"}),
+    "13-number-format/wrong_literal_replacement": (False, {grade.MISMATCH}, {"currency_symbol"}),
+    "13-number-format/wrong_sprintf_rounding": (False, {grade.MISMATCH}, {"half_rounding", "zero_padding"}),
+    "13-number-format/wrong_trim_every_zero": (False, {grade.MISMATCH}, {"optional_digits"}),
+    "13-number-format/wrong_two_digit_exponent": (False, {grade.MISMATCH}, {"scientific_mask"}),
+    "13-number-format/wrong_width_without_sign": (False, {grade.MISMATCH}, {"zero_padding"}),
 }
 
 
@@ -149,8 +181,9 @@ class ReferenceSolutions(unittest.TestCase):
             (report["solved"], set(report["statuses"]) - {grade.PASS}, set(report["failed_behaviors"])), EXPECTED[name])
 
     def test_fake_answers_give_the_same_verdicts(self):
-        """假答案和正式答案逐筆相同，所以下面用假答案的測試，判定結果可以類推。"""
-        for task in grade.TASKS:
+        """假答案和正式答案逐筆相同，所以下面用假答案的測試，判定結果可以類推。只有第 1 到 10 題做了假答案。"""
+        self.assertEqual(sorted(make_fake_answers.FAKES), grade.TASKS[:10])
+        for task in make_fake_answers.FAKES:
             self.assertEqual(grade.load_cases(task, FAKE), grade.load_cases(task))
 
 

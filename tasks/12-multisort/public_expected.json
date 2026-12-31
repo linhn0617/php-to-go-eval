@@ -1,0 +1,29 @@
+{
+    "task": "12-multisort",
+    "fake": false,
+    "generated_by": {
+        "image": "php:8.4.29-cli-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e",
+        "php_version": "8.4.29",
+        "php_int_size": 8,
+        "os": "Linux",
+        "machine": "aarch64",
+        "precision": "14",
+        "serialize_precision": "-1",
+        "mbstring": true,
+        "pcre_version": "10.44 2024-06-07",
+        "pcre_jit": "1"
+    },
+    "source_sha256": "09806acd816d365025b7fd79aa24fa8582b61fc765580d10ded647ec8cac2aa8",
+    "dependency_sha256": "ca73efee914f15c8c228ff192ba7ddf759d97d93946cb9c92e0b7cd34fb2bcd6",
+    "cases_sha256": "7076fbe87bf52ca591513598983180ca55364e51e7dd70c60ac4cd230e56f6b6",
+    "results": {
+        "pub-01": {"return":{"t":"list","v":[]}},
+        "pub-02": {"return":{"t":"list","v":[{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"1"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"b"}],[{"t":"str","v":"age"},{"t":"int","v":"3"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"c"}],[{"t":"str","v":"age"},{"t":"int","v":"2"}]]}]}},
+        "pub-03": {"return":{"t":"list","v":[{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"1"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"2"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"b"}],[{"t":"str","v":"age"},{"t":"int","v":"3"}]]}]}},
+        "pub-04": {"return":{"t":"list","v":[{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"A"}],[{"t":"str","v":"age"},{"t":"int","v":"1"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"B"}],[{"t":"str","v":"age"},{"t":"int","v":"4"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"3"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"b"}],[{"t":"str","v":"age"},{"t":"int","v":"2"}]]}]}},
+        "pub-05": {"return":{"t":"list","v":[{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"A"}],[{"t":"str","v":"age"},{"t":"int","v":"1"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"3"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"b"}],[{"t":"str","v":"age"},{"t":"int","v":"2"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"B"}],[{"t":"str","v":"age"},{"t":"int","v":"4"}]]}]}},
+        "pub-06": {"return":{"t":"list","v":[{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"1"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"b"}],[{"t":"str","v":"age"},{"t":"int","v":"3"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"c"}],[{"t":"str","v":"age"},{"t":"int","v":"2"}]]}]}},
+        "pub-07": {"return":{"t":"list","v":[{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"2"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"a"}],[{"t":"str","v":"age"},{"t":"int","v":"1"}]]},{"t":"map","v":[[{"t":"str","v":"name"},{"t":"str","v":"b"}],[{"t":"str","v":"age"},{"t":"int","v":"3"}]]}]}},
+        "pub-08": {"throw":{"class":"InvalidArgumentException","message":{"t":"str","v":"The length of $direction parameter must be the same as that of $keys."}}}
+    }
+}

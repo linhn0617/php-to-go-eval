@@ -24,9 +24,11 @@ VISIBLE = {
     "task.md", "types.go",
 }
 # 會呼叫到另一個類別的題目，多一份那個類別的節錄。
-DEPENDENCY = {"04-truncate", "10-fraction-format"}
-# 會丟例外的題目，只會丟這一種。
-THROWS = {"03-size-to-bytes", "08-header-split", "09-parse-path"}
+DEPENDENCY = {"04-truncate", "10-fraction-format", "11-yaml-inline", "12-multisort", "13-number-format"}
+# 會丟例外的題目，各自只會丟這一種。
+THROWS = {"03-size-to-bytes": "InvalidArgumentException", "08-header-split": "InvalidArgumentException",
+          "09-parse-path": "InvalidArgumentException", "12-multisort": "InvalidArgumentException",
+          "11-yaml-inline": "Symfony\\Component\\Yaml\\Exception\\ParseException"}
 # 上游測試本身用 assertEqualsWithDelta 比對的題目，公開答案和上游期望值只要求在同一個誤差內。
 DELTA = {"02-date-to-excel": 1e-5}
 # 曆法常數 1900 同時是隱藏案例必須用到的年份。原始碼節錄（original.php）裡固定的這幾段字串不算洩漏，
@@ -176,6 +178,19 @@ def overlaps(task, hidden, examples):
     return found
 
 
+def split_excerpts(text, sources):
+    """把合併的節錄照行號切回每個檔案各一段；段與段之間正好是一個空行，最後不能有剩。"""
+    lines, found = text.splitlines(keepends=True), []
+    for source in sources:
+        first, last = source["lines"]
+        size = last - first + 1
+        found.append(b"".join(lines[:size]))
+        assert lines[size:size + 1] in ([], [b"\n"]), source["file"]
+        lines = lines[size + 1:]
+    assert not lines
+    return found
+
+
 class Tasks(unittest.TestCase):
     def test_visible_files(self):
         for task in grade.TASKS:
@@ -209,6 +224,9 @@ class Tasks(unittest.TestCase):
                                  ("06-array-merge", "correct", 0), ("06-array-merge", "wrong_next_from_zero", 0),
                                  ("07-format-time", "correct", 0), ("07-format-time", "wrong_count_nonzero", 1),
                                  ("09-parse-path", "correct", 0), ("09-parse-path", "wrong_previous_byte_only", 1),
+                                 ("11-yaml-inline", "correct", 0), ("11-yaml-inline", "wrong_big_integer_float", 1),
+                                 ("12-multisort", "correct", 0), ("12-multisort", "wrong_keep_integer_keys", 1),
+                                 ("13-number-format", "correct", 0), ("13-number-format", "wrong_two_digit_exponent", 1),
                                  ("04-truncate", "correct", 0), ("04-truncate", "wrong_no_dotall", 0)]:
             with self.subTest(f"{task}/{name}"), tempfile.TemporaryDirectory() as directory:
                 copy = Path(directory) / "work"
@@ -355,7 +373,11 @@ class OfficialAnswers(unittest.TestCase):
             if task in DEPENDENCY:
                 dependency = (ROOT / "tasks" / task / "dependency.php").read_bytes()
                 self.assertEqual(document["dependency_sha256"], hashlib.sha256(dependency).hexdigest())
-                self.assertEqual(document["dependency_sha256"], meta["dependency"]["excerpt_sha256"])
+                if isinstance(meta["dependency"], list):  # 節錄自好幾個檔案，用一個空行隔開
+                    found = [hashlib.sha256(part).hexdigest() for part in split_excerpts(dependency, meta["dependency"])]
+                    self.assertEqual(found, [part["excerpt_sha256"] for part in meta["dependency"]])
+                else:
+                    self.assertEqual(document["dependency_sha256"], meta["dependency"]["excerpt_sha256"])
             self.assertEqual(document["generated_by"]["php_version"], "8.4.29")
             self.assertIn("@sha256:", document["generated_by"]["image"])
 
@@ -365,7 +387,7 @@ class OfficialAnswers(unittest.TestCase):
                 self.assertEqual(outcome.get("diagnostics"), WARNINGS.get((task, case_id)), f"{task} {case_id}")
                 if "throw" in outcome:
                     self.assertIn(task, THROWS)
-                    self.assertEqual(outcome["throw"]["class"], "InvalidArgumentException")
+                    self.assertEqual(outcome["throw"]["class"], THROWS[task])
 
     def test_public_answers_match_upstream_assertions(self):
         assertions = json.loads((ROOT / "oracle" / "upstream_assertions.json").read_text())
@@ -378,8 +400,12 @@ class OfficialAnswers(unittest.TestCase):
                     self.assertAlmostEqual(float(outcome["return"]["v"]), float(assertions[task][case_id]["return"]["v"]),
                                            delta=DELTA[task], msg=f"{task} {case_id}")
                     continue
-                self.assertEqual(grade.normalize_outcome(outcome),
-                                 grade.normalize_outcome(assertions[task][case_id]), f"{task} {case_id}")
+                expected = assertions[task][case_id]
+                if "message_part" in expected.get("throw", {}):  # 上游只要求訊息包含這一段
+                    self.assertEqual(outcome["throw"]["class"], expected["throw"]["class"], f"{task} {case_id}")
+                    self.assertIn(expected["throw"]["message_part"]["v"], outcome["throw"]["message"]["v"], f"{task} {case_id}")
+                    continue
+                self.assertEqual(grade.normalize_outcome(outcome), grade.normalize_outcome(expected), f"{task} {case_id}")
 
 
 if __name__ == "__main__":
