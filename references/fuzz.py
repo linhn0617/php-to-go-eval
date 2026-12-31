@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用隨機但合理的輸入，比對參考實作和原 PHP 的結果（第 2、3、8、10 到 13 題）。
+"""用隨機但合理的輸入，比對參考實作和原 PHP 的結果（第 2、3、8、10 到 15 題）。
 
     python3 references/fuzz.py 10-fraction-format --count 5000 --seed 1
     python3 references/fuzz.py 10-fraction-format --solution references/10-fraction-format/wrong_x/solution.go
@@ -8,6 +8,8 @@ PHP 在和 oracle/generate.sh 相同設定的容器裡執行；Go 直接在本�
 """
 import argparse
 import collections
+import datetime
+import itertools
 import json
 import os
 import random
@@ -16,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zoneinfo
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -276,8 +279,110 @@ def number_case(r):
     return [value, text(before + body + after)]
 
 
+# 各時區換時差的日子，隨機時間多半落在它們前後兩天。後三個在半夜換，會讓零點不存在或出現兩次。
+# 只放 PHP 8.4.29 與 Go 1.27 內建資料在 2000 到 2036 年完全相同的時區；例如 America/Havana 兩邊在 2026 年底之後就不同。
+CHANGES = {
+    "UTC": [], "Asia/Taipei": [], "Asia/Kolkata": [],
+    "America/New_York": ["2026-03-08", "2026-11-01"], "America/Los_Angeles": ["2023-03-12", "2023-11-05"],
+    "Europe/London": ["2021-03-28", "2020-10-25"], "Europe/Berlin": ["2022-03-27", "2022-10-30"],
+    "Australia/Sydney": ["2024-10-06", "2024-04-07"], "Australia/Lord_Howe": ["2026-10-04", "2026-04-05"],
+    "America/Sao_Paulo": ["2018-11-04", "2018-02-18"], "Atlantic/Azores": ["2021-03-28", "2021-10-31"], "Asia/Beirut": ["2021-03-28", "2021-10-31"],
+}
+
+
+def cron_case(r):
+    zone = r.choice(list(CHANGES))
+    if CHANGES[zone] and r.random() < .75:
+        start = datetime.datetime.fromisoformat(r.choice(CHANGES[zone]) + "T12:00:00+00:00")
+        moment = start + datetime.timedelta(minutes=r.randrange(-2880, 2880))
+    else:
+        moment = datetime.datetime(2000, 1, 2, tzinfo=datetime.timezone.utc) + datetime.timedelta(minutes=r.randrange(36 * 525600))
+    moment += datetime.timedelta(seconds=r.choice([0, 0, r.randrange(60)]))
+    local = moment.astimezone(zoneinfo.ZoneInfo(zone)).isoformat(" ")
+
+    def item(low, high, names=()):
+        n = lambda: r.randrange(low, high + 1)  # noqa: E731
+        a, b = sorted((n(), n()))
+        name = lambda: r.choice(names) if names else str(n())  # noqa: E731
+        return r.choice([lambda: str(n())] * 6 + [lambda: "*"] + [lambda: f"{a}-{b}"] * 2 + [lambda: f"*/{r.randrange(1, high + 3)}"] * 2
+                        + [lambda: f"{a}-{b}/{r.randrange(1, high + 3)}", lambda: f"0{n()}", name, name, lambda: f"{name()}-{name()}" if names else f"{a}-{b}",
+                           lambda: f"{name()}/{r.randrange(1, 5)}" if names else str(n())])()
+
+    def part(low, high, names=(), extra=None, free=.4):
+        if r.random() < free:
+            return "*"
+        if extra and r.random() < .35:
+            return extra()
+        if extra and r.random() < .06:  # 特殊寫法再接步長或範圍
+            return extra() + r.choice(["/", "-"]) + str(r.randrange(1, 6))
+        return ",".join(item(low, high, names) for _ in range(r.choice([1, 1, 1, 2, 3])))
+
+    days, months = "MON TUE WED THU FRI SAT SUN mon Sun".split(), "JAN FEB MAR JUL oct NOV Dec".split()
+    parts = [part(0, 59, free=.25), part(0, 23, free=.25),
+             part(1, 31, extra=lambda: r.choice(["L", "LW", "?", "31W", "1W", "15W", "30", "31", f"{r.randrange(1, 32)}W"]), free=.6),
+             part(1, 12, months, free=.75),
+             part(0, 7, days, extra=lambda: r.choice(["?", "7L", "5L", "MONL", "0#1", "7#2", "5#5", "SUN#1", "FRI-SUN", "SAT-MON", "7-2", "5-0", "5-7", f"{r.randrange(8)}#{r.randrange(1, 6)}", f"{r.randrange(8)}L"]), free=.6)]
+    if r.random() < .06:
+        n = r.randrange(5)
+        parts[n] = r.choice(["60", "x", "", "?", "5/2", "*/0", "1-2-3", "*-5", "1.0", "-5", "5,", "+3", "1e1", "8", "L", "W", "5W,6", "#2", "5#6", "*/70", "0", "32", "13", "JAN", "MON", "24", ".5"])
+    expression = r.choice([" "] * 9 + ["  ", "\t"]).join(parts)
+    if r.random() < .03:
+        expression = r.choice(["@daily", "@Hourly", "@monthly", "@YEARLY", "@weekly", "@midnight", "@annually", "@reboot", expression + " *", " " + expression, ""])
+    minutes = (expression.split() or ["*"])[0].split(",")
+    if any(_php_less(a, b) and _php_less(b, c) and _php_less(c, a) for a, b, c in itertools.permutations(minutes, 3)):
+        return None
+    return [text(expression), text(local), text(zone), {"t": "int", "v": str(r.choice([1, 1, 2, 3, 5]))},
+            {"t": "bool", "v": r.random() < .5}, {"t": "bool", "v": r.random() < .5}]
+
+
+def _php_less(a, b):
+    """PHP 比較兩個字串：都是數字就按數值比。互相矛盾的清單（9 < 10 < 2-3 < 9）題目說明排除了。"""
+    try:
+        return float(a) < float(b)
+    except ValueError:
+        return a < b
+
+
+def dotenv_case(r):
+    name = lambda: r.choice(["A", "B", "C", "FOO", "foo", "_X", "__a1", "A_B", "HTTP_X", "export", "K"])  # noqa: E731
+    word = lambda: r.choice(["a", "bar", "a b", "1", "é", "中", "\u212a", "\u017f", "-", ":", ":-", "}", "{", "(", ")", "#", " #", "# c", "=", "_", "\t", " ", "\f", "\v", "\u00a0", "\\", "\\\\", "\\n", "\\t", "$", "$1", "$_", "$$", "\\$"])  # noqa: E731
+
+    def reference(depth=2):
+        inner = lambda: r.choice(["", "x", "x y", "\\\\", "\\$", "\\n", "é", ":", "-", "{", "'", "$", "#"]) if r.random() < .8 or not depth else reference(depth - 1)  # noqa: E731
+        return r.choice([lambda: "$" + name(), lambda: "${" + name() + "}", lambda: "${" + name(), lambda: "$" + name() + "}", lambda: "${" + r.choice(["", "1", "_"]) + "}",
+                         lambda: "$" + name() + r.choice([":-", ":="]) + inner() + "}"]
+                        + [lambda: "${" + name() + r.choice([":-", ":=", ":=", ":", "-", ":?"]) + inner() + inner() + "}"] * 4)()
+
+    piece = lambda: r.choice([word, word, reference, reference])()  # noqa: E731
+    slashes = lambda: "\\" * r.choice([0, 0, 0, 1, 2, 3])  # noqa: E731
+    many = lambda n: "".join(slashes() + piece() for _ in range(r.randrange(n)))  # noqa: E731
+
+    def segment():
+        return r.choice([lambda: many(4), lambda: many(3), lambda: '"' + many(4).replace('"', "") + r.choice(["", "\n", '\\"']) + '"', lambda: "'" + many(4).replace("'", "") + "'",
+                         lambda: '"' + many(2) + '"', lambda: r.choice(["$(", "$((x)", "\\$(x)", "'$(x)'", "\\'", '\\"']),
+                         lambda: "\\" * r.choice([1, 2, 3, 3, 5]) + " " + r.choice(['"$(x)"', '"$(x $A (y))z"', '"$(x()y)"', '"$()"', '"$(a)\\\\\\$(b)"'])])()
+
+    def line():
+        if r.random() < .08:
+            return r.choice(["", " ", "# note", "\t#x", name(), "export " + name(), name() + " = 1", "1=2", "=x", name() + "= x", "-", "é=1", "\u212a=1"])
+        return r.choice(["", "", "", "", "export ", " ", "export\t"]) + name() + "=" + "".join(segment() for _ in range(r.choice([0, 1, 1, 1, 2, 3]))) + r.choice(["", "", "", " ", " # c", "#c", "\t"])
+
+    first = "\n".join(f"{n}={r.choice(['', 'v', 'v w', chr(39) + 'p$q' + chr(39), chr(39) + 'c:' + chr(92) * r.randrange(1, 3) + 'd' + chr(39)])}" for n in r.sample(["A", "B", "FOO"], r.randrange(3)) if n)
+    first = re.sub(r"(?m)=(v w)$", r"='\1'", first)
+    value = "\n".join([first] * bool(first) + [line() for _ in range(r.choice([1, 1, 2, 3]))]) + r.choice(["", "", "\n", "\r\n", "\r", "\n\n"])
+    if r.random() < .15:
+        at = r.randrange(len(value) + 1)
+        value = value[:at] + r.choice(["", *" $\\'\"#{}()\n="]) + value[at + r.randrange(2):]
+    return [text(value)]
+
+
+# 隨機輸入超出題目說明的範圍時，PHP 會丟這種例外；比對時略過。
+# 第 14 題是日與星期都有限制、卻有一邊找不到；第 15 題是真的要執行 $(...) 裡的指令。
+OUTSIDE = {"14-cron-run-dates": "TypeError", "15-dotenv-parse": "LogicException"}
+
 CASES = {"02-date-to-excel": date_case, "03-size-to-bytes": size_case, "08-header-split": header_case, "10-fraction-format": fraction_case,
-         "11-yaml-inline": yaml_case, "12-multisort": sort_case, "13-number-format": number_case}
+         "11-yaml-inline": yaml_case, "12-multisort": sort_case, "13-number-format": number_case,
+         "14-cron-run-dates": cron_case, "15-dotenv-parse": dotenv_case}
 
 
 def run_php(task, cases_file, batch=1500):
@@ -319,7 +424,7 @@ def run_go(task, solution, cases_file, work):
 
 
 def compare(task, solution, count, seed):
-    """回傳 (案例, PHP 結果, 不同的案例 [(參數, PHP, Go)])。"""
+    """回傳 (案例, PHP 結果, 略過幾筆, 不同的案例 [(參數, PHP, Go)])。略過的不在前兩項裡。"""
     r = random.Random(seed)
     unique = {}
     while len(unique) < count:
@@ -331,8 +436,11 @@ def compare(task, solution, count, seed):
         cases_file = work / "cases.json"
         cases_file.write_text(json.dumps({"cases": [{"id": i, "args": a} for i, a in cases.items()]}))
         php, go = run_php(task, cases_file), run_go(task, solution, cases_file, work)
+    total = len(cases)
+    cases = {i: a for i, a in cases.items() if "throw" not in php[i] or php[i]["throw"]["class"] != OUTSIDE.get(task)}
+    php = {i: php[i] for i in cases}
     pairs = [(a, grade.normalize_outcome(php[i]), grade.normalize_outcome(go[i])) for i, a in cases.items()]
-    return cases, php, [p for p in pairs if p[1] != p[2]]
+    return cases, php, total - len(cases), [p for p in pairs if p[1] != p[2]]
 
 
 def main():
@@ -344,9 +452,9 @@ def main():
     parser.add_argument("--show", type=int, default=10)
     options = parser.parse_args()
     solution = options.solution or HERE / options.task / "correct" / "solution.go"
-    cases, php, different = compare(options.task, solution, options.count, options.seed)
+    cases, php, skipped, different = compare(options.task, solution, options.count, options.seed)
     kinds = collections.Counter("throw" if "throw" in o else "return" for o in php.values())
-    print(f"{options.task}：{len(cases)} 筆不重複輸入（{dict(kinds)}），和 PHP 不同 {len(different)} 筆")
+    print(f"{options.task}：{len(cases)} 筆不重複輸入（{dict(kinds)}），另有 {skipped} 筆超出題目範圍、略過，和 PHP 不同 {len(different)} 筆")
     for args, expected, actual in different[:options.show]:
         print("  輸入", ", ".join(grade.show(grade.normalize(a)) for a in args))
         print("    PHP", grade.show(expected))

@@ -1,0 +1,65 @@
+{
+  "repo": "symfony/dotenv",
+  "commit": "c3cfec636761ff829601e0a43c82c10189517829",
+  "file": "Dotenv.php",
+  "lines": [
+    [
+      29,
+      45
+    ],
+    [
+      262,
+      309
+    ],
+    [
+      359,
+      774
+    ]
+  ],
+  "url": [
+    "https://github.com/symfony/dotenv/blob/c3cfec636761ff829601e0a43c82c10189517829/Dotenv.php#L29-L45",
+    "https://github.com/symfony/dotenv/blob/c3cfec636761ff829601e0a43c82c10189517829/Dotenv.php#L262-L309",
+    "https://github.com/symfony/dotenv/blob/c3cfec636761ff829601e0a43c82c10189517829/Dotenv.php#L359-L774"
+  ],
+  "test_url": "https://github.com/symfony/dotenv/blob/c3cfec636761ff829601e0a43c82c10189517829/Tests/DotenvTest.php",
+  "file_context": [
+    "namespace Symfony\\Component\\Dotenv;",
+    "use Symfony\\Component\\Dotenv\\Exception\\FormatException;",
+    "use Symfony\\Component\\Dotenv\\Exception\\FormatExceptionContext;",
+    "use Symfony\\Component\\Process\\Exception\\ExceptionInterface as ProcessException;",
+    "use Symfony\\Component\\Process\\Process;",
+    "final class Dotenv"
+  ],
+  "excerpt_sha256": "4b646573c13b2fcf644f3b52ae173e00f684c1ff77d1dff89216e2f0546cf4b0",
+  "full_file_sha256": "e03783a7514d75e668019d563d890c6b5f93bb0d02fa8c4585f5b0544d515394",
+  "dependency": [
+    {
+      "file": "Exception/FormatException.php",
+      "lines": [
+        12,
+        34
+      ],
+      "url": "https://github.com/symfony/dotenv/blob/c3cfec636761ff829601e0a43c82c10189517829/Exception/FormatException.php#L12-L34",
+      "file_context": [
+        "namespace Symfony\\Component\\Dotenv\\Exception;",
+        "final class FormatException extends \\LogicException implements ExceptionInterface"
+      ],
+      "excerpt_sha256": "9314fff7945b004499b6e287779a6c7130a6f4a49f1e40a277a83a4662cb2d49",
+      "full_file_sha256": "1b021eb96c7a46a475ade0cf6c33470a34120fe9c8fc3bf654e337d00f320073"
+    },
+    {
+      "file": "Exception/FormatExceptionContext.php",
+      "lines": [
+        12,
+        44
+      ],
+      "url": "https://github.com/symfony/dotenv/blob/c3cfec636761ff829601e0a43c82c10189517829/Exception/FormatExceptionContext.php#L12-L44",
+      "file_context": [
+        "namespace Symfony\\Component\\Dotenv\\Exception;",
+        "final class FormatExceptionContext"
+      ],
+      "excerpt_sha256": "94ce21761db1275d48fcb10a3021d3d14506599ae96e90908b3407bc00c6aa0d",
+      "full_file_sha256": "23642967175d7219c5c330541330f59d6f2ba4dc03786d3e2e79e5669a6724f2"
+    }
+  ]
+}

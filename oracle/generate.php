@@ -112,6 +112,39 @@ const TASKS = [
         'before' => 'namespace PhpOffice\PhpSpreadsheet\Style\NumberFormat; use PhpOffice\PhpSpreadsheet\Shared\StringHelper; use PhpOffice\PhpSpreadsheet\Style\NumberFormat; class NumberFormatter extends BaseFormatter {',
         'call' => ['PhpOffice\PhpSpreadsheet\Style\NumberFormat\NumberFormatter', 'format'],
     ],
+    // wrapper 是另外寫的一小段：把物件換成能存進 JSON 的值再呼叫原函式。同一段文字也寫在 task.md。
+    '14-cron-run-dates' => [
+        'dependency' => 'declare(strict_types=1);',
+        'whole_classes' => true,
+        'before' => 'declare(strict_types=1); namespace Cron; use DateTime; use DateTimeImmutable; use DateTimeInterface; use DateTimeZone; use Exception; use InvalidArgumentException; use LogicException; use RuntimeException; class CronExpression {',
+        'wrapper' => <<<'PHP'
+            function runDates(string $expression, string $currentTime, string $timeZone, int $total, bool $invert, bool $allowCurrentDate): array
+            {
+                $current = (new DateTime($currentTime))->setTimezone(new DateTimeZone($timeZone));
+                $dates = (new Cron\CronExpression($expression))->getMultipleRunDates($total, $current, $invert, $allowCurrentDate);
+
+                return array_map(static fn (DateTime $date): string => $date->format('Y-m-d H:i:sP'), $dates);
+            }
+            PHP,
+        'call' => 'runDates',
+    ],
+    '15-dotenv-parse' => [
+        'dependency' => 'namespace Symfony\Component\Dotenv\Exception; interface ExceptionInterface extends \Throwable {}',
+        'whole_classes' => true,
+        'before' => 'namespace Symfony\Component\Dotenv; use Symfony\Component\Dotenv\Exception\FormatException; use Symfony\Component\Dotenv\Exception\FormatExceptionContext; use Symfony\Component\Process\Exception\ExceptionInterface as ProcessException; use Symfony\Component\Process\Process; final class Dotenv {',
+        'wrapper' => <<<'PHP'
+            function parseEnv(string $data): array
+            {
+                foreach (array_keys(getenv()) as $name) {
+                    putenv($name);
+                }
+                $_ENV = $_SERVER = [];
+
+                return (new Symfony\Component\Dotenv\Dotenv())->parse($data);
+            }
+            PHP,
+        'call' => 'parseEnv',
+    ],
 ];
 
 function decode(array $value): mixed
@@ -176,11 +209,15 @@ function encode(mixed $value): array
 
 [, $task, $sourceFile, $casesFile] = $argv;
 $spec = TASKS[$task];
+$image = getenv('ORACLE_IMAGE'); // 第 15 題的 wrapper 會清掉環境變數，先記下來
 $dependencyFile = isset($spec['dependency']) ? dirname($sourceFile) . '/dependency.php' : null;
 if ($dependencyFile !== null) {
     eval($spec['dependency'] . "\n" . file_get_contents($dependencyFile) . (isset($spec['whole_classes']) ? '' : "\n}"));
 }
 eval($spec['before'] . "\n" . file_get_contents($sourceFile) . "\n}");
+if (isset($spec['wrapper'])) {
+    eval($spec['wrapper']);
+}
 
 $call = isset($spec['instance'])
     ? static fn (string $method, mixed ...$rest): mixed => (new $spec['instance']())->$method(...$rest)
@@ -225,7 +262,7 @@ $document = [
     'task' => $task,
     'fake' => false,
     'generated_by' => [
-        'image' => getenv('ORACLE_IMAGE'),
+        'image' => $image,
         'php_version' => PHP_VERSION,
         'php_int_size' => PHP_INT_SIZE,
         'os' => PHP_OS_FAMILY,

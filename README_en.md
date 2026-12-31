@@ -46,7 +46,7 @@ The numbers for each condition, and what went wrong each time, are in the [full 
 ## Why trust these numbers?
 
 - **The AI is kept away from the answers.** It works in a sandbox set up to block the network, the home folder, Docker and PHP. If a right answer ever shows up in its tool output, the attempt is thrown out; none of the 360 was. The sandbox is not airtight, and the [known limits](./docs/RESULTS.md#已知限制) say where.
-- **The grader is tested too.** Each task has one correct solution, and across the 13 tasks there are 86 deliberately wrong ones, to check that the right ones pass and the wrong ones fail.
+- **The grader is tested too.** Each task has one correct solution, and across the 15 tasks there are 107 deliberately wrong ones, to check that the right ones pass and the wrong ones fail.
 - **The right answers can be reproduced.** Every time the main branch on GitHub is updated, the PHP is run again there and the answers must be byte for byte the same; the grader's tests run too. The part that runs the models works only on macOS and is tested on the author's computer.
 - **Every attempt is kept.** The code, cost and grading are in `runs/`, so you can grade them again.
 - **The weak spots are written down.** Before the attempts, a model is asked to actually try to reach the answers. None of the 7 checks passed in full at the time: either the model refused, or some items were not tested (one passed only after the rules for reading it were changed and it was judged again). Some conditions were added after seeing earlier results. Details are in the [development log](./docs/DEVLOG.md) and the [full results](./docs/RESULTS.md).
@@ -111,6 +111,13 @@ Sonnet got all 10 of these right, so they cannot show where its limit is. Three 
 | `11-yaml-inline` | symfony/yaml | a parser of almost 1,000 lines; the way a value is written decides its type, and error messages must match too |
 | `12-multisort` | yiisoft/arrays | how PHP's built-in sort compares values of different types |
 | `13-number-format` | PhpSpreadsheet | printing numbers in Excel formats, where several steps affect each other |
+
+Because those failures all involved large integers, two more tasks cover time zones and text parsing (287 public and 78 hidden cases, none of them using large integers). **No model has attempted these two yet**:
+
+| Task | From | Easy to get wrong |
+|---|---|---|
+| `14-cron-run-dates` | dragonmantank/cron-expression | times that do not exist, or happen twice, when daylight saving changes |
+| `15-dotenv-parse` | symfony/dotenv | quotes, escapes and variable expansion affect each other; error messages must point to the right place |
 
 ## What can it not tell you?
 

@@ -27,6 +27,8 @@ HTTP = ("symfony/http-foundation", "7c90173051051338c49bc6bfb900b3862f6c1a6f")
 YII_ARRAYS = ("yiisoft/arrays", "5856bd14bdf408df21112666c2ff3b3e72a64086")
 SHEET = ("PHPOffice/PhpSpreadsheet", "def352a2654012f85e79c0a77fef1a76d5988a16")
 YAML = ("symfony/yaml", "fa430197397517102e6b2d70bcddf4286767b71e")
+CRON = ("dragonmantank/cron-expression", "4189372ffeff09bf14f731f67a9de90c7b413ebe")
+DOTENV = ("symfony/dotenv", "c3cfec636761ff829601e0a43c82c10189517829")
 NETTE = ("nette/utils", "a3f9e75b5f669d6fa509343d14b450a66212c7a6")
 
 # lines 是一段 (起, 迄)，或同一檔案的好幾段；好幾段時在 original.php 裡依序用一個空行隔開。
@@ -130,6 +132,42 @@ TASKS = {
         },
         "test": "tests/data/Style/NumberFormat.php", "license": "LICENSE",
     },
+    "14-cron-run-dates": {
+        "repo": CRON, "file": "src/Cron/CronExpression.php", "lines": [(30, 79), (174, 253), (315, 383), (446, 590)],
+        "context": ["declare(strict_types=1);", "namespace Cron;", "use DateTime;", "use DateTimeImmutable;", "use DateTimeInterface;",
+                    "use DateTimeZone;", "use Exception;", "use InvalidArgumentException;", "use RuntimeException;", "class CronExpression"],
+        # 九個檔案都從 namespace 那一行取到檔尾，連同介面或類別的宣告。
+        "dependency": [
+            {"file": f"src/Cron/{name}.php", "lines": lines, "context": ["namespace Cron;", declaration]}
+            for name, lines, declaration in [
+                ("FieldInterface", (5, 46), "interface FieldInterface"),
+                ("AbstractField", (5, 345), "abstract class AbstractField implements FieldInterface"),
+                ("MinutesField", (5, 104), "class MinutesField extends AbstractField"),
+                ("HoursField", (5, 227), "class HoursField extends AbstractField"),
+                ("DayOfMonthField", (5, 164), "class DayOfMonthField extends AbstractField"),
+                ("MonthField", (5, 61), "class MonthField extends AbstractField"),
+                ("DayOfWeekField", (5, 194), "class DayOfWeekField extends AbstractField"),
+                ("FieldFactoryInterface", (3, 8), "interface FieldFactoryInterface"),
+                ("FieldFactory", (5, 52), "class FieldFactory implements FieldFactoryInterface"),
+            ]
+        ],
+        "test": "tests/Cron/CronExpressionTest.php", "more_tests": ["tests/Cron/DaylightSavingsTest.php"], "license": "LICENSE",
+    },
+    "15-dotenv-parse": {
+        "repo": DOTENV, "file": "Dotenv.php", "lines": [(29, 45), (262, 309), (359, 774)],
+        "context": ["namespace Symfony\\Component\\Dotenv;", "use Symfony\\Component\\Dotenv\\Exception\\FormatException;",
+                    "use Symfony\\Component\\Dotenv\\Exception\\FormatExceptionContext;",
+                    "use Symfony\\Component\\Process\\Exception\\ExceptionInterface as ProcessException;",
+                    "use Symfony\\Component\\Process\\Process;", "final class Dotenv"],
+        "dependency": [
+            {"file": "Exception/FormatException.php", "lines": (12, 34),
+             "context": ["namespace Symfony\\Component\\Dotenv\\Exception;",
+                         "final class FormatException extends \\LogicException implements ExceptionInterface"]},
+            {"file": "Exception/FormatExceptionContext.php", "lines": (12, 44),
+             "context": ["namespace Symfony\\Component\\Dotenv\\Exception;", "final class FormatExceptionContext"]},
+        ],
+        "test": "Tests/DotenvTest.php", "license": "LICENSE",
+    },
 }
 
 
@@ -157,7 +195,7 @@ class Source:
 TOKEN = re.compile(r"""
     (?P<skip>\s+|//[^\n]*)
   | '(?P<sq>(?:[^'\\]|\\.)*)'
-  | "(?P<dq>(?:[^"\\$]|\\[trn"\\])*)"
+  | "(?P<dq>(?:[^"\\$]|\\[trn"\\$']|\$(?![A-Za-z_{]))*)"
   | hex2bin\('(?P<hex>(?:[0-9a-f]{2})*)'\)
   | (?P<inf>-?INF)
   | (?P<float>-?\d+(?:\.\d+(?:e[+-]?\d+)?|e[+-]?\d+))
@@ -181,7 +219,7 @@ def php_literal(text):
             tokens.append(("val", {"t": "str", "v": re.sub(r"\\([\\'])", r"\1", m["sq"])}))
         elif kind == "dq":  # 測試資料裡只用到這幾種跳脫，其他一律在比對 TOKEN 時就報錯
             tokens.append(("val", {"t": "str", "v": re.sub(
-                r"\\(.)", lambda e: {"t": "\t", "r": "\r", "n": "\n"}.get(e[1], e[1]), m["dq"])}))
+                r"\\(.)", lambda e: {"t": "\t", "r": "\r", "n": "\n", "'": "\\'"}.get(e[1], e[1]), m["dq"])}))
         elif kind == "hex":
             tokens.append(("val", {"t": "str", "b64": base64.b64encode(bytes.fromhex(m["hex"])).decode()}))
         elif kind == "inf":
@@ -424,6 +462,164 @@ def number_cases(source):
     return cases
 
 
+def cron_cases(test, zones):
+    """CronExpressionTest 的資料表與固定寫法的斷言（沒有寫時區，PHP 內建的預設是 UTC），加上 DaylightSavingsTest。
+
+    不收的有：用「現在」當起點的、只測 isDue 的、只斷言第幾個結果的（第二個參數不是 0）、只斷言分鐘的、改掉迭代上限的，
+    以及現在時間用另一個時區表示的（題目說明排除了）。
+    參數統一成：運算式、現在時間（帶時差）、時區、要幾個、往回找、可不可以是現在。
+    """
+    def case(line, expression, current, zone, dates, invert, allow, total=None):
+        return (line, [s(expression), s(current), s(zone), i(len(dates) if total is None else total), b(invert), b(allow)],
+                {"return": {"t": "list", "v": [s(d) for d in dates]}})
+
+    def utc(text):
+        return (text if " " in text else text + " 00:00:00") + "+00:00"
+
+    def exact(text):  # DaylightSavingsTest 只寫到分鐘
+        return f"{text[:16]}:00{text[16:]}"
+
+    rows = [case(n, r[0]["v"], utc(r[1]["v"]), "UTC", [utc(r[2]["v"])], False, True)
+            for n, r in table(re.sub(r"strtotime\(('[^']*')\)", r"\1", test), "scheduleProvider")]
+
+    def single(snippet, *args, **options):
+        rows.append(case(line_of(test, snippet), *args, **options))
+
+    single("], $cron->getMultipleRunDates(4, '2008-11-09 00:00:00', false, true));", "*/2 * * * *", utc("2008-11-09"), "UTC",
+           [utc(f"2008-11-09 00:0{m}:00") for m in (0, 2, 4, 6)], False, True)
+    single('$runs = $cron->getMultipleRunDates(5, date("2019-10-10 23:20:00"), false, true);', "30 0 1 * 1", utc("2019-10-10 23:20:00"), "UTC",
+           [utc(f"2019-{d} 00:30:00") for d in ("10-14", "10-21", "10-28", "11-01", "11-04")], False, True)
+    single('$this->assertEquals(new DateTime("2021-07-21 00:00:00"), $cron->getNextRunDate($date));', "0 0 13 * 3", utc("2021-07-15"), "UTC",
+           [utc("2021-07-21")], False, False)
+    single('$this->assertEquals(new DateTime("2021-07-14 00:00:00"), $cron->getPreviousRunDate($date));', "0 0 13 * 3", utc("2021-07-15"), "UTC",
+           [utc("2021-07-14")], True, False)
+    single("$cron->getPreviousRunDate('2011-08-22 00:00:00')", "0 0 27 JAN *", utc("2011-08-22"), "UTC", [utc("2011-01-27")], True, False)
+    single("$nextRunDate = $e->getNextRunDate(new DateTime('2014-04-07 00:00:00'));", "* * * */123 *", utc("2014-04-07"), "UTC",
+           [utc("2014-04-07 00:01:00")], False, False)
+    single("$nextRunDate = $e->getNextRunDate(new DateTime('2014-05-07 00:00:00'));", "* * * */123 *", utc("2014-05-07"), "UTC",
+           [utc("2015-04-01")], False, False)
+    single("$next = $e->getNextRunDate(new \\DateTime('2022-10-30', new \\DateTimeZone('Europe/Berlin')));", "0 0 1 * *",
+           "2022-10-30 00:00:00+02:00", "Europe/Berlin", ["2022-11-01 00:00:00+01:00"], False, False)
+    single("$prev = $e->getPreviousRunDate(new DateTime('2020-10-23 15:31:45', new \\DateTimeZone('Europe/Berlin')));", "* * * * 2",
+           "2020-10-23 15:31:45+02:00", "Europe/Berlin", ["2020-10-20 23:59:00+02:00"], True, False)
+    single("$expected = new \\DateTime('2021-11-01 01:15:00');", "15 1 1 9,11 *", utc("2022-08-20 03:44:02"), "UTC", [utc("2021-11-01 01:15:00")], True, False)
+    single("$e = new CronExpression('0 20 L 6,12 ?');", "0 20 L 6,12 ?", utc("2022-08-20 03:44:02"), "UTC", [utc("2022-12-31 20:00:00")], False, False)
+    single("$nextRun = $cron->getNextRunDate('2008-11-09 08:00:00');", "@weekly", utc("2008-11-09 08:00:00"), "UTC", [utc("2008-11-16")], False, False)
+    single('$this->assertEquals($date, $cron->getNextRunDate("2019-03-03 08:00:00"));', "@weekly", utc("2019-03-03 08:00:00"), "UTC",
+           [utc("2019-03-10")], False, False)
+    single("$current = new DateTime('2011-09-27 10:10:54');", "* * * * *", utc("2011-09-27 10:10:54"), "UTC", [utc("2011-09-27 10:11:00")], False, False)
+    single("$cron->getPreviousRunDate('2013-03-17 00:00:00')", "@weekly", utc("2013-03-17"), "UTC", [utc("2013-03-10")], True, False)
+    single("$next = $e->getNextRunDate(new DateTime('2020-10-23 15:31:45', new \\DateTimeZone('Europe/Berlin')));", "* * * * 2",
+           "2020-10-23 15:31:45+02:00", "Europe/Berlin", ["2020-10-27 00:00:00+01:00"], False, False)
+    single("$expected = new \\DateTime('2022-09-01 01:15:00');", "15 1 1 9,11 *", utc("2022-08-20 03:44:02"), "UTC", [utc("2022-09-01 01:15:00")], False, False)
+    single("$expected = new \\DateTime('2022-06-30 20:00:00');", "0 20 L 6,12 ?", utc("2022-08-20 03:44:02"), "UTC", [utc("2022-06-30 20:00:00")], True, False)
+    single("$e = new CronExpression('0 20 L 6,12 0-6');\n        $expected = new \\DateTime('2022-12-01 20:00:00');", "0 20 L 6,12 0-6",
+           utc("2022-08-20 03:44:02"), "UTC", [utc("2022-12-01 20:00:00")], False, False)
+    single("$e = new CronExpression('0 20 * 6,12 *');\n        $expected = new \\DateTime('2022-12-01 20:00:00');", "0 20 * 6,12 *",
+           utc("2022-08-20 03:44:02"), "UTC", [utc("2022-12-01 20:00:00")], False, False)
+    single("$prev = $cron->getPreviousRunDate(new \\DateTimeImmutable('2021-09-07T09:36:00Z'));", "0 0 1 1 *", utc("2021-09-07 09:36:00"), "UTC",
+           [utc("2021-01-01")], True, False)
+
+    # 訊息只有第一筆有斷言；第二筆上游只要求例外類別。
+    for snippet, expression, message in [("$e = new CronExpression('0 * * * * ? *');", "0 * * * * ? *", "6 is not a valid position"),
+                                         ("$cron = new CronExpression('* * * 1');", "* * * 1", "")]:
+        line, args, _ = case(line_of(test, snippet), expression, utc("2020-01-01"), "UTC", [], False, True, total=1)
+        rows.append((line, args, {"throw": {"class": "InvalidArgumentException", "message_part": s(message)}}))
+    first_file = len(rows)
+
+    # 標了 RequiresPhp('<=8.0.22') 的測試，上游在 8.1 以後就跳過，不收。
+    functions = re.split(r"\n    (?=(?:public|protected) (?:static )?function )", zones)
+    offset, skip = functions[0].count("\n") + 1, "#[RequiresPhp" in functions[0][-200:]
+    call = re.compile(r'\$dtCurrent = \$this->createDateTimeExactly\("([^"]+)", \$tz\);'
+                      r'|\$dtExpected = \$this->createDateTimeExactly\("([^"]+)", \$tz\);'
+                      r'|\$tz = new \\DateTimeZone\("([^"]+)"\);|(?:\$expression = |new CronExpression\()"([^"]+)"'
+                      r'|assertEquals\(\$dtExpected, \$cron->get(Next|Previous)RunDate\(\$dtCurrent(?:, 0, (true|false), \$tz->getName\(\))?\)\);')
+    for body in functions[1:]:
+        if not skip and "foreach" not in body and "getMultipleRunDates" not in body and "testIssue111" not in body:
+            current = expected = zone = expression = None
+            for m in call.finditer(body):
+                current, expected, zone, expression = m[1] or current, m[2] or expected, m[3] or zone, m[4] or expression
+                if m[5]:
+                    rows.append(case(offset + body.count("\n", 0, m.start()), expression, exact(current), zone, [exact(expected)],
+                                     m[5] == "Previous", m[6] == "true"))
+        offset, skip = offset + body.count("\n") + 1, "#[RequiresPhp" in body[-200:]
+    begin = zones.index("$examples = [")
+    for m in re.compile(r'\["([^"]+)", "([^"]+)", "([^"]+)"\]').finditer(zones, begin, zones.index("];", begin)):
+        rows.append(case(zones.count("\n", 0, m.start()) + 1, m[1], exact(m[2]), "Australia/Lord_Howe", [exact(m[3])], False, False))
+    begin = zones.index("function dayLightSavingExamples(")
+    example = re.compile(r'yield \'[^\']+\' => \[\s+"([^"]+)",\s+\[([^\]]+)\],\s+new \\DateTimeZone\("([^"]+)"\),\s+"([^"]+)",\s+"([^"]+)",')
+    for m in example.finditer(zones, begin, zones.index("\n    }\n", begin)):  # 往後與往前各找一次，筆數相同、順序相反
+        dates, line = [exact(d) for d in re.findall(r'"([^"]+)"', m[2])], zones.count("\n", 0, m.start()) + 1
+        rows.append(case(line, m[1], exact(m[4]), m[3], dates, False, True))
+        rows.append(case(line, m[1], exact(m[5]), m[3], dates[::-1], True, True))
+
+    # 寫法不同、上面的樣式認不出來的四個測試，逐筆列出。多筆的結果上游只要求「都有出現」，這裡照時間順序寫。
+    def dst(snippet, *args, **options):
+        rows.append(case(line_of(zones, snippet), *args, **options))
+
+    dst('"!Y-m-d H:i:s", "2021-03-28 14:55:03", $tz);', "0 1 * * 0", "2021-03-28 14:55:03+01:00", "Europe/London",
+        ["2021-03-28 02:00:00+01:00"], True, False)
+    howe = "Australia/Lord_Howe"
+    dst('$dtCurrent = $this->createDateTimeExactly("2026-10-04 01:59+10:30", $tz);', "30 2 * * *", exact("2026-10-04 01:59+10:30"), howe,
+        [exact("2026-10-03 02:30+10:30")], True, True)
+    late = ["2026-10-04 02:31+11:00", "2026-10-04 03:00+11:00", "2026-10-04 23:00+11:00", "2026-10-05 02:29+11:00"]
+    for current in late:
+        dst("foreach ([" + ", ".join(f'"{d}"' for d in late) + "] as $dtString) {", "30 2 * * *", exact(current), howe,
+            [exact("2026-10-04 02:30+11:00")], True, True)
+    dst('$dtCurrent = $this->createDateTimeExactly("2026-10-04 03:00+11:00", $tz);', "0 2 * * *", exact("2026-10-04 03:00+11:00"), howe,
+        [exact("2026-10-03 02:00+10:30")], True, True)
+    for name, nth, expression in [("testOffsetIncrementsEveryOtherHour", 0, "0 */2 * * *"), ("testOffsetIncrementsEveryOtherHour", 1, "0 1-23/2 * * *"),
+                                  ("testOffsetIncrementsMidnight", 0, "@hourly"), ("testOffsetDecrementsMidnight", 0, "@hourly")]:
+        begin = zones.index(f"function {name}(")
+        body = zones[begin:zones.index("\n    }\n", begin)]
+        if re.findall(r"\$expression = [\"']([^\"']+)", body)[nth] != expression:
+            raise ValueError(name)
+        zone = re.search(r'DateTimeZone\("([^"]+)"\)', body)[1]
+        listed = list(re.finditer(r"\$expected = \[(.*?)\];", body, re.S))[nth]
+        dates = [exact(d) for d in re.findall(r'"([^"]+)"', listed[1])]
+        line = zones.count("\n", 0, begin + listed.start()) + 1
+        rows.append(case(line, expression, dates[0], zone, dates, False, True))
+        rows.append(case(line, expression, dates[-1], zone, dates[::-1], True, True))
+
+    unique = {}
+    for n, row in enumerate(rows):
+        unique.setdefault(json.dumps(row[1]), (*row, int(n >= first_file)))
+    if (len(rows), len(unique)) != CRON_ROWS:
+        raise ValueError(f"cron: {len(rows)} rows, {len(unique)} unique")
+    return list(unique.values())
+
+
+CRON_ROWS = (134, 130)  # 全部、去掉重複之後
+
+
+def dotenv_cases(test):
+    """兩張資料表，加上表外面那一段執行 shell 指令的案例裡，唯一被跳脫、不會真的執行的一筆。
+
+    其餘會執行指令的不收；用到環境變數的三筆也不收。
+    """
+    newline = "\ue000"  # '...'."\n..." 的串接先換成一個佔位字元，行號才不會變
+    test, joined = re.subn(r"""'\."((?:\\n)?)([^"\\$\n]*)"(?=[,\]])""", lambda m: (newline if m[1] else "") + m[2] + "'", test)
+    test, repeated = re.subn(r"'\.str_repeat\('\$\{', 30\)", "${" * 30 + "'", test)
+    if (joined, repeated) != (3, 1):
+        raise ValueError(f"dotenv: {joined} joins, {repeated} repeats")
+
+    def fix(value):
+        return s(value["v"].replace(newline, "\n"))
+
+    rows = [(n, [fix(r[0])], {"return": r[1]}) for n, r in table(test, "getEnvData", "$tests = [")
+            if not re.search(r"\$(?:LOCAL|REMOTE|SERVERVAR)\b", r[0]["v"])]
+    rows += [(n, [fix(r[0])], {"throw": {"class": "Symfony\\Component\\Dotenv\\Exception\\FormatException", "message": r[1]}})
+             for n, r in table(test, "getEnvDataWithFormatErrors", "$tests = [")]
+    rows.append((line_of(test, """['FOO="\\\\\\\\\\\\$(echo hi)"', ['FOO' => '\\$(echo hi)']],"""), [s('FOO="\\\\\\$(echo hi)"')],
+                 {"return": {"t": "map", "v": [[s("FOO"), s("\\$(echo hi)")]]}}))
+    if len(rows) != DOTENV_ROWS:
+        raise ValueError(f"dotenv: {len(rows)} rows")
+    return rows
+
+
+DOTENV_ROWS = 157
+
+
 def line_of(source, snippet):
     if source.count(snippet) != 1:
         raise ValueError(f"expected exactly one {snippet!r}")
@@ -442,8 +638,8 @@ def b(v):
     return {"t": "bool", "v": v}
 
 
-def public_cases(task, test):
-    """回傳 [(行號, 參數, 原測試的斷言)]。"""
+def public_cases(task, test, *more):
+    """回傳 [(行號, 參數, 原測試的斷言)]；案例分散在好幾個測試檔時，最後多一項是第幾個檔案。"""
     if task == "01-compare-rules":
         # 原測試把參數嵌進 "greater_than[{$second}]" 再跑整個驗證流程；$second 是 null 時函式收到的是空字串。
         # 這裡改成直接呼叫：[方法名, 值, 參數]。testNotInList 用的是另一個函式，不收。
@@ -483,6 +679,10 @@ def public_cases(task, test):
         return sort_cases(test)
     if task == "13-number-format":
         return number_cases(test)
+    if task == "14-cron-run-dates":
+        return cron_cases(test, *more)
+    if task == "15-dotenv-parse":
+        return dotenv_cases(test)
     if task == "08-header-split":
         return [(n, r[1:], {"return": r[0]}) for n, r in table(test, "provideHeaderToSplit")]
     if task == "10-fraction-format":
@@ -551,10 +751,12 @@ def build(source):
                 })
             files[f"tasks/{task}/dependency.php"] = b"\n".join(parts)
             meta["dependency"] = notes[0] if single else notes
+        names = [spec["test"], *spec.get("more_tests", [])]
+        more = [source.get(spec["repo"], name).decode() for name in names[1:]]
         cases, asserted = [], {}
-        for n, (line, args, outcome) in enumerate(public_cases(task, test), 1):
+        for n, (line, args, outcome, *which) in enumerate(public_cases(task, test, *more), 1):
             case_id = f"pub-{n:02d}"
-            cases.append({"id": case_id, "source": f"{spec['test']}:{line}", "args": args})
+            cases.append({"id": case_id, "source": f"{names[which[0] if which else 0]}:{line}", "args": args})
             asserted[case_id] = outcome
         files[f"tasks/{task}/original.php"] = excerpt
         files[f"tasks/{task}/source.json"] = (json.dumps(meta, indent=2) + "\n").encode()

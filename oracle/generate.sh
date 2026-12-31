@@ -31,9 +31,15 @@ generate() { # 題目代號 案例檔 輸出檔
   fi
 }
 
+set -- "${@%/}" # 用 Tab 補完目錄名會多一個斜線
+for name in "$@"; do
+  [[ "$name" != */* && -f "$ROOT/tasks/$name/original.php" ]] || { echo "沒有這一題：$name" >&2; exit 1; }
+done
 mkdir -p "$ROOT/answers"
+# 不給參數是全部；也可以只列幾題，例如 ./oracle/generate.sh 03-size-to-bytes
 for dir in "$ROOT"/tasks/*/; do
   task="$(basename "$dir")"
+  [[ $# -eq 0 || " $* " == *" $task "* ]] || continue
   generate "$task" "/work/tasks/$task/public_cases.json" "${dir}public_expected.json"
   generate "$task" "/work/hidden/$task.json" "$ROOT/answers/$task.json"
 done

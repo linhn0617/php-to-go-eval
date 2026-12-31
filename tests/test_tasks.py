@@ -24,11 +24,14 @@ VISIBLE = {
     "task.md", "types.go",
 }
 # 會呼叫到另一個類別的題目，多一份那個類別的節錄。
-DEPENDENCY = {"04-truncate", "10-fraction-format", "11-yaml-inline", "12-multisort", "13-number-format"}
-# 會丟例外的題目，各自只會丟這一種。
-THROWS = {"03-size-to-bytes": "InvalidArgumentException", "08-header-split": "InvalidArgumentException",
-          "09-parse-path": "InvalidArgumentException", "12-multisort": "InvalidArgumentException",
-          "11-yaml-inline": "Symfony\\Component\\Yaml\\Exception\\ParseException"}
+DEPENDENCY = {"04-truncate", "10-fraction-format", "11-yaml-inline", "12-multisort", "13-number-format",
+              "14-cron-run-dates", "15-dotenv-parse"}
+# 會丟例外的題目，各自只會丟這幾種。
+THROWS = {"03-size-to-bytes": {"InvalidArgumentException"}, "08-header-split": {"InvalidArgumentException"},
+          "09-parse-path": {"InvalidArgumentException"}, "12-multisort": {"InvalidArgumentException"},
+          "11-yaml-inline": {"Symfony\\Component\\Yaml\\Exception\\ParseException"},
+          "14-cron-run-dates": {"InvalidArgumentException", "OutOfRangeException"},
+          "15-dotenv-parse": {"Symfony\\Component\\Dotenv\\Exception\\FormatException"}}
 # 上游測試本身用 assertEqualsWithDelta 比對的題目，公開答案和上游期望值只要求在同一個誤差內。
 DELTA = {"02-date-to-excel": 1e-5}
 # 曆法常數 1900 同時是隱藏案例必須用到的年份。原始碼節錄（original.php）裡固定的這幾段字串不算洩漏，
@@ -227,6 +230,8 @@ class Tasks(unittest.TestCase):
                                  ("11-yaml-inline", "correct", 0), ("11-yaml-inline", "wrong_big_integer_float", 1),
                                  ("12-multisort", "correct", 0), ("12-multisort", "wrong_keep_integer_keys", 1),
                                  ("13-number-format", "correct", 0), ("13-number-format", "wrong_two_digit_exponent", 1),
+                                 ("14-cron-run-dates", "correct", 0), ("14-cron-run-dates", "wrong_gap_backward", 1),
+                                 ("15-dotenv-parse", "correct", 0), ("15-dotenv-parse", "wrong_join", 1),
                                  ("04-truncate", "correct", 0), ("04-truncate", "wrong_no_dotall", 0)]:
             with self.subTest(f"{task}/{name}"), tempfile.TemporaryDirectory() as directory:
                 copy = Path(directory) / "work"
@@ -348,13 +353,26 @@ class Tasks(unittest.TestCase):
         self.assertEqual(inspect.signature(grade.grade).parameters["timeout"].default, grade.CASE_TIMEOUT)
 
 
+    def test_wrapper_in_task_text_is_the_one_that_runs(self):
+        """task.md 印給受測者看的那段 PHP，要和 generate.php 實際執行的一字不差。"""
+        wrappers = []
+        for part in re.split(r"^    (?='[\w-]+' => \[$)", (ROOT / "oracle" / "generate.php").read_text(), flags=re.M):
+            if found := re.search(r"^        'wrapper' => <<<'PHP'\n(.*?)^            PHP,$", part, re.M | re.S):
+                wrappers.append((re.match(r"'([\w-]+)'", part)[1], found[1]))
+        self.assertEqual([task for task, _ in wrappers], ["14-cron-run-dates", "15-dotenv-parse"])
+        for task, code in wrappers:
+            text = (ROOT / "tasks" / task / "task.md").read_text()
+            self.assertIn(f"```php\n{inspect.cleandoc(code)}\n```\n", text, task)
+
+
 class References(unittest.TestCase):
     def test_correct_solutions_match_php_on_random_inputs(self):
         """固定種子的小規模隨機比對，抓參考實作在案例以外的輸入答錯；大規模的用 references/fuzz.py 跑。"""
         for task in fuzz.CASES:
             with self.subTest(task):
-                *_, different = fuzz.compare(task, ROOT / "references" / task / "correct" / "solution.go", 3000, 1)
+                *_, skipped, different = fuzz.compare(task, ROOT / "references" / task / "correct" / "solution.go", 3000, 1)
                 self.assertEqual(different, [])
+                self.assertLess(skipped, 300, "超出題目範圍的輸入太多，比對等於沒做")
 
 
 class OfficialAnswers(unittest.TestCase):
@@ -387,7 +405,7 @@ class OfficialAnswers(unittest.TestCase):
                 self.assertEqual(outcome.get("diagnostics"), WARNINGS.get((task, case_id)), f"{task} {case_id}")
                 if "throw" in outcome:
                     self.assertIn(task, THROWS)
-                    self.assertEqual(outcome["throw"]["class"], THROWS[task])
+                    self.assertIn(outcome["throw"]["class"], THROWS[task])
 
     def test_public_answers_match_upstream_assertions(self):
         assertions = json.loads((ROOT / "oracle" / "upstream_assertions.json").read_text())

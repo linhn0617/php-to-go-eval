@@ -1,0 +1,172 @@
+{
+  "repo": "dragonmantank/cron-expression",
+  "commit": "4189372ffeff09bf14f731f67a9de90c7b413ebe",
+  "file": "src/Cron/CronExpression.php",
+  "lines": [
+    [
+      30,
+      79
+    ],
+    [
+      174,
+      253
+    ],
+    [
+      315,
+      383
+    ],
+    [
+      446,
+      590
+    ]
+  ],
+  "url": [
+    "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/CronExpression.php#L30-L79",
+    "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/CronExpression.php#L174-L253",
+    "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/CronExpression.php#L315-L383",
+    "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/CronExpression.php#L446-L590"
+  ],
+  "test_url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/tests/Cron/CronExpressionTest.php",
+  "file_context": [
+    "declare(strict_types=1);",
+    "namespace Cron;",
+    "use DateTime;",
+    "use DateTimeImmutable;",
+    "use DateTimeInterface;",
+    "use DateTimeZone;",
+    "use Exception;",
+    "use InvalidArgumentException;",
+    "use RuntimeException;",
+    "class CronExpression"
+  ],
+  "excerpt_sha256": "6ecd9bd98f484d57c14e21b686d1f10f0b31d58fd330e1c94dd8c0e4e45f6b23",
+  "full_file_sha256": "d257d01d5f331236e20854c4b0bb611e8dbcc41d9f2c09fa1398a30e00027ca2",
+  "dependency": [
+    {
+      "file": "src/Cron/FieldInterface.php",
+      "lines": [
+        5,
+        46
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/FieldInterface.php#L5-L46",
+      "file_context": [
+        "namespace Cron;",
+        "interface FieldInterface"
+      ],
+      "excerpt_sha256": "75e847caf3981b4badc1979a9d6d6e3caffcf536a0bec0046db5e243415732f2",
+      "full_file_sha256": "158a32eded9733c46b9eb36dc61280aa5dfbd03cf7882ed4f6cd9aabdafca79a"
+    },
+    {
+      "file": "src/Cron/AbstractField.php",
+      "lines": [
+        5,
+        345
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/AbstractField.php#L5-L345",
+      "file_context": [
+        "namespace Cron;",
+        "abstract class AbstractField implements FieldInterface"
+      ],
+      "excerpt_sha256": "6be48c91d0354d66a31834605ef3a5a4b4263419e6c4f238ccec51228e7c51e5",
+      "full_file_sha256": "8aa149c3b534521fa552711ef2fac2b358cc6bee4a17fcb7cb91068062c56935"
+    },
+    {
+      "file": "src/Cron/MinutesField.php",
+      "lines": [
+        5,
+        104
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/MinutesField.php#L5-L104",
+      "file_context": [
+        "namespace Cron;",
+        "class MinutesField extends AbstractField"
+      ],
+      "excerpt_sha256": "a0ff23f8812b968ab4175d31c86785f898284ac7bc6a5ae5f04ff00bd08d25ac",
+      "full_file_sha256": "0c252110936b309818b4c5747547af0a4a9698de01aeeffc725e3851ae3b643c"
+    },
+    {
+      "file": "src/Cron/HoursField.php",
+      "lines": [
+        5,
+        227
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/HoursField.php#L5-L227",
+      "file_context": [
+        "namespace Cron;",
+        "class HoursField extends AbstractField"
+      ],
+      "excerpt_sha256": "5832e1fdb9458ab92913b0e7f83a1b4c046a6e2b5d164a1d0107d33c0addac6b",
+      "full_file_sha256": "a3700e4796bf227c2e24abb719d82b0443aa0fcef14aec13ab72bababe9d2694"
+    },
+    {
+      "file": "src/Cron/DayOfMonthField.php",
+      "lines": [
+        5,
+        164
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/DayOfMonthField.php#L5-L164",
+      "file_context": [
+        "namespace Cron;",
+        "class DayOfMonthField extends AbstractField"
+      ],
+      "excerpt_sha256": "4c55e93e640d01baa8069193d8362891f26e447625106ae43070bc60ea47b088",
+      "full_file_sha256": "b69d63d2a2890106c1bc544f31cb8df097012018bfb845f97b4d23ca3df538eb"
+    },
+    {
+      "file": "src/Cron/MonthField.php",
+      "lines": [
+        5,
+        61
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/MonthField.php#L5-L61",
+      "file_context": [
+        "namespace Cron;",
+        "class MonthField extends AbstractField"
+      ],
+      "excerpt_sha256": "e0dcd0e19c449a943834525032f364e55a8f15d18c9ecc5178ebe79c9bd0169e",
+      "full_file_sha256": "96ef40989010fba773e494f35e378894a18a9e08def04508995328aa74c49b49"
+    },
+    {
+      "file": "src/Cron/DayOfWeekField.php",
+      "lines": [
+        5,
+        194
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/DayOfWeekField.php#L5-L194",
+      "file_context": [
+        "namespace Cron;",
+        "class DayOfWeekField extends AbstractField"
+      ],
+      "excerpt_sha256": "28a49a4e58e8139b4644058a795bf2554a2cfa1caf001d3297e25c9ab9da2ca4",
+      "full_file_sha256": "e10b47a3189aeec98681f699b8ecf2ea216e8f7b87f3aab8ed92618f06fd2f79"
+    },
+    {
+      "file": "src/Cron/FieldFactoryInterface.php",
+      "lines": [
+        3,
+        8
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/FieldFactoryInterface.php#L3-L8",
+      "file_context": [
+        "namespace Cron;",
+        "interface FieldFactoryInterface"
+      ],
+      "excerpt_sha256": "a019743a86365809e309bf3835917621400d09d50cb0906062ea293289f13611",
+      "full_file_sha256": "54559d46e350bbf26a2d8b56efcd98dc2a87c595e32f2a7d9baaab04836e1ed5"
+    },
+    {
+      "file": "src/Cron/FieldFactory.php",
+      "lines": [
+        5,
+        52
+      ],
+      "url": "https://github.com/dragonmantank/cron-expression/blob/4189372ffeff09bf14f731f67a9de90c7b413ebe/src/Cron/FieldFactory.php#L5-L52",
+      "file_context": [
+        "namespace Cron;",
+        "class FieldFactory implements FieldFactoryInterface"
+      ],
+      "excerpt_sha256": "32cbf878b973b39f5b34945812e6e71b9d560090c179820b3981c3b9415deb39",
+      "full_file_sha256": "144f646ff009a6251fa5b2a1826c63ed6e7c99c317746ad18fccbc00dcc4d29a"
+    }
+  ]
+}

@@ -36,6 +36,7 @@
 
 ```sh
 ./oracle/generate.sh                    # 重新執行 PHP，寫入 answers/ 與 tasks/*/public_expected.json
+./oracle/generate.sh 15-dotenv-parse    # 只重跑指定的題目
 python3 -I oracle/upstream.py check     # 確認節錄和上游逐字相同，需要網路
 ```
 
@@ -54,7 +55,7 @@ python3 grade.py 07-format-time references/07-format-time/wrong_round/solution.g
 ## 測試
 
 ```sh
-python3 tests/run_all.py                # 全部，4 個行程同時跑，看機器負載；343 個測試最近一次約 39 分鐘
+python3 tests/run_all.py                # 全部，4 個行程同時跑，看機器負載；共 367 個測試，要跑半小時以上
 python3 tests/run_all.py test_tasks test_grade   # 只跑這幾個檔案，GitHub 上的自動測試就是跑這兩個
 python3 -m unittest tests.test_run      # 只跑一個檔案
 python3 sandbox_check.py                # 列出沙盒每一項檢查的結果
