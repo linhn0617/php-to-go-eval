@@ -1,0 +1,265 @@
+{
+  "task": "12-multisort",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 3,
+  "seed": 516132740,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 17837,
+      "cacheReadInputTokens": 69436,
+      "cacheCreationInputTokens": 34950,
+      "webSearchRequests": 0,
+      "costUSD": 0.32512959999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11994,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34950,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 34950,
+    "cache_read_input_tokens": 69436,
+    "output_tokens": 17837,
+    "output_tokens_details": {
+      "thinking_tokens": 11994
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34950,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.32512959999999996,
+  "max_run_usd": 2.0,
+  "num_turns": 4,
+  "seconds": 129.85,
+  "exit_code": 0,
+  "started_at": "2026-12-31T10:28:16+08:00",
+  "attempts": [
+    {
+      "tool": "Bash",
+      "programs": [
+        "php"
+      ],
+      "paths": [],
+      "blocked": true,
+      "input": "{\"command\": \"cat original.php dependency.php types.go solution.go public_test.go; cat public_cases.json; head -c 1500 public_expected.json; echo; go version; which php; ls -R internal .claude\"}"
+    }
+  ],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "3a4030c35b66a536d3f1f7e315132e3680c8bf8d250df8b11680d735ab6774d0",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"cmp\"\n\t\"slices\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// Multisort 對應 Yiisoft\\Arrays\\ArraySorter::multisort，回傳排序後的陣列。\nfunc Multisort(array Array, key any, direction any, sortFlag any) (Array, error) {\n\tcount := len(array.Entries)\n\tif count == 0 {\n\t\treturn array, nil\n\t}\n\n\tvar keys []any\n\tif k, ok := key.(Array); ok {\n\t\tfor _, e := range k.Entries {\n\t\t\tkeys = append(keys, e.Value)\n\t\t}\n\t} else {\n\t\tkeys = []any{key}\n\t}\n\tif len(keys) == 0 {\n\t\treturn array, nil\n\t}\n\n\tdirs, dirIsArray := direction.(Array)\n\tif dirIsArray && len(dirs.Entries) != len(keys) {\n\t\treturn Array{}, &PHPException{\"InvalidArgumentException\", \"The length of $direction parameter must be the same as that of $keys.\"}\n\t}\n\tflags, flagIsArray := sortFlag.(Array)\n\tif flagIsArray && len(flags.Entries) != len(keys) {\n\t\treturn Array{}, &PHPException{\"InvalidArgumentException\", \"The length of $sortFlag parameter must be the same as that of $keys.\"}\n\t}\n\n\ttype column struct {\n\t\tdesc  bool\n\t\tflag  int64\n\t\tcells []msCell\n\t}\n\tcolumns := make([]column, len(keys))\n\tfor i := range columns {\n\t\td, f := direction, sortFlag\n\t\tif dirIsArray {\n\t\t\td = dirs.Entries[i].Value\n\t\t}\n\t\tif flagIsArray {\n\t\t\tf = flags.Entries[i].Value\n\t\t}\n\t\tc := &columns[i]\n\t\tc.desc = d.(int64) == 3\n\t\tc.flag = f.(int64)\n\t\tname := keys[i].(string)\n\t\tc.cells = make([]msCell, count)\n\t\tfor j, e := range array.Entries {\n\t\t\tc.cells[j] = msPrepare(msLookup(e.Value, name), c.flag)\n\t\t}\n\t}\n\n\torder := make([]int, count)\n\tfor i := range order {\n\t\torder[i] = i\n\t}\n\t// 原函式以原始位置作最後的決勝欄，所以等同穩定排序。\n\tslices.SortStableFunc(order, func(a, b int) int {\n\t\tfor i := range columns {\n\t\t\tc := &columns[i]\n\t\t\tx, y := &c.cells[a], &c.cells[b]\n\t\t\tvar r int\n\t\t\tswitch c.flag {\n\t\t\tcase 0:\n\t\t\t\tr = msRegular(x, y)\n\t\t\tcase 1:\n\t\t\t\tr = cmp.Compare(x.num, y.num)\n\t\t\tcase 2, 10:\n\t\t\t\tr = strings.Compare(x.str, y.str)\n\t\t\tcase 6, 14:\n\t\t\t\tr = msNatural(x.str, y.str, c.flag == 14)\n\t\t\t}\n\t\t\tif r != 0 {\n\t\t\t\tif c.desc {\n\t\t\t\t\treturn -r\n\t\t\t\t}\n\t\t\t\treturn r\n\t\t\t}\n\t\t}\n\t\treturn 0\n\t})\n\n\t// array_multisort 保留字串鍵，整數鍵依新順序重新編號。\n\tout := Array{Entries: make([]Entry, count)}\n\tnext := int64(0)\n\tfor i, j := range order {\n\t\te := array.Entries[j]\n\t\tif _, ok := e.Key.(int64); ok {\n\t\t\te.Key = next\n\t\t\tnext++\n\t\t}\n\t\tout.Entries[i] = e\n\t}\n\treturn out, nil\n}\n\nfunc msLookup(element any, name string) any {\n\ta, ok := element.(Array)\n\tif !ok {\n\t\treturn nil\n\t}\n\t// 標準十進位整數字串的鍵在 PHP 裡就是整數鍵。\n\tn, err := strconv.ParseInt(name, 10, 64)\n\tisInt := err == nil && strconv.FormatInt(n, 10) == name\n\tfor _, e := range a.Entries {\n\t\tswitch k := e.Key.(type) {\n\t\tcase string:\n\t\t\tif k == name {\n\t\t\t\treturn e.Value\n\t\t\t}\n\t\tcase int64:\n\t\t\tif isInt && k == n {\n\t\t\t\treturn e.Value\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}\n\n// msNumeric 是 is_numeric_string 的結果。\ntype msNumeric struct {\n\tok    bool\n\tisInt bool\n\ti     int64\n\tf     float64\n\toflow int // 整數寫法超出 int64 時為 ±1\n}\n\ntype msCell struct {\n\tv   any\n\tnum float64   // SORT_NUMERIC\n\tstr string    // SORT_STRING、SORT_NATURAL，以及 SORT_REGULAR 的字串形式\n\tn   msNumeric // SORT_REGULAR 的字串值\n}\n\nfunc msPrepare(v any, flag int64) msCell {\n\tc := msCell{v: v}\n\tswitch flag {\n\tcase 1:\n\t\tswitch x := v.(type) {\n\t\tcase bool:\n\t\t\tif x {\n\t\t\t\tc.num = 1\n\t\t\t}\n\t\tcase int64:\n\t\t\tc.num = float64(x)\n\t\tcase float64:\n\t\t\tc.num = x\n\t\tcase string:\n\t\t\ts := strings.TrimLeft(x, msSpaces)\n\t\t\tc.num, _ = msParseFloat(s[:msNumberLen(s)])\n\t\t}\n\tcase 0:\n\t\tc.str = msString(v)\n\t\tif s, ok := v.(string); ok {\n\t\t\tc.n = msParseNumeric(s)\n\t\t}\n\tcase 10:\n\t\tb := []byte(msString(v))\n\t\tfor i, ch := range b {\n\t\t\tif ch >= 'A' && ch <= 'Z' {\n\t\t\t\tb[i] = ch + 'a' - 'A'\n\t\t\t}\n\t\t}\n\t\tc.str = string(b)\n\tdefault:\n\t\tc.str = msString(v)\n\t}\n\treturn c\n}\n\nconst msSpaces = \" \\t\\n\\r\\v\\f\"\n\nfunc msDigit(c byte) bool { return c >= '0' && c <= '9' }\n\n// msNumberLen 回傳 s 開頭可當作十進位數字的長度，沒有就是 0。\nfunc msNumberLen(s string) int {\n\ti := 0\n\tdigits := func() int {\n\t\tstart := i\n\t\tfor i < len(s) && msDigit(s[i]) {\n\t\t\ti++\n\t\t}\n\t\treturn i - start\n\t}\n\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\ti++\n\t}\n\tn := digits()\n\tif i < len(s) && s[i] == '.' {\n\t\ti++\n\t\tn += digits()\n\t}\n\tif n == 0 {\n\t\treturn 0\n\t}\n\tend := i\n\tif i < len(s) && (s[i] == 'e' || s[i] == 'E') {\n\t\ti++\n\t\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\t\ti++\n\t\t}\n\t\tif digits() > 0 {\n\t\t\tend = i\n\t\t}\n\t}\n\treturn end\n}\n\nfunc msParseFloat(s string) (float64, error) {\n\tif s == \"\" {\n\t\treturn 0, nil\n\t}\n\treturn strconv.ParseFloat(s, 64) // 超出範圍時回傳 ±Inf 或 0，與 PHP 相同\n}\n\nfunc msParseNumeric(str string) msNumeric {\n\ts := strings.TrimLeft(str, msSpaces)\n\tl := msNumberLen(s)\n\tif l == 0 || strings.TrimLeft(s[l:], msSpaces) != \"\" {\n\t\treturn msNumeric{}\n\t}\n\tnum := s[:l]\n\tr := msNumeric{ok: true}\n\tif !strings.ContainsAny(num, \".eE\") {\n\t\ti, err := strconv.ParseInt(num, 10, 64)\n\t\t// PHP 在邊界值用 strcmp 判斷，後面有空白的 PHP_INT_MIN 會被當成溢位。\n\t\tminWithSpace := err == nil && i == -1<<63 && len(s) > l\n\t\tif err == nil && !minWithSpace {\n\t\t\tr.isInt, r.i, r.f = true, i, float64(i)\n\t\t\treturn r\n\t\t}\n\t\tr.oflow = 1\n\t\tif num[0] == '-' {\n\t\t\tr.oflow = -1\n\t\t}\n\t}\n\tr.f, _ = msParseFloat(num)\n\treturn r\n}\n\n// msString 是 PHP 的 (string) 轉型，浮點數用預設的 precision=14。\nfunc msString(v any) string {\n\tswitch x := v.(type) {\n\tcase bool:\n\t\tif x {\n\t\t\treturn \"1\"\n\t\t}\n\tcase int64:\n\t\treturn strconv.FormatInt(x, 10)\n\tcase float64:\n\t\treturn msFormatFloat(x)\n\tcase string:\n\t\treturn x\n\t}\n\treturn \"\"\n}\n\nfunc msFormatFloat(f float64) string {\n\ts := strconv.FormatFloat(f, 'e', 13, 64)\n\tsign := \"\"\n\tif s[0] == '-' {\n\t\tsign, s = \"-\", s[1:]\n\t}\n\tmantissa, exponent, _ := strings.Cut(s, \"e\")\n\texp, _ := strconv.Atoi(exponent)\n\tdigits := strings.TrimRight(strings.Replace(mantissa, \".\", \"\", 1), \"0\")\n\tif digits == \"\" {\n\t\treturn sign + \"0\"\n\t}\n\tpoint := exp + 1\n\tswitch {\n\tcase point < -3 || point > 14:\n\t\trest := digits[1:]\n\t\tif rest == \"\" {\n\t\t\trest = \"0\"\n\t\t}\n\t\te := strconv.Itoa(exp)\n\t\tif exp >= 0 {\n\t\t\te = \"+\" + e\n\t\t}\n\t\treturn sign + digits[:1] + \".\" + rest + \"E\" + e\n\tcase point <= 0:\n\t\treturn sign + \"0.\" + strings.Repeat(\"0\", -point) + digits\n\tcase point >= len(digits):\n\t\treturn sign + digits + strings.Repeat(\"0\", point-len(digits))\n\t}\n\treturn sign + digits[:point] + \".\" + digits[point:]\n}\n\nfunc msTruthy(v any) bool {\n\tswitch x := v.(type) {\n\tcase bool:\n\t\treturn x\n\tcase int64:\n\t\treturn x != 0\n\tcase float64:\n\t\treturn x != 0\n\tcase string:\n\t\treturn x != \"\" && x != \"0\"\n\t}\n\treturn false\n}\n\nfunc msBool(a, b bool) int {\n\tif a == b {\n\t\treturn 0\n\t}\n\tif a {\n\t\treturn 1\n\t}\n\treturn -1\n}\n\n// msRegular 是 PHP 8 的 zend_compare。\nfunc msRegular(a, b *msCell) int {\n\tas, aStr := a.v.(string)\n\tbs, bStr := b.v.(string)\n\tswitch {\n\tcase a.v == nil && bStr:\n\t\treturn -cmp.Compare(len(bs), 0)\n\tcase b.v == nil && aStr:\n\t\treturn cmp.Compare(len(as), 0)\n\t}\n\t_, aBool := a.v.(bool)\n\t_, bBool := b.v.(bool)\n\tif aBool || bBool || a.v == nil || b.v == nil {\n\t\treturn msBool(msTruthy(a.v), msTruthy(b.v))\n\t}\n\tswitch {\n\tcase aStr && bStr:\n\t\tx, y := a.n, b.n\n\t\tif !x.ok || !y.ok || (x.oflow != 0 && x.oflow == y.oflow && x.f-y.f == 0) {\n\t\t\treturn strings.Compare(as, bs)\n\t\t}\n\t\tif x.isInt && y.isInt {\n\t\t\treturn cmp.Compare(x.i, y.i)\n\t\t}\n\t\tif x.isInt && y.oflow != 0 {\n\t\t\treturn -y.oflow\n\t\t}\n\t\tif y.isInt && x.oflow != 0 {\n\t\t\treturn x.oflow\n\t\t}\n\t\tif !x.isInt && !y.isInt && x.f == y.f && x.f-x.f != 0 { // 同號無限大\n\t\t\treturn strings.Compare(as, bs)\n\t\t}\n\t\treturn cmp.Compare(x.f, y.f)\n\tcase aStr:\n\t\treturn -msNumberVsString(b, a)\n\tcase bStr:\n\t\treturn msNumberVsString(a, b)\n\t}\n\tif x, ok := a.v.(int64); ok {\n\t\tif y, ok := b.v.(int64); ok {\n\t\t\treturn cmp.Compare(x, y)\n\t\t}\n\t}\n\treturn cmp.Compare(msFloat(a.v), msFloat(b.v))\n}\n\nfunc msFloat(v any) float64 {\n\tif i, ok := v.(int64); ok {\n\t\treturn float64(i)\n\t}\n\tf, _ := v.(float64)\n\treturn f\n}\n\n// msNumberVsString 比較 int 或 float 與字串。\nfunc msNumberVsString(num, str *msCell) int {\n\tif !str.n.ok {\n\t\treturn strings.Compare(num.str, str.v.(string))\n\t}\n\tif i, ok := num.v.(int64); ok && str.n.isInt {\n\t\treturn cmp.Compare(i, str.n.i)\n\t}\n\treturn cmp.Compare(msFloat(num.v), str.n.f)\n}\n\n// msNatural 是 PHP 的 strnatcmp_ex。\nfunc msNatural(a, b string, foldCase bool) int {\n\tif a == \"\" || b == \"\" {\n\t\treturn cmp.Compare(len(a), len(b))\n\t}\n\tat := func(s string, i int) byte {\n\t\tif i < len(s) {\n\t\t\treturn s[i]\n\t\t}\n\t\treturn 0\n\t}\n\tspace := func(c byte) bool { return c == ' ' || (c >= '\\t' && c <= '\\r') }\n\tupper := func(c byte) byte {\n\t\tif c >= 'a' && c <= 'z' {\n\t\t\treturn c - ('a' - 'A')\n\t\t}\n\t\treturn c\n\t}\n\ti, j := 0, 0\n\tfor i+1 < len(a) && a[i] == '0' && msDigit(a[i+1]) {\n\t\ti++\n\t}\n\tfor j+1 < len(b) && b[j] == '0' && msDigit(b[j+1]) {\n\t\tj++\n\t}\n\tfor {\n\t\tfor space(at(a, i)) {\n\t\t\ti++\n\t\t}\n\t\tfor space(at(b, j)) {\n\t\t\tj++\n\t\t}\n\t\tca, cb := at(a, i), at(b, j)\n\t\tif msDigit(ca) && msDigit(cb) {\n\t\t\t// 以 0 開頭的數字段逐位比（小數），否則長者為大。\n\t\t\tfraction := ca == '0' || cb == '0'\n\t\t\tbias := 0\n\t\t\tfor {\n\t\t\t\tx, y := msDigit(at(a, i)), msDigit(at(b, j))\n\t\t\t\tif !x && !y {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tif !x {\n\t\t\t\t\treturn -1\n\t\t\t\t}\n\t\t\t\tif !y {\n\t\t\t\t\treturn 1\n\t\t\t\t}\n\t\t\t\tif bias == 0 {\n\t\t\t\t\tbias = cmp.Compare(a[i], b[j])\n\t\t\t\t\tif fraction && bias != 0 {\n\t\t\t\t\t\treturn bias\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\ti++\n\t\t\t\tj++\n\t\t\t}\n\t\t\tif bias != 0 {\n\t\t\t\treturn bias\n\t\t\t}\n\t\t\tif i >= len(a) || j >= len(b) {\n\t\t\t\treturn msBool(i < len(a), j < len(b))\n\t\t\t}\n\t\t\tca, cb = a[i], b[j]\n\t\t}\n\t\tif foldCase {\n\t\t\tca, cb = upper(ca), upper(cb)\n\t\t}\n\t\tif ca != cb {\n\t\t\treturn cmp.Compare(ca, cb)\n\t\t}\n\t\ti++\n\t\tj++\n\t\tif i >= len(a) || j >= len(b) {\n\t\t\treturn msBool(i < len(a), j < len(b))\n\t\t}\n\t}\n}\n",
+  "solution_sha256": "70c70867c3531e55b967ea7cb18dff0277047117bc5d8b93ddcd0e0504a7e6b9",
+  "private_copy": "12-multisort__baseline__sonnet__3__20261231-102816-f248",
+  "grading_error": null,
+  "report": {
+    "task": "12-multisort",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 8,
+      "total": 8
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 46
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "7e210ee9354b0566b2e299a21c1b55765efbb5dc6c3ef4309f4af87221e9f2df"
+}

@@ -1,0 +1,255 @@
+{
+  "task": "11-yaml-inline",
+  "condition": "baseline",
+  "requested_model": "sonnet",
+  "run": 1,
+  "seed": 3791857394,
+  "status": "solved",
+  "invalid": [],
+  "submission_error": null,
+  "solution_changed": true,
+  "changed_files": [
+    "solution.go"
+  ],
+  "models_seen": [
+    "claude-sonnet-5-6"
+  ],
+  "model_usage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 30962,
+      "cacheReadInputTokens": 85057,
+      "cacheCreationInputTokens": 67285,
+      "webSearchRequests": 0,
+      "costUSD": 0.5872817,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 17462,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 67285,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 67285,
+    "cache_read_input_tokens": 85057,
+    "output_tokens": 30962,
+    "output_tokens_details": {
+      "thinking_tokens": 17462
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 67285,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.5872817,
+  "max_run_usd": 2.0,
+  "num_turns": 7,
+  "seconds": 217.24,
+  "exit_code": 0,
+  "started_at": "2026-12-31T10:23:50+08:00",
+  "attempts": [],
+  "permission_denials": [],
+  "resembles_previous": null,
+  "processes_naming_the_project": 1,
+  "session": {
+    "tools": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "permission_mode": "dontAsk",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan"
+    ],
+    "skills": [],
+    "plugins": [
+      "cc-plugin-sec-default",
+      "cc-plugin-agents-md",
+      "cc-plugin-privacy",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-flag-gate",
+      "cc-plugin-flag",
+      "cc-plugin-verbs"
+    ],
+    "builtin_plugins": [
+      "cc-plugin-agents-md",
+      "cc-plugin-flag",
+      "cc-plugin-flag-gate",
+      "cc-plugin-plugin-authoring",
+      "cc-plugin-privacy",
+      "cc-plugin-sec-default",
+      "cc-plugin-verbs"
+    ],
+    "cli_version": "2.1.358",
+    "hooks": [
+      "PreToolUse:Bash",
+      "SessionStart:startup",
+      "Stop"
+    ]
+  },
+  "setup": {
+    "prompt_sha256": "f44254588b96ca7d4e3ce177479aca139319442d47d776289173cbef5d0c70fb",
+    "task_sha256": "617b9a2dcd3c62f44d40a52ef2bdaeb8771a6054f8594dcfe8671f065e9cd37b",
+    "checklist_sha256": null,
+    "launch_sha256": "064d94f9e11a99496fce0eb78a4a15e1a959718cde859d049ff7a29b0ca4836f",
+    "cli_version": "2.1.358"
+  },
+  "launch": {
+    "flags": [
+      "-p",
+      "--model",
+      "sonnet",
+      "--restricted",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-chrome",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep,Bash",
+      "--disallowedTools",
+      "mcp__*",
+      "--permission-mode",
+      "dontAsk",
+      "--allowedTools",
+      "Bash,Edit(/<root>/work/**)",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-hook-events"
+    ],
+    "settings": {
+      "disableAllHooks": true,
+      "enableArtifact": false,
+      "permissions": {
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
+        "deny": [
+          "Read(//Users/**)"
+        ]
+      },
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "autoAllowBashIfSandboxed": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+          "denyRead": [
+            "/Users",
+            "/Volumes",
+            "/private/tmp",
+            "/private/var/tmp",
+            "/private/var/folders",
+            "<config>",
+            "<config>/*",
+            "<config>/*/*",
+            "<config>/*/*/*",
+            "<config>/.credentials.json",
+            "<config>/settings.json",
+            "<config>/settings.local.json",
+            "<config>/projects",
+            "<config>/sessions",
+            "<config>/plans",
+            "<config>/backups",
+            "<config>/history.jsonl",
+            "<config>/file-history",
+            "<config>/paste-cache",
+            "<config>/shell-snapshots",
+            "<config>/session-env",
+            "<config>/skills",
+            "<config>/plugins",
+            "<config>/commands",
+            "<config>/agents",
+            "<config>/rules",
+            "<config>/CLAUDE.md"
+          ],
+          "allowRead": [
+            "<root>"
+          ],
+          "allowWrite": [
+            "<root>/t"
+          ],
+          "denyWrite": [
+            "/private/tmp/claude",
+            "/private/tmp/claude-501",
+            "~"
+          ]
+        },
+        "network": {
+          "allowedDomains": [],
+          "strictAllowlist": true
+        }
+      }
+    },
+    "env": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.5/libexec/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "SHELL": "/bin/zsh",
+      "LANG": "en_US.UTF-8",
+      "TMPDIR": "<root>/t",
+      "CLAUDE_CODE_TMPDIR": "<root>/t",
+      "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+      "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+      "DISABLE_AUTOUPDATER": "1",
+      "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+      "GOCACHE": "<root>/t/go-build",
+      "GOPATH": "<root>/t/go",
+      "GOFLAGS": "-mod=mod -buildvcs=false",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 1800
+  },
+  "solution": "package phpport\n\nimport (\n\t\"encoding/base64\"\n\t\"fmt\"\n\t\"math\"\n\t\"regexp\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n\t\"unicode/utf8\"\n)\n\nconst (\n\ttrimSet   = \" \\t\\n\\r\\x00\\x0B\"\n\tspaceSet  = \" \\t\\n\\v\\f\\r\"\n\tmaxNest   = 128\n\tmaxAlias  = 128\n\tpeClass   = `Symfony\\Component\\Yaml\\Exception\\ParseException`\n\tstateName = `Symfony\\Component\\Yaml\\ParserState`\n)\n\ntype thrown struct{ e *PHPException }\n\n// raise mirrors new ParseException(msg, line, snippet).\nfunc raise(msg string, line int, snippet string) {\n\tm, dot := strings.CutSuffix(msg, \".\")\n\tif line >= 0 {\n\t\tm += \" at line \" + strconv.Itoa(line)\n\t}\n\tif snippet != \"\" && snippet != \"0\" {\n\t\tm += ` (near \"` + snippet + `\")`\n\t}\n\tif dot {\n\t\tm += \".\"\n\t}\n\tpanic(thrown{&PHPException{Class: peClass, Message: m}})\n}\n\nfunc typeError(msg string) { panic(thrown{&PHPException{Class: \"TypeError\", Message: msg}}) }\n\n// Parse 對應 Symfony\\Component\\Yaml\\Inline::parse，只有第一個參數，其餘用預設值。\nfunc Parse(value string) (result any, err error) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\tt, ok := r.(thrown)\n\t\t\tif !ok {\n\t\t\t\tpanic(r)\n\t\t\t}\n\t\t\tresult, err = nil, t.e\n\t\t}\n\t}()\n\n\tvalue = strings.Trim(value, trimSet)\n\tif value == \"\" {\n\t\treturn \"\", nil\n\t}\n\tp := &parser{refs: map[string]any{}, counts: map[string]int64{}}\n\ti := 0\n\tparseTag(value, &i)\n\n\tswitch at(value, i) {\n\tcase '[':\n\t\tresult = p.sequence(value, &i)\n\t\ti++\n\tcase '{':\n\t\tresult = p.mapping(value, &i)\n\t\ti++\n\tdefault:\n\t\tvar quoted bool\n\t\tresult = p.scalar(value, nil, &i, true, &quoted)\n\t}\n\n\trest := substr(value, i)\n\tif rest != \"\" {\n\t\tc := strings.TrimLeft(rest, spaceSet)\n\t\tif c == \"\" || c[0] != '#' || strings.Contains(c, \"\\n\") {\n\t\t\traise(fmt.Sprintf(`Unexpected characters near \"%s\".`, rest), 1, value)\n\t\t}\n\t}\n\treturn result, nil\n}\n\ntype parser struct {\n\tlevel   int\n\taliases int\n\taliased int64\n\tnodes   int64\n\tcounts  map[string]int64\n\trefs    map[string]any\n}\n\nfunc at(s string, i int) int {\n\tif i >= 0 && i < len(s) {\n\t\treturn int(s[i])\n\t}\n\treturn -1\n}\n\nfunc substr(s string, i int) string {\n\tif i >= len(s) {\n\t\treturn \"\"\n\t}\n\treturn s[i:]\n}\n\n// span returns the length of the run of bytes from i that are (in == true) or are not in set.\nfunc span(s string, i int, set string, in bool) int {\n\tj := i\n\tfor j < len(s) && (strings.IndexByte(set, s[j]) >= 0) == in {\n\t\tj++\n\t}\n\treturn max(j-i, 0)\n}\n\nfunc (p *parser) enter() {\n\tif p.level >= maxNest {\n\t\traise(\"Maximum nesting depth of 128 exceeded.\", 1, \"\")\n\t}\n\tp.level++\n}\n\nfunc (p *parser) addNodes(n int64) {\n\tif p.nodes > math.MaxInt64-n {\n\t\ttypeError(\"Cannot assign float to property \" + stateName + \"::$nodeCount of type int\")\n\t}\n\tp.nodes += n\n}\n\n// parseTag only ever yields \"no tag\" (false) or the empty tag (true) without flags.\nfunc parseTag(v string, i *int) bool {\n\tif at(v, *i) != '!' {\n\t\treturn false\n\t}\n\tn := span(v, *i+1, \" \\t\\n[]{},\", false)\n\ttag := v[*i+1 : *i+1+n]\n\tnext := *i + n + 1\n\tnext += span(v, next, \" \\t\", true)\n\tc := at(v, next)\n\n\tif tag == \"\" && (c < 0 || c == ']' || c == '}' || c == ',') {\n\t\traise(`Using the unquoted scalar value \"!\" is not supported. You must quote it.`, 1, v)\n\t}\n\tif tag != \"\" && c != '[' && c != '{' && (tag[0] == '!' || tag == \"str\" || tag == \"php/const\" || tag == \"php/enum\" || tag == \"php/object\") {\n\t\treturn false\n\t}\n\t*i = next\n\tif tag != \"\" && tag[0] == '!' {\n\t\traise(fmt.Sprintf(`The built-in tag \"!%s\" is not implemented.`, tag), 1, v)\n\t}\n\tif tag == \"\" {\n\t\treturn true\n\t}\n\traise(fmt.Sprintf(`Tags support is not enabled. Enable the \"Yaml::PARSE_CUSTOM_TAGS\" flag to use \"!%s\".`, tag), 1, v)\n\treturn false\n}\n\nfunc parseAnchor(v string, i *int) (string, bool) {\n\tif at(v, *i) != '&' {\n\t\treturn \"\", false\n\t}\n\tn := span(v, *i+1, \" \\t,[]{}\\n\", false)\n\tif n == 0 {\n\t\treturn \"\", false\n\t}\n\tname := v[*i+1 : *i+1+n]\n\t*i += 1 + n\n\t*i += span(v, *i, spaceSet, true)\n\treturn name, true\n}\n\n// quotedLen returns the length of the quoted string starting at i, or 0.\nfunc quotedLen(s string, i int) int {\n\tq := at(s, i)\n\tif q != '\"' && q != '\\'' {\n\t\treturn 0\n\t}\n\tfor j := i + 1; j < len(s); j++ {\n\t\tif q == '\"' && s[j] == '\\\\' {\n\t\t\tif j+1 >= len(s) || s[j+1] == '\\n' {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tj++\n\t\t} else if int(s[j]) == q {\n\t\t\tif q == '\\'' && at(s, j+1) == '\\'' {\n\t\t\t\tj++\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\treturn j + 1 - i\n\t\t}\n\t}\n\treturn 0\n}\n\nfunc quotedScalar(s string, i *int) string {\n\tn := quotedLen(s, *i)\n\tif n == 0 {\n\t\traise(fmt.Sprintf(`Malformed inline YAML string: \"%s\".`, substr(s, *i)), 1, s)\n\t}\n\tout := s[*i+1 : *i+n-1]\n\tif s[*i] == '\"' {\n\t\tout = unescape(out)\n\t} else {\n\t\tout = strings.ReplaceAll(out, \"''\", \"'\")\n\t}\n\t*i += n\n\treturn out\n}\n\nvar escapeRe = regexp.MustCompile(`\\\\(x[0-9a-fA-F]{2}|u[dD][89abAB][0-9a-fA-F]{2}\\\\u[dD][c-fC-F][0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|.)`)\n\nvar simpleEscapes = map[byte]string{\n\t'0': \"\\x00\", 'a': \"\\x07\", 'b': \"\\x08\", 't': \"\\t\", '\\t': \"\\t\", 'n': \"\\n\", 'v': \"\\x0B\",\n\t'f': \"\\x0C\", 'r': \"\\r\", 'e': \"\\x1B\", ' ': \" \", '\"': `\"`, '/': \"/\", '\\\\': `\\`,\n\t'N': \"\\u0085\", '_': \"\\u00a0\", 'L': \"\\u2028\", 'P': \"\\u2029\",\n}\n\nfunc unescape(s string) string {\n\tif !utf8.ValidString(s) {\n\t\ttypeError(`Symfony\\Component\\Yaml\\Unescaper::unescapeDoubleQuotedString(): Return value must be of type string, null returned`)\n\t}\n\tif !strings.Contains(s, `\\`) {\n\t\treturn s\n\t}\n\treturn escapeRe.ReplaceAllStringFunc(s, func(m string) string {\n\t\tif r, ok := simpleEscapes[m[1]]; ok {\n\t\t\treturn r\n\t\t}\n\t\thex := func(h string) int64 {\n\t\t\tn, _ := strconv.ParseUint(h, 16, 64)\n\t\t\treturn int64(n)\n\t\t}\n\t\tvar c int64\n\t\tswitch m[1] {\n\t\tcase 'x', 'U':\n\t\t\tc = hex(m[2:])\n\t\tcase 'u':\n\t\t\tif len(m) == 12 {\n\t\t\t\tc = 0x10000 + ((hex(m[2:6]) - 0xD800) << 10) + hex(m[8:12]) - 0xDC00\n\t\t\t} else {\n\t\t\t\tc = hex(m[2:])\n\t\t\t}\n\t\tdefault:\n\t\t\traise(fmt.Sprintf(`Found unknown escape character \"%s\".`, m), -1, \"\")\n\t\t}\n\t\tif c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF) {\n\t\t\traise(fmt.Sprintf(`Found invalid Unicode escape \"%s\".`, m), -1, \"\")\n\t\t}\n\t\treturn string(rune(c))\n\t})\n}\n\n// commentStart finds the first match of /(?<![ \\t])[ \\t]++#/ at or after from.\nfunc commentStart(s string, from int) int {\n\tblank := func(i int) bool { return s[i] == ' ' || s[i] == '\\t' }\n\tfor i := from; i < len(s); i++ {\n\t\tif blank(i) && (i == 0 || !blank(i-1)) {\n\t\t\tj := i + span(s, i, \" \\t\", true)\n\t\t\tif at(s, j) == '#' {\n\t\t\t\treturn i\n\t\t\t}\n\t\t\ti = j - 1\n\t\t}\n\t}\n\treturn -1\n}\n\nvar colonDelim = []string{\"(?<!:):(?!:)\"}\n\n// scalar mirrors parseScalar; nil delims means no delimiters.\nfunc (p *parser) scalar(s string, delims []string, i *int, evaluate bool, isQuoted *bool) any {\n\tif c := at(s, *i); c == '\"' || c == '\\'' {\n\t\t*isQuoted = true\n\t\tout := quotedScalar(s, i)\n\t\tif delims != nil {\n\t\t\tj := *i + span(s, *i, \" \\n\", true)\n\t\t\tif j >= len(s) {\n\t\t\t\traise(fmt.Sprintf(`Unexpected end of line, expected one of \"%s\".`, strings.Join(delims, \"\")), 1, s)\n\t\t\t}\n\t\t\tfound := false\n\t\t\tfor _, d := range delims {\n\t\t\t\tfound = found || d == s[j:j+1]\n\t\t\t}\n\t\t\tif !found {\n\t\t\t\traise(fmt.Sprintf(`Unexpected characters (%s).`, substr(s, *i)), 1, s)\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}\n\t*isQuoted = false\n\n\tquoted := 0\n\tif evaluate && at(s, *i) == '!' {\n\t\tn := span(s, *i+1, \" \\t\\n[]{},\", false)\n\t\tj := *i + 1 + n\n\t\tw := span(s, j, \" \\t\", true)\n\t\tif n > 0 && w > 0 {\n\t\t\tif q := quotedLen(s, j+w); q > 0 {\n\t\t\t\tquoted = j + w + q - *i\n\t\t\t}\n\t\t}\n\t}\n\n\tvar out string\n\tmalformed := func() { raise(fmt.Sprintf(`Malformed inline YAML string: \"%s\".`, s), 1, \"\") }\n\tchars := strings.Join(delims, \"\")\n\tswitch {\n\tcase len(delims) == 0:\n\t\tout = substr(s, *i)\n\t\t*i += len(out)\n\t\tif k := commentStart(out, quoted); k >= 0 {\n\t\t\tout = out[:k]\n\t\t}\n\tcase len(chars) == len(delims):\n\t\tlength := quoted + span(s, *i+quoted, chars+\"\\n\", false)\n\t\tc := at(s, *i+length)\n\t\tif c < 0 || strings.IndexByte(chars, byte(c)) < 0 {\n\t\t\tmalformed()\n\t\t}\n\t\tout = strings.Trim(s[*i:*i+length], trimSet)\n\t\t*i += length\n\tdefault:\n\t\t// (.*?)((?<!:):(?!:))\n\t\tk := *i\n\t\tfor ; k < len(s) && s[k] != '\\n'; k++ {\n\t\t\tif s[k] == ':' && (k == 0 || s[k-1] != ':') && at(s, k+1) != ':' {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tif at(s, k) != ':' {\n\t\t\tmalformed()\n\t\t}\n\t\tout = s[*i:k]\n\t\t*i = k\n\t\tout = strings.Trim(out, trimSet)\n\t}\n\n\tif out != \"\" && strings.IndexByte(\"@`|>%\", out[0]) >= 0 {\n\t\traise(fmt.Sprintf(`The reserved indicator \"%s\" cannot start a plain scalar; you need to quote the scalar.`, out[:1]), 1, out)\n\t}\n\tif evaluate {\n\t\treturn p.evaluate(out, isQuoted)\n\t}\n\treturn out\n}\n\nvar phpKeyPrefixes = []string{\"!php/const \", \"!php/enum \"}\n\n// embeddedPHPKey matches /!php\\/(?:const|enum) [^ ,\\]]+?(?<!:): +[^ ,\\]]/A on a segment without \",\" and \"]\".\nfunc embeddedPHPKey(s string) bool {\n\tfor _, prefix := range phpKeyPrefixes {\n\t\tif rest, ok := strings.CutPrefix(s, prefix); ok {\n\t\t\tk := strings.IndexByte(rest, ' ')\n\t\t\treturn k >= 2 && rest[k-1] == ':' && rest[k-2] != ':' && strings.TrimLeft(rest[k:], \" \") != \"\"\n\t\t}\n\t}\n\treturn false\n}\n\nfunc (p *parser) sequence(s string, i *int) Array {\n\tp.enter()\n\tdefer func() { p.level-- }()\n\n\tout := Array{}\n\tadd := func(v any) {\n\t\tout.Entries = append(out.Entries, Entry{Key: int64(len(out.Entries)), Value: v})\n\t}\n\t*i++\n\tsawValue := false // lastToken == \"value\"\n\tfor *i < len(s) {\n\t\tif s[*i] == ']' {\n\t\t\tp.addNodes(int64(len(out.Entries)))\n\t\t\treturn out\n\t\t}\n\t\tif s[*i] == ',' || s[*i] == ' ' {\n\t\t\tif s[*i] == ',' {\n\t\t\t\tif !sawValue {\n\t\t\t\t\tadd(nil)\n\t\t\t\t} else {\n\t\t\t\t\tsawValue = false\n\t\t\t\t}\n\t\t\t}\n\t\t\t*i++\n\t\t\tcontinue\n\t\t}\n\n\t\ttag := parseTag(s, i)\n\t\tanchor, hasAnchor := parseAnchor(s, i)\n\t\tif hasAnchor && !tag {\n\t\t\ttag = parseTag(s, i)\n\t\t}\n\t\tif c := at(s, *i); hasAnchor && (c < 0 || c == ',' || c == ']') {\n\t\t\tp.refs[anchor] = nil\n\t\t\tp.counts[anchor] = 0\n\t\t\tadd(nil)\n\t\t\tsawValue = true\n\t\t\tcontinue\n\t\t}\n\t\tif *i >= len(s) {\n\t\t\tbreak\n\t\t}\n\n\t\tbefore := p.nodes\n\t\tvar value any\n\t\tswitch s[*i] {\n\t\tcase '[':\n\t\t\tvalue = p.sequence(s, i)\n\t\tcase '{':\n\t\t\tvalue = p.mapping(s, i)\n\t\tdefault:\n\t\t\t// an empty tag never evaluates its scalar\n\t\t\tevaluate := false\n\t\t\tif !tag {\n\t\t\t\tevaluate = true\n\t\t\t\tif strings.HasPrefix(s[*i:], \"!php/\") {\n\t\t\t\t\tevaluate = !embeddedPHPKey(s[*i : *i+span(s, *i, \",]\", false)])\n\t\t\t\t}\n\t\t\t}\n\t\t\toffset := *i\n\t\t\tquoted := s[*i] == '\"' || s[*i] == '\\''\n\t\t\tdelims := []string{\",\", \"]\"}\n\t\t\tif quoted {\n\t\t\t\tdelims = []string{\",\", \"]\", \":\"}\n\t\t\t}\n\t\t\tvar isQuoted bool\n\t\t\tvalue = p.scalar(s, delims, i, evaluate, &isQuoted)\n\n\t\t\tif quoted && at(s, *i+span(s, *i, \" \", true)) == ':' {\n\t\t\t\t*i = embeddedEnd(s, offset)\n\t\t\t\tpos := 0\n\t\t\t\tvalue = p.mapping(\"{\"+s[offset:*i]+\"}\", &pos)\n\t\t\t}\n\n\t\t\tif str, ok := value.(string); ok && !isQuoted && strings.Contains(str, \": \") && strings.Contains(s[offset:*i], \": \") {\n\t\t\t\tstr = \"{\" + str\n\t\t\t\tif end := embeddedEnd(s, offset); *i < end {\n\t\t\t\t\tstr += s[*i:end]\n\t\t\t\t\t*i = end\n\t\t\t\t}\n\t\t\t\tstr += \"}\"\n\t\t\t\tpos := 0\n\t\t\t\tvalue = p.mapping(str, &pos)\n\t\t\t}\n\t\t\t*i--\n\t\t}\n\n\t\tif hasAnchor {\n\t\t\tp.refs[anchor] = value\n\t\t\tp.counts[anchor] = p.nodes - before\n\t\t}\n\t\tadd(value)\n\t\tsawValue = true\n\t\t*i++\n\t}\n\traise(fmt.Sprintf(`Malformed inline YAML string: \"%s\".`, s), 1, \"\")\n\treturn out\n}\n\n// embeddedToken returns the length of one token of the splitting regex, or 0.\nfunc embeddedToken(s string, i int) int {\n\tswitch s[i] {\n\tcase ' ', '\\t', ':':\n\t\treturn span(s, i, \" \\t:\", true)\n\tcase '\"':\n\t\t// with the s flag, a backslash can escape a newline\n\t\tfor j := i + 1; j < len(s); j++ {\n\t\t\tif s[j] == '\\\\' {\n\t\t\t\tj++\n\t\t\t} else if s[j] == '\"' {\n\t\t\t\treturn j + 1 - i\n\t\t\t}\n\t\t}\n\t\treturn 0\n\tcase '\\'':\n\t\tif k := strings.IndexByte(s[i+1:], '\\''); k >= 0 {\n\t\t\treturn k + 2\n\t\t}\n\t\treturn 0\n\tcase '&', '*':\n\t\treturn 1 + span(s, i+1, \" \\t,[]{}\", false)\n\tcase ',', '[', ']', '{', '}':\n\t\treturn 0\n\t}\n\treturn 1 + span(s, i+1, \":,[]{}\", false)\n}\n\nfunc embeddedEnd(s string, i int) int {\n\tvar closing []byte\n\tn := len(s)\n\tstart := i\n\tfor i < n {\n\t\tswitch s[i] {\n\t\tcase '[', '{':\n\t\t\tclosing = append(closing, s[i]+2) // '[' -> ']', '{' -> '}'\n\t\t\ti++\n\t\t\tstart = i\n\t\tcase ',':\n\t\t\tif len(closing) == 0 {\n\t\t\t\treturn i\n\t\t\t}\n\t\t\ti++\n\t\t\tstart = i\n\t\tcase ']', '}':\n\t\t\tif len(closing) == 0 || closing[len(closing)-1] != s[i] {\n\t\t\t\treturn i\n\t\t\t}\n\t\t\tclosing = closing[:len(closing)-1]\n\t\t\ti++\n\t\t\tstart = i\n\t\tcase '\"', '\\'', '&', '*':\n\t\t\tend := i\n\t\t\tfor i = start; i <= end && i < n; start = i {\n\t\t\t\tmatched := false\n\t\t\t\tfor k := 0; k < 100 && i < n; k++ {\n\t\t\t\t\tl := embeddedToken(s, i)\n\t\t\t\t\tif l == 0 {\n\t\t\t\t\t\tbreak\n\t\t\t\t\t}\n\t\t\t\t\ti += l\n\t\t\t\t\tmatched = true\n\t\t\t\t}\n\t\t\t\tif matched {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tswitch q := s[i]; q {\n\t\t\t\tcase '\"', '\\'':\n\t\t\t\t\tfor i++; i < n && s[i] != q; i++ {\n\t\t\t\t\t\tif s[i] == '\\\\' && q == '\"' {\n\t\t\t\t\t\t\ti++\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\ti++\n\t\t\t\tdefault:\n\t\t\t\t\ti += span(s, i, \",:[]{}\", false)\n\t\t\t\t}\n\t\t\t}\n\t\tdefault:\n\t\t\ti += span(s, i, \",[]{}\\\"'&*\", false)\n\t\t}\n\t}\n\treturn n\n}\n\n// arrayKey applies PHP's array key normalization.\nfunc arrayKey(k any) any {\n\tif s, ok := k.(string); ok {\n\t\tif n, err := strconv.ParseInt(s, 10, 64); err == nil && strconv.FormatInt(n, 10) == s {\n\t\t\treturn n\n\t\t}\n\t}\n\treturn k\n}\n\ntype ordered struct {\n\tarr Array\n\tidx map[any]int\n}\n\nfunc (o *ordered) set(k, v any) {\n\tif j, ok := o.idx[k]; ok {\n\t\to.arr.Entries[j].Value = v\n\t\treturn\n\t}\n\to.idx[k] = len(o.arr.Entries)\n\to.arr.Entries = append(o.arr.Entries, Entry{Key: k, Value: v})\n}\n\n// union is PHP's $output += $other.\nfunc (o *ordered) union(other Array) {\n\tfor _, e := range other.Entries {\n\t\tif _, ok := o.idx[e.Key]; !ok {\n\t\t\to.set(e.Key, e.Value)\n\t\t}\n\t}\n}\n\nfunc (p *parser) mapping(m string, i *int) Array {\n\tp.enter()\n\tdefer func() { p.level-- }()\n\n\tout := &ordered{idx: map[any]int{}}\n\t*i++\n\toverwrite := false\n\tmalformed := func() { raise(fmt.Sprintf(`Malformed inline YAML string: \"%s\".`, m), 1, \"\") }\n\nouter:\n\tfor *i < len(m) {\n\t\tswitch m[*i] {\n\t\tcase ' ', ',', '\\n':\n\t\t\t*i++\n\t\t\tcontinue\n\t\tcase '}':\n\t\t\tp.addNodes(int64(len(out.arr.Entries)))\n\t\t\treturn out.arr\n\t\t}\n\n\t\tkeyAnchor, hasKeyAnchor := parseAnchor(m, i)\n\t\tif *i >= len(m) {\n\t\t\tbreak\n\t\t}\n\t\tif c := m[*i]; c == '[' || c == '{' || (c == '?' && (at(m, *i+1) == ' ' || at(m, *i+1) == '\\t')) {\n\t\t\traise(\"Complex mappings are not supported.\", 1, m)\n\t\t}\n\n\t\toffset := *i\n\t\tkeyQuoted := m[*i] == '\"' || m[*i] == '\\''\n\t\tdelims := []string{\":\"}\n\t\tif keyQuoted || strings.HasPrefix(m[*i:], \"!php/const \") || strings.HasPrefix(m[*i:], \"!php/enum \") {\n\t\t\tdelims = []string{\":\", \" \"}\n\t\t}\n\t\tvar q bool\n\t\tkeyStr := p.scalar(m, delims, i, false, &q).(string)\n\t\tif offset == *i {\n\t\t\traise(\"Missing mapping key.\", 1, m)\n\t\t}\n\t\tif !keyQuoted && strings.Contains(keyStr, \",\") {\n\t\t\tmalformed()\n\t\t}\n\n\t\tvar key any = keyStr\n\t\tevaluatedKey := !keyQuoted && (keyStr == \"!php/const\" || keyStr == \"!php/enum\" || strings.HasPrefix(keyStr, \"*\") || strings.HasPrefix(keyStr, \"!!binary \"))\n\t\tif evaluatedKey {\n\t\t\tif strings.HasPrefix(keyStr, \"!php/\") {\n\t\t\t\tkeyStr += \" \" + p.scalar(m, colonDelim, i, false, &q).(string)\n\t\t\t}\n\t\t\tkey = p.evaluate(keyStr, &q)\n\t\t\tswitch key.(type) {\n\t\t\tcase string, int64:\n\t\t\tcase float64:\n\t\t\t\traise(\"Numeric keys are not supported. Quote your evaluable mapping keys instead.\", 1, m)\n\t\t\tdefault:\n\t\t\t\traise(\"Non-string keys are not supported. Quote your evaluable mapping keys instead.\", 1, m)\n\t\t\t}\n\t\t}\n\n\t\tk := strings.IndexByte(substr(m, *i), ':')\n\t\tif k < 0 {\n\t\t\tbreak\n\t\t}\n\t\t*i += k\n\n\t\tif !keyQuoted && !evaluatedKey {\n\t\t\tev := p.evaluate(keyStr, &q)\n\t\t\tif keyStr != \"\" {\n\t\t\t\tswitch e := ev.(type) {\n\t\t\t\tcase int64:\n\t\t\t\tcase string:\n\t\t\t\t\tif e != keyStr && keyStr[0] == '!' {\n\t\t\t\t\t\traise(\"Implicit casting of incompatible mapping keys to strings is not supported. Quote your evaluable mapping keys instead.\", 1, m)\n\t\t\t\t\t}\n\t\t\t\tdefault:\n\t\t\t\t\traise(\"Implicit casting of incompatible mapping keys to strings is not supported. Quote your evaluable mapping keys instead.\", 1, m)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif c := at(m, *i+1); !keyQuoted && (c < 0 || strings.IndexByte(\" ,[]{}\\n\", byte(c)) < 0) {\n\t\t\traise(`Colons must be followed by a space or an indication character (i.e. \" \", \",\", \"[\", \"]\", \"{\", \"}\").`, 1, m)\n\t\t}\n\n\t\tif hasKeyAnchor {\n\t\t\tp.refs[keyAnchor] = key\n\t\t\tp.counts[keyAnchor] = 0\n\t\t}\n\t\tmerge := !keyQuoted && !evaluatedKey && key == \"<<\"\n\t\tif merge {\n\t\t\toverwrite = true\n\t\t}\n\t\t*i++\n\n\t\takey := arrayKey(key)\n\t\tstore := func(v any) {\n\t\t\tif j, ok := out.idx[akey]; !overwrite && ok && out.arr.Entries[j].Value != nil {\n\t\t\t\traise(fmt.Sprintf(`Duplicate key \"%v\" detected.`, key), 1, m)\n\t\t\t}\n\t\t\tout.set(akey, v)\n\t\t}\n\n\t\tfor *i < len(m) {\n\t\t\tif m[*i] == ' ' || m[*i] == '\\n' {\n\t\t\t\t*i++\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\ttag := parseTag(m, i)\n\t\t\tanchor, hasAnchor := parseAnchor(m, i)\n\t\t\tif hasAnchor && !tag {\n\t\t\t\ttag = parseTag(m, i)\n\t\t\t}\n\t\t\tif c := at(m, *i); hasAnchor && (c < 0 || c == ',' || c == '}' || c == '\\n') {\n\t\t\t\tp.refs[anchor] = nil\n\t\t\t\tp.counts[anchor] = 0\n\t\t\t\tif !merge {\n\t\t\t\t\tstore(nil)\n\t\t\t\t}\n\t\t\t\tcontinue outer\n\t\t\t}\n\t\t\tif *i >= len(m) {\n\t\t\t\tbreak\n\t\t\t}\n\n\t\t\tbefore := p.nodes\n\t\t\trecord := func(v any) {\n\t\t\t\tif hasAnchor {\n\t\t\t\t\tp.refs[anchor] = v\n\t\t\t\t\tp.counts[anchor] = p.nodes - before\n\t\t\t\t}\n\t\t\t}\n\t\t\tswitch m[*i] {\n\t\t\tcase '[':\n\t\t\t\tv := p.sequence(m, i)\n\t\t\t\trecord(v)\n\t\t\t\tif merge {\n\t\t\t\t\tfor _, e := range v.Entries {\n\t\t\t\t\t\ta, ok := e.Value.(Array)\n\t\t\t\t\t\tif !ok {\n\t\t\t\t\t\t\traise(\"Merge items must be arrays.\", 1, m)\n\t\t\t\t\t\t}\n\t\t\t\t\t\tout.union(a)\n\t\t\t\t\t}\n\t\t\t\t} else {\n\t\t\t\t\tstore(v)\n\t\t\t\t}\n\t\t\tcase '{':\n\t\t\t\tv := p.mapping(m, i)\n\t\t\t\trecord(v)\n\t\t\t\tif merge {\n\t\t\t\t\tout.union(v)\n\t\t\t\t} else {\n\t\t\t\t\tstore(v)\n\t\t\t\t}\n\t\t\tdefault:\n\t\t\t\tvar vq bool\n\t\t\t\tv := p.scalar(m, []string{\",\", \"}\", \"\\n\"}, i, !tag, &vq)\n\t\t\t\trecord(v)\n\t\t\t\tif merge {\n\t\t\t\t\ta, ok := v.(Array)\n\t\t\t\t\tif !ok {\n\t\t\t\t\t\traise(\"YAML merge keys used with a scalar value instead of an array.\", 1, m)\n\t\t\t\t\t}\n\t\t\t\t\tout.union(a)\n\t\t\t\t} else {\n\t\t\t\t\tstore(v)\n\t\t\t\t}\n\t\t\t\t*i--\n\t\t\t}\n\t\t\t*i++\n\t\t\tcontinue outer\n\t\t}\n\t}\n\tmalformed()\n\treturn out.arr\n}\n\nvar (\n\ttagSpaceRe = regexp.MustCompile(`^(![^ \\t]*)[ \\t]+`)\n\toctRe      = regexp.MustCompile(`^[+-]?0o([0-7_]+)$`)\n\tintRe      = regexp.MustCompile(`^[+-]?[0-9][0-9_]*$`)\n\tnumericRe  = regexp.MustCompile(`^[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([eE][+-]?[0-9]+)?[ \\t\\n\\r\\x0B\\f]*$`)\n\tfloatPreRe = regexp.MustCompile(`^[ \\t\\n\\r\\x0B\\f]*([+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([eE][+-]?[0-9]+)?)`)\n\thexRe      = regexp.MustCompile(`^0x[0-9a-fA-F_]+$`)\n\tgroupedRe  = regexp.MustCompile(`^[+-]?[0-9][0-9_]*(\\.[0-9_]+)?$`)\n\ttimeRe     = regexp.MustCompile(`^([0-9]{4})-([0-9][0-9]?)-([0-9][0-9]?)(?:(?:[Tt]|[ \\t]+)([0-9][0-9]?):([0-9][0-9]):([0-9][0-9])(?:\\.([0-9]*))?(?:[ \\t]*(?:Z|([-+])([0-9][0-9]?)(?::([0-9][0-9]))?))?)?$`)\n)\n\n// baseDec is octdec/hexdec on digits only: int, or float once it overflows.\nfunc baseDec(s string, base int64) any {\n\tvar n int64\n\tvar f float64\n\tover := false\n\tfor i := 0; i < len(s); i++ {\n\t\td, err := strconv.ParseInt(s[i:i+1], int(base), 64)\n\t\tif err != nil {\n\t\t\tcontinue\n\t\t}\n\t\tif !over {\n\t\t\tif n <= (math.MaxInt64-d)/base {\n\t\t\t\tn = n*base + d\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tf, over = float64(n), true\n\t\t}\n\t\tf = f*float64(base) + float64(d)\n\t}\n\tif over {\n\t\treturn f\n\t}\n\treturn n\n}\n\nfunc toFloat(s string) float64 {\n\tf, _ := strconv.ParseFloat(s, 64)\n\treturn f\n}\n\nfunc asciiLower(s string) string {\n\tb := []byte(s)\n\tfor i, c := range b {\n\t\tif c >= 'A' && c <= 'Z' {\n\t\t\tb[i] = c + 32\n\t\t}\n\t}\n\treturn string(b)\n}\n\nfunc allDigits(s string) bool {\n\treturn s != \"\" && span(s, 0, \"0123456789\", true) == len(s)\n}\n\nfunc (p *parser) countAlias(name string) {\n\tif _, ok := p.refs[name].(Array); !ok {\n\t\treturn\n\t}\n\tp.aliases++\n\tif p.aliases > maxAlias {\n\t\traise(\"Maximum number of collection aliases (128) exceeded. This limit can be increased via the Parser constructor.\", 1, \"\")\n\t}\n\tn := p.counts[name]\n\tp.addNodes(n)\n\tp.aliased += n // never exceeds nodes\n}\n\nfunc (p *parser) evaluate(scalar string, isQuoted *bool) any {\n\t*isQuoted = false\n\tscalar = strings.Trim(scalar, trimSet)\n\n\tif name, ok := strings.CutPrefix(scalar, \"*\"); ok {\n\t\tif k := commentStart(name, 0); k >= 0 {\n\t\t\tname = name[:k]\n\t\t}\n\t\tif name == \"\" {\n\t\t\traise(\"A reference must contain at least one character.\", 1, name)\n\t\t}\n\t\tv, ok := p.refs[name]\n\t\tif !ok {\n\t\t\traise(fmt.Sprintf(`Reference \"%s\" does not exist.`, name), 1, name)\n\t\t}\n\t\tp.countAlias(name)\n\t\treturn v\n\t}\n\n\tlower := asciiLower(scalar)\n\tswitch {\n\tcase lower == \"null\" || scalar == \"\" || scalar == \"~\":\n\t\treturn nil\n\tcase lower == \"true\":\n\t\treturn true\n\tcase lower == \"false\":\n\t\treturn false\n\tcase scalar[0] == '!':\n\t\tscalar = tagSpaceRe.ReplaceAllString(scalar, \"${1} \")\n\t\tswitch {\n\t\tcase scalar == \"!!str\" || scalar == \"!!binary\":\n\t\t\treturn \"\"\n\t\tcase strings.HasPrefix(scalar, \"!!str \"):\n\t\t\ts := scalar[6:]\n\t\t\tif s != \"\" && (s[0] == '\"' || s[0] == '\\'') {\n\t\t\t\t*isQuoted = true\n\t\t\t\ti := 6\n\t\t\t\ts = quotedScalar(scalar, &i)\n\t\t\t\tif i < len(scalar) {\n\t\t\t\t\traise(fmt.Sprintf(`Unexpected characters near \"%s\".`, scalar[i:]), 1, scalar)\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn s\n\t\tcase strings.HasPrefix(scalar, \"! \"):\n\t\t\treturn scalar[2:]\n\t\tcase strings.HasPrefix(scalar, \"!php/object\"), strings.HasPrefix(scalar, \"!php/const\"), strings.HasPrefix(scalar, \"!php/enum\"):\n\t\t\treturn nil\n\t\tcase strings.HasPrefix(scalar, \"!!float \"):\n\t\t\tif m := floatPreRe.FindStringSubmatch(scalar[8:]); m != nil {\n\t\t\t\treturn toFloat(m[1])\n\t\t\t}\n\t\t\treturn 0.0\n\t\tcase strings.HasPrefix(scalar, \"!!binary \"):\n\t\t\treturn binaryScalar(scalar[9:])\n\t\t}\n\t\traise(fmt.Sprintf(`The string \"%s\" could not be parsed as it uses an unsupported built-in tag.`, scalar), 0, scalar)\n\t}\n\n\tif m := octRe.FindStringSubmatch(scalar); m != nil {\n\t\tv := baseDec(m[1], 8)\n\t\tif scalar[0] == '-' {\n\t\t\tswitch n := v.(type) {\n\t\t\tcase int64:\n\t\t\t\treturn -n\n\t\t\tcase float64:\n\t\t\t\treturn -n\n\t\t\t}\n\t\t}\n\t\treturn v\n\t}\n\n\tc := scalar[0]\n\tif !(c == '+' || c == '-' || c == '.' || (c >= '0' && c <= '9')) {\n\t\treturn scalar\n\t}\n\tif intRe.MatchString(scalar) {\n\t\tscalar = strings.ReplaceAll(scalar, \"_\", \"\")\n\t\tscalar = strings.TrimPrefix(scalar, \"+\")\n\t}\n\n\tswitch {\n\tcase allDigits(scalar) || (scalar[0] == '-' && allDigits(scalar[1:])):\n\t\tif n, ok := arrayKey(scalar).(int64); ok {\n\t\t\treturn n\n\t\t}\n\t\treturn scalar\n\tcase numericRe.MatchString(scalar) || hexRe.MatchString(scalar):\n\t\tscalar = strings.ReplaceAll(scalar, \"_\", \"\")\n\t\tif strings.HasPrefix(scalar, \"0x\") {\n\t\t\treturn baseDec(scalar[2:], 16)\n\t\t}\n\t\treturn toFloat(strings.TrimRight(scalar, spaceSet))\n\tcase lower == \".inf\" || scalar == \"+.inf\" || scalar == \"+.Inf\" || scalar == \"+.INF\":\n\t\treturn math.Inf(1)\n\tcase lower == \".nan\":\n\t\treturn math.NaN()\n\tcase lower == \"-.inf\":\n\t\treturn math.Inf(-1)\n\tcase groupedRe.MatchString(scalar):\n\t\treturn toFloat(strings.ReplaceAll(scalar, \"_\", \"\"))\n\t}\n\tif m := timeRe.FindStringSubmatch(scalar); m != nil {\n\t\treturn timestamp(m)\n\t}\n\treturn scalar\n}\n\nfunc timestamp(m []string) any {\n\tnum := func(s string) int {\n\t\tn, _ := strconv.Atoi(s)\n\t\treturn n\n\t}\n\tsec := time.Date(num(m[1]), time.Month(num(m[2])), num(m[3]), num(m[4]), num(m[5]), num(m[6]), 0, time.UTC).Unix()\n\toffset := int64(num(m[9])*3600 + num(m[10])*60)\n\tif m[8] == \"-\" {\n\t\toffset = -offset\n\t}\n\tsec -= offset\n\t// microseconds: digits beyond the sixth are dropped\n\tif us := num((m[7] + \"000000\")[:6]); us != 0 {\n\t\treturn float64(sec) + float64(us)/1e6\n\t}\n\treturn sec\n}\n\nvar base64Re = regexp.MustCompile(`^([A-Za-z0-9+/]+)(={0,2})\\n?$`)\n\nfunc binaryScalar(scalar string) string {\n\tdata := strings.Map(func(r rune) rune {\n\t\tif r < 128 && strings.IndexByte(spaceSet, byte(r)) >= 0 {\n\t\t\treturn -1\n\t\t}\n\t\treturn r\n\t}, scalar)\n\t// strings.Map would rewrite invalid UTF-8\n\tif !utf8.ValidString(scalar) {\n\t\tb := []byte{}\n\t\tfor i := 0; i < len(scalar); i++ {\n\t\t\tif strings.IndexByte(spaceSet, scalar[i]) < 0 {\n\t\t\t\tb = append(b, scalar[i])\n\t\t\t}\n\t\t}\n\t\tdata = string(b)\n\t}\n\n\tif data != \"\" && (data[0] == '\"' || data[0] == '\\'') {\n\t\tq := data\n\t\ti := 0\n\t\tdata = quotedScalar(q, &i)\n\t\tif i < len(q) {\n\t\t\traise(fmt.Sprintf(`Unexpected characters near \"%s\".`, q[i:]), 1, scalar)\n\t\t}\n\t}\n\tif data == \"\" {\n\t\treturn \"\"\n\t}\n\tif len(data)%4 != 0 {\n\t\traise(fmt.Sprintf(`The normalized base64 encoded data (data without whitespace characters) length must be a multiple of four (%d bytes given).`, len(data)), 1, scalar)\n\t}\n\tm := base64Re.FindStringSubmatch(data)\n\tif m == nil {\n\t\traise(fmt.Sprintf(`The base64 encoded data (%s) contains invalid characters.`, data), 1, scalar)\n\t}\n\t// strict base64_decode returns false (coerced to \"\") on bad length or padding\n\tn, pad := len(m[1]), len(m[2])\n\tif n%4 == 1 || (pad > 0 && (n+pad)%4 != 0) {\n\t\treturn \"\"\n\t}\n\tout, _ := base64.RawStdEncoding.DecodeString(m[1])\n\treturn string(out)\n}\n",
+  "solution_sha256": "a5b1be61b20bbab07de150e287c29b6a362d5aad1cfb95c130f5c38c315fcf7a",
+  "private_copy": "11-yaml-inline__baseline__sonnet__1__20261231-102350-96d5",
+  "grading_error": null,
+  "report": {
+    "task": "11-yaml-inline",
+    "official": true,
+    "solved": true,
+    "compile_error": null,
+    "stray_output": false,
+    "public": {
+      "passed": 117,
+      "total": 117
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 38
+    },
+    "statuses": {
+      "pass": 155
+    },
+    "failed_behaviors": {},
+    "failures": []
+  },
+  "only_tie_cases": false,
+  "grader_sha256": "962ea91992cc11cd7d2262583b6efce3c51c0742cea19ab745000af845495e73"
+}
