@@ -31,6 +31,10 @@ The first two rows are the same mistake, and the most common one: in 7 of the 16
 | Claude Sonnet 5.6 | 60 | 60 |
 | Claude Haiku 5.5 | 300 | 284 |
 
+**On other tasks, Sonnet fails too.** Five tasks were added later and Sonnet tried each one 3 times. 8 of those 15 attempts failed, and all 8 had passed every public test. Each of the 8 got at least one of these wrong: a very large integer, or a clock time that happens twice on the day daylight saving ends. Both come from PHP's internal rules, which the source code given in the task does not show. Three attempts per task is too few for a pass rate, and these are not in the table or in the 360; see [the tasks](#what-are-the-tasks) for details.
+
+The points below are about the 360 attempts in the table:
+
 - **Passing the tests does not mean behaving the same.** In 150 of the Haiku attempts the AI was given the public tests. 7 of those passed every public test and still failed hidden cases.
 - **Does a list of PHP and Go differences help the AI? These numbers cannot tell.** With the original list the gap was 1 or 2 attempts, which chance can explain. A revised list had fewer failures, but it was written after seeing the AI's mistakes, and a second round that mixed both lists could not separate them either.
 - **This does not show how much better Sonnet is than Haiku.** They ran under different sets of conditions. Under the same conditions it was 60/60 against 57/60.
@@ -40,7 +44,7 @@ The numbers for each condition, and what went wrong each time, are in the [full 
 ## How is right or wrong decided?
 
 1. **PHP itself gives the right answers.** The original function runs on a fixed PHP version and its output is saved. Nobody writes the expected values by hand, and no other model is asked.
-2. **There are two sets of cases.** The results above used 310 public cases, which the AI can test with (in some attempts they were withheld on purpose), and 383 hidden ones, used only for grading.
+2. **There are two sets of cases.** The 360 attempts in the results table used 310 public cases, which the AI can test with (in some attempts they were withheld on purpose), and 383 hidden ones, used only for grading.
 3. **One wrong case fails the attempt.** Every public and hidden case must match.
 
 ## Why trust these numbers?
@@ -104,7 +108,7 @@ To run the models yourself, regenerate the answers or run the tests, see the [us
 | `09-parse-path` | yiisoft/strings | escape characters and byte positions |
 | `10-fraction-format` | PhpSpreadsheet | printing and rounding floats |
 
-Sonnet got all 10 of these right, so they cannot show where its limit is. Three more tasks (190 public and 116 hidden cases) were added; tasks 11 and 13 are much longer. **So far there is only a small trial**: 3 Sonnet attempts per task, 9 in all; 4 passed and 5 failed. Each failure got every public case right and missed a single hidden one, always involving very large integers. The results above do not include them:
+Sonnet got all 10 of these right, so they cannot show where its limit is. Three more tasks (190 public and 116 hidden cases) were added; tasks 11 and 13 are much longer. **So far there is only a small trial**: 3 Sonnet attempts per task, 9 in all; 4 passed and 5 failed. Each failure got every public case right and missed a single hidden one, always involving very large integers. The results table does not include them:
 
 | Task | From | Easy to get wrong |
 |---|---|---|
@@ -112,7 +116,7 @@ Sonnet got all 10 of these right, so they cannot show where its limit is. Three 
 | `12-multisort` | yiisoft/arrays | how PHP's built-in sort compares values of different types |
 | `13-number-format` | PhpSpreadsheet | printing numbers in Excel formats, where several steps affect each other |
 
-Because those failures all involved large integers, two more tasks cover time zones and text parsing (287 public and 78 hidden cases, none of them using large integers). Sonnet again made 3 attempts at each: all 3 passed on dotenv parsing, and all 3 failed on cron run dates while passing every public case. All three made the same mistake: on the day daylight saving ends, one clock time happens twice, and searching backwards missed one of them. This is also a small trial and is not included in the results above:
+Because those failures all involved large integers, two more tasks cover time zones and text parsing (287 public and 78 hidden cases, none of them using large integers). Sonnet again made 3 attempts at each: all 3 passed on dotenv parsing, and all 3 failed on cron run dates while passing every public case. All three made the same mistake: on the day daylight saving ends, one clock time happens twice, and searching backwards missed one of them. This is also a small trial and is not included in the results table:
 
 | Task | From | Easy to get wrong |
 |---|---|---|
